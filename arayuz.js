@@ -504,7 +504,9 @@
       if (yanlisSayisi >= 3) {
         bekletmeBitis = Date.now() + 30000;
         yanlisSayisi = 0;
-        og.sifreHata.textContent = C('Çok fazla yanlış deneme — 30 saniye bekle.');
+        // #57 KONTRAST: renk artik tek basina hatayi anlatmiyor (bkz.
+        // stil.css #sifreHata), o yuzden basina "⚠ " eklendi.
+        og.sifreHata.textContent = '⚠ ' + C('Çok fazla yanlış deneme — 30 saniye bekle.');
         og.sifreAlan.disabled = true;
         setTimeout(() => {
           og.sifreAlan.disabled = false;
@@ -513,7 +515,8 @@
         }, 30000);
       } else {
     const kalanDeneme = 3 - yanlisSayisi;
-    og.sifreHata.textContent = CS(
+    // #57 KONTRAST: ayni sebep -- "⚠ " kuyruğu renkten bagimsiz uyari verir.
+    og.sifreHata.textContent = '⚠ ' + CS(
       `Şifre yanlış. Kalan deneme: ${kalanDeneme}`,
       `Wrong password. Attempts left: ${kalanDeneme}`);
       }
@@ -1821,13 +1824,23 @@
      link ayarlarını silebilirdi. */
   if (new URLSearchParams(location.search).get('sifirla') === '1') {
     setTimeout(() => {
-      const onay = confirm(
+      // #92 CEVIRI: bu metin düz Türkçeydi (satır 550'deki kardeş onay
+      // CS() kullanıyor ama bu yol ondan kopyalanırken unutulmuş).
+      // İngilizce arayüzde geri alınamaz bir silme onayı anlaşılmaz bir
+      // dilde çıkıyordu.
+      const onay = confirm(CS(
         ['SIFIRLAMA',
          '',
          'Şifre, ayarlar, sayaçlar ve 7 günlük geçmiş silinecek.',
          'Uygulama ilk günkü haline dönecek.',
          '',
-         'Devam edilsin mi?'].join('\n'));
+         'Devam edilsin mi?'].join('\n'),
+        ['RESET',
+         '',
+         'Your password, settings, counters and the 7-day history will be deleted.',
+         'The app returns to its first-run state.',
+         '',
+         'Continue?'].join('\n')));
       if (!onay) return;
       silindi = true;
       try {
@@ -2221,9 +2234,12 @@
         + (g.sayi >= hedefAl() ? ' hedefte' : '')
         + (g.bugunMu ? ' bugun' : '');
       // Fare üstüne gelince kesin sayı görünsün
-      hucre.title = CS(`${g.bugunMu ? 'Bugün' : g.ad}: ${g.sayi} mola`,
-                       `${g.bugunMu ? 'Today' : C(g.ad)}: ${g.sayi} breaks`)
-                  + (g.sayi >= hedefAl() ? ' — hedef tamam' : '');
+      // #47 CEVIRI: "hedef tamam" kuyruğu CS()'nin DIŞINDA idi — İngilizce
+      // arayüzde bile düz Türkçe basılıyordu. Kuyruk da CS() içine alındı.
+      hucre.title = CS(`${g.bugunMu ? 'Bugün' : g.ad}: ${g.sayi} mola`
+                        + (g.sayi >= hedefAl() ? ' — hedef tamam' : ''),
+                       `${g.bugunMu ? 'Today' : C(g.ad)}: ${g.sayi} breaks`
+                        + (g.sayi >= hedefAl() ? ' — goal met' : ''));
 
       const sayi = document.createElement('b');
       sayi.textContent = g.sayi || '';
@@ -2312,6 +2328,16 @@
   og.anaBilgiTiklama.setAttribute('role', 'button');
   og.anaBilgiTiklama.setAttribute('aria-label', C('Başka bir bilgi göster'));
   og.anaBilgiTiklama.addEventListener('keydown', (e) => {
+    /* #9 KLAVYE — kart icinde gercek bir <a href="rehber.html"> var
+       (asagida index.html'de). Bu dinleyici karttan tasan (bubbling)
+       her Enter/Space'i yakaliyordu; odak baglantidaysa bile Enter
+       linki degil karti tetikliyor, preventDefault de linkin kendi
+       gezinmesini oncesinden iptal ediyordu. Klavye kullanicisi
+       rehbere hic ulasamiyordu (fare ile calisiyordu, o yuzden
+       once fark edilmedi). Yalniz olay GERCEKTEN kartin kendisinden
+       geldiyse calis; alt ogeler (link, dugme) kendi varsayilanini
+       kullansin. */
+    if (e.target !== og.anaBilgiTiklama) return;
     // Space sayfayı kaydırır; düğme gibi davranan öge bunu engellemeli.
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -5473,6 +5499,13 @@
        gelince bekletme". Sinir GORUNURLUK. */
     if (motor.durum === 'molaBekliyor') motor.molayaGec();
     ekraniCiz(motor.anlikDurum());
+    /* #102 WAKE LOCK — sekme arka plana gidince tarayici kilidi KENDI
+       birakiyor (WakeLock API'nin kurali budur) ve `uyanikTut()`
+       yalniz mola BASLARKEN (~2657) cagriliyordu; sekmeye don
+       DONULDUGUNDE yeniden istenmiyordu. Sonuc: mola ortasinda sekme
+       degistirip geri gelen kullanicida ekran mola bitmeden kararabilir
+       / kilitlenebiliyordu. Mola hala aciksa donuste kilidi tazele. */
+    if (molaAcik) uyanikTut();
   }
 
   /* `pagehide` DE DONDURUR — iOS'ta gerekli.

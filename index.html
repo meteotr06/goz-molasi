@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Göz Molası">
-<link rel="stylesheet" href="stil.css?s=v252">
+<link rel="stylesheet" href="stil.css?s=v254">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1123,7 +1123,11 @@
            veli alanin bosaldigini goruyor ama SEBEBINI duymuyordu.
            `role="alert"` ile ekran okuyucu metni ANINDA okuyor;
            `aria-describedby` ile alan da hataya bagli. -->
-      <p style="margin:0;font-size:0.8125rem;color:#f87171;min-height:18px"
+      <!-- #57 KONTRAST: satir-ici `color:#f87171` acik temada 2,78:1
+           olcumustu (esik 4,5:1) -- acik temada okunmuyordu. Renk artik
+           stil.css'te #sifreHata kurali uzerinden geliyor, tema-duyarli
+           `--yazi` + kalin yazi kullaniyor; bkz. stil.css. -->
+      <p style="margin:0;font-size:0.8125rem;min-height:18px"
          id="sifreHata" role="alert" aria-live="assertive"></p>
       <button type="button" class="dugme sade kucuk" id="sifreUnuttum"
               style="align-self:flex-start">Şifremi unuttum</button>
@@ -1134,17 +1138,17 @@
     </form>
   </dialog>
 
-  <script src="degisiklikler.js?s=v252"></script>
-  <script src="dil.js?s=v252"></script>
-  <script src="bilgiler.js?s=v252"></script>
-  <script src="bilgiler_en.js?s=v252"></script>
-  <script src="dunya.js?s=v252"></script>
-  <script src="egzersiz.js?s=v252"></script>
-  <script src="reklam.js?s=v252"></script>
-  <script src="kopru.js?s=v252"></script>
-  <script src="cekirdek.js?s=v252"></script>
-  <script src="mola_icerik.js?s=v252"></script>
-  <script src="arayuz.js?s=v252"></script>
+  <script src="degisiklikler.js?s=v254"></script>
+  <script src="dil.js?s=v254"></script>
+  <script src="bilgiler.js?s=v254"></script>
+  <script src="bilgiler_en.js?s=v254"></script>
+  <script src="dunya.js?s=v254"></script>
+  <script src="egzersiz.js?s=v254"></script>
+  <script src="reklam.js?s=v254"></script>
+  <script src="kopru.js?s=v254"></script>
+  <script src="cekirdek.js?s=v254"></script>
+  <script src="mola_icerik.js?s=v254"></script>
+  <script src="arayuz.js?s=v254"></script>
 <!-- UYGULAMA GERÇEKTEN BAŞLADI MI?
 
      Ölçüldü: önbellekte tek bir dosya eksik olunca (çevrimdışı,

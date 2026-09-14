@@ -693,6 +693,18 @@ body[data-durum="uyari"] .halka .dolu { stroke: var(--uyari); }
    `--vurgu` kullanmaya devam ediyor. */
 :root { --vurgu-metin: color-mix(in oklab, var(--vurgu) 55%, var(--yazi)); }
 
+/* #57 KONTRAST -- sifre hata metni.
+   index.html'de satir-ici `color:#f87171` vardi; acik temada olculdu:
+   2,78:1 (esik 4,5:1) -- okunmuyordu. `--mercan`/`--mercan-ham` da
+   `--vurgu` gibi ZEMIN/CERCEVE icin tasarlandi, yazi icin 17 tema
+   uzerinden OLCULMEDI (--vurgu-metin'in tersine); yeni bir karisim
+   orani icat edip yine olcmeden guvenmek ayni hatayi tekrarlardi.
+   Bunun yerine her temada zaten dogru kontrastta olan `--yazi`
+   kullanilir; kalin yazi ayirt edici kilar. Renk tek basina anlam
+   tasimadigi icin JS tarafinda mesajlarin basina "⚠ " da eklendi
+   (bkz. arayuz.js, sifreHata atamalari). */
+#sifreHata { color: var(--yazi); font-weight: 700; }
+
 [hidden] { display: none !important; }
 
 /* "Uygulama başlamadı" uyarısı. Stil dosyası gelmemiş olabilir diye

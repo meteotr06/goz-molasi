@@ -1604,6 +1604,17 @@ class MolaMotoru {
     this.sifirlanmaSebebi = saatDegisti
       ? { tur: 'saat-degisti' }
       : { tur: 'uzun-kapali', dakika: Math.round(kapaliKalan / 60) };
+    /* #72 SAYAC — KESINTISIZ SURE de sifirlanmali.
+       Bu dal "gercekten uzun kalinmis, gozler dinlendi" diyor (yukarida)
+       ama `kesintisizSure`ye hic dokunmuyordu; ayni sifirlama 540 ve
+       1128'de var (bosta'dan gercek uzaklasma, uzun mola bitisi) — burasi
+       UCUNCU "uzun yokluk" yolu ve unutulmustu. Sonuc: kapat-ac ile uzun
+       sure uzak kalan kullanicinin "2 saati asan kesintisiz calisma"
+       sayaci SIFIRLANMADAN calismaya devam ediyordu; kisi gercekte yeni
+       basliyor ama uygulama onu saatlerdir kesintisiz calisiyor saniyor,
+       yaninda olmadigi bir sureyi kesintisiz calismaya yazip uzun mola
+       onerisini yanlis zamanda tetikliyordu. */
+    this.istatistik.kesintisizSure = 0;   // gercekten dinlenildi (uzun kapali)
     return false;
   }
 }
@@ -1808,6 +1819,29 @@ const Gecmis = {
     };
   },
 
+  /* #82 SESSIZ YANLIS SAYI — BUGUN ICIN TEK YARDIMCI (K-102).
+     `sonGunler`, `seri` ve `haftaOzeti` UCU DE bugun icin CANLI
+     istatistigi (`bugunIstatistik`) dogrudan kullaniyordu, arsivdeki
+     (`Gecmis.oku()[bugun]`, `gunuIsle` ile yazilan) degerle hic
+     karsilastirmiyordu. Ayni "artan sayac asla azalmaz" kurali
+     `gunuIsle` (yazma yolu) ve motorun `arsivdenTazele`sinde
+     (kapat-ac yolu) zaten vardi — bu UC OKUMA yolu ondan gecmiyordu.
+
+     Sonuc: anlik kayit (`goz-molasi-v1`) diske yazilmadan kaybolursa
+     (iki sekme capraz yazmasi, tarayici depoyu temizlemesi, telefon
+     uygulamayi yarim kapatmasi) canli deger 0'a duser, ama arsiv o gun
+     icin daha once yazilmis DOGRU sayiyi hala tutar. Kullanici 7 gunluk
+     grafikte ve seride BUGUNU sifir gorur; cökme yok, uyari yok, sadece
+     yanlis sayi.
+
+     TAVAN VE YALNIZ YUKARI: sonuc arsivdeki degerden KUCUK OLAMAZ, ama
+     canli deger arsivden BUYUKSE (henuz diske yazilmamis en taze sayi)
+     o kazanir — `gunuIsle`deki `buyuk` ile ayni ilke, uc yerde elle
+     tekrar yazmak yerine burada. */
+  _buyuk(canli, arsiv) {
+    return Math.max(canli | 0, arsiv | 0);
+  },
+
   sonGunler(adet = 7, bugunIstatistik = null) {
     const veri = this.oku();
     const bugun = new Date();
@@ -1815,9 +1849,10 @@ const Gecmis = {
     for (let i = adet - 1; i >= 0; i--) {
       const t = new Date(bugun.getTime() - i * 86400000);
       const anahtar = this.gunAdi(t);
+      const arsivMola = (veri[anahtar] || {}).mola | 0;
       const sayi = (i === 0 && bugunIstatistik)
-        ? (bugunIstatistik.tamamlananMola | 0)
-        : ((veri[anahtar] || {}).mola | 0);
+        ? this._buyuk(bugunIstatistik.tamamlananMola, arsivMola)
+        : arsivMola;
       liste.push({ ad: GUN_ADLARI[t.getDay()], sayi, bugunMu: i === 0 });
     }
     return liste;
@@ -1862,9 +1897,14 @@ const Gecmis = {
       return {
         anahtar,
         ad: GUN_ADLARI[t.getDay()],
-        mola: canli ? (bugunIstatistik.tamamlananMola | 0) : ((kayit || {}).mola | 0),
-        atlanan: canli ? (bugunIstatistik.atlananMola | 0) : ((kayit || {}).atlanan | 0),
-        ekran: canli ? Math.round(bugunIstatistik.ekranSuresi || 0)
+        /* #82 SESSIZ YANLIS SAYI: bkz. `_buyuk` yorumu — bugun icin
+           canli ile arsivdeki karsilastirilip buyuk olan alinir, canli
+           tek basina guvenilmiyor. */
+        mola: canli ? this._buyuk(bugunIstatistik.tamamlananMola, (kayit || {}).mola)
+                    : ((kayit || {}).mola | 0),
+        atlanan: canli ? this._buyuk(bugunIstatistik.atlananMola, (kayit || {}).atlanan)
+                       : ((kayit || {}).atlanan | 0),
+        ekran: canli ? this._buyuk(Math.round(bugunIstatistik.ekranSuresi || 0), (kayit || {}).ekran)
                      : ((kayit || {}).ekran | 0),
         /* Kayıt YOKSA veri yok. Kayıt varsa sıfır bile olsa veridir:
            o gün uygulama açıktı ve mola verilmedi — bu bir bilgidir.
@@ -1969,9 +2009,15 @@ const Gecmis = {
   seri(bugunIstatistik = null, hedef = GUNLUK_HEDEF) {
     const veri = this.oku();
     const bugun = new Date();
-    const sayiOku = (t, i) => (i === 0 && bugunIstatistik)
-      ? (bugunIstatistik.tamamlananMola | 0)
-      : ((veri[this.gunAdi(t)] || {}).mola | 0);
+    // #82 SESSIZ YANLIS SAYI: bkz. `_buyuk` yorumu — canli deger
+    // kaybolduysa arsivdeki hala gecerli, seri BUGUN yuzunden erken
+    // bozulmamali.
+    const sayiOku = (t, i) => {
+      const arsivMola = (veri[this.gunAdi(t)] || {}).mola | 0;
+      return (i === 0 && bugunIstatistik)
+        ? this._buyuk(bugunIstatistik.tamamlananMola, arsivMola)
+        : arsivMola;
+    };
 
     let i = sayiOku(bugun, 0) >= hedef ? 0 : 1;
     let sayac = 0;
