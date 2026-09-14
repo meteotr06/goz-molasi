@@ -502,3 +502,34 @@ değildir.
 **Yapılacak.** Bekçi sınamasının bekleme toleransı yükün altında
 ölçülmeli; sabit bir `sleep` yerine "süreç göründü mü" diye yoklayan
 bir bekleyiş gerekiyor. Kod kusuru DEĞİL, sınama kusuru.
+
+
+## 14.09.2026 — OTURUM KAPANIŞI (limit)
+
+**Yayınlanmamış commit:** `e0b698b` (v254) — Sonnet'in 7 maddelik küçük
+paketi: klavyeyle rehber bağlantısı (#9), iki Türkçe kaçak (#47, #92),
+uzun yokluktan sonra `kesintisizSure` sıfırlanmıyordu (#72), Wake Lock
+geri dönüşte yeniden alınmıyordu (#102), şifre hata rengi 2,78:1 (#57),
+ve **#82**: `sonGunler`/`seri`/`haftaOzeti` bugün için arşivle
+`Math.max` almıyordu — 7 gün grafiği ve seri bugünü 0 gösterebiliyordu.
+Takım 22/23 (tek kırmızı `aile`, exe açık olduğu için ölçülemedi).
+**Sıradaki oturum: takımı exe kapalıyken koştur, yeşilse push.**
+
+**Yarım kalan iş (kullanıcı limit için durdurdu):** exe'nin web
+arayüzünü kendi penceresinde açması ("Arayüzü aç" düğmesi + yerel
+statik sunucu + açılışta aç ayarı). Sonnet ajanı derleme öncesinde
+durduruldu. Çalışma ağacında kalan değişiklik:
+    ?? BULGU-KARSITLIK-07-09-2026.md
+Bu değişiklikler DENETLENMEDİ — devam etmeden önce `git diff` oku.
+
+**Kullanıcı kararı:** öncelik MOBİL ("insanlar oradan daha çok
+kullanıyor"). Yol: yerli Android uygulaması (WebView + UsageStats + ön
+plan servisi). Engel: makinede araç zinciri yok (~1-1,5 GB). Kurulum
+için kullanıcı onayı bekleniyor; ilk adım "boş uygulama derlenip
+telefona atılıyor mu" kanıtı.
+
+**115 telefon bulgusu** (Sonnet, 14.09): 67 kapalı, 24 açık, 24
+ölçülemedi. Açık kalanların en ağırları: #21/27/37 (mimari, karar
+verildi: dürüst etiket + arka plan düğmesi), #28 PIN kaldırılınca aile
+kipi korumasız, #81/103 yaz saati sabiti, #115 çelişki uyarısı yanlış
+çarpım, #31 Vazgeç tema/canlılığı geri almıyor.
