@@ -2901,6 +2901,33 @@
     return CS(`${s} sa ${d % 60} dk`, `${s} h ${d % 60} min`);
   }
 
+  /** GRAFIK ICINDEKI SURE -- kisa bicim.
+
+      `sureMetni(3600)` "1 sa 0 dk" veriyor: dokuz karakter, murekkebi
+      37,2 piksel. Saatlik grafikte bir sutun 375 piksellik telefonda
+      10,8 piksel (olculdu 25.09.2026, http ile). Yani cubuk ustu yazi
+      kendi sutunundan 3,5 KAT genis cikiyor ve komsusunun uzerine
+      biniyordu -- ekranda "1 h 0m0m0m0m0min" gibi bir yigin.
+
+      Kovalar cekirdekte 3600'de kirpiliyor (cekirdek.js), yani bir
+      kovanin en buyuk degeri tam bir saat. Dakika cinsinden yazinca
+      en uzun metin "60dk" -- dort karakter, her zaman. Saat+dakika
+      birlesigi ("1sa30") hem daha uzun hem daha az okunur oluyordu. */
+  function kisaSure(sn) {
+    const t = Math.round(+sn || 0);
+    if (t < 60) return CS(`${t}sn`, `${t}s`);
+    /* ASAGI yuvarlaniyor, YUKARI degil -- `sureMetni` de oyle yapiyor
+       (`Math.floor(t / 60)`). Once `Math.round` yazmistim ve olcumde
+       yakalandi: 387 saniyelik bir kovada cubugun ustunde "7m",
+       hemen altindaki cumlede "6 min" yaziyordu. Ayni sureyi iki ayri
+       sayiyla gosteren ekran, birini YANLIS gosteriyor demektir. */
+    const d = Math.floor(t / 60);
+    // Kirpma bozulur da 100 dakikayi asan bir kova gelirse yazi yine
+    // dort karakteri gecmesin.
+    if (d >= 100) return CS(`${Math.floor(d / 60)}sa`, `${Math.floor(d / 60)}h`);
+    return CS(`${d}dk`, `${d}m`);
+  }
+
   /* Kacinci gune bakiyoruz: 0 = bugun, 1 = dun, ... En fazla alti gun
      geriye, cunku gunluk gecmis yedi gun saklaniyor. */
   /* Ayrinti satiri, cizimin KULLANDIGI kovalari okumali -- kendisi
@@ -3249,11 +3276,49 @@
       }
     }
 
-    /* En yogun uc saatin esigi. Ucten az dolu saat varsa hepsi
-       yaziliyor. */
-    const doluDegerler = kovalar.map((x) => +x || 0)
-      .filter((x) => x > 0).sort((a, b) => b - a);
-    const esik = doluDegerler.length ? doluDegerler[Math.min(2, doluDegerler.length - 1)] : 0;
+    /* EN YOGUN UC SAAT -- ESIKLE DEGIL, SIRAYLA.
+
+       Once esik karsilastirmasiyla seciliyordu:
+       `esik = ucuncu buyuk deger`, sonra `deger >= esik`. Bu,
+       BERABERLIKTE gecirir. Kovalar cekirdekte 3600'de kirpildigi
+       icin bilgisayar basinda gecen her TAM saat birebir 3600 olur --
+       yani beraberlik istisna degil, olagan hal.
+
+       Olculdu (25.09.2026, http, 375 piksel): sekiz saati dolu bir is
+       gununde UC degil SEKIZ etiket ciziliyor, 13 cifti ust uste
+       biniyordu. Yukaridaki yorumun kendi kurali cignenmis oluyordu:
+       "okunmayan bir etiket, olmayan bir etiketten kotudur".
+
+       Iki kural birden:
+       1. Sira ile en fazla UC saat -- beraberlik sayiyi buyutemez.
+       2. Yanyana iki etiket YOK. Kisa bicimde bile murekkep ~20
+          piksel, sutun 10,8; aralarinda en az bir bos sutun kalmali.
+          Bos sutun birakmadan sigdiginda etiket yine okunmuyordu. */
+    const ETIKET_SAYISI = 3;
+    const yaziliSaatler = new Set();
+    kovalar
+      .map((x, i) => [+x || 0, i])
+      .filter(([d]) => d > 0)
+      // Beraberlikte kucuk saat once: secim rastgele degil, her
+      // cizimde AYNI sonucu versin (ayni gun iki kez cizilince
+      // etiketlerin yer degistirmesi "sayi degisti" gibi okunuyordu).
+      .sort((a, b) => b[0] - a[0] || a[1] - b[1])
+      .forEach(([, i]) => {
+        if (yaziliSaatler.size >= ETIKET_SAYISI) return;
+        if (yaziliSaatler.has(i - 1) || yaziliSaatler.has(i + 1)) return;
+        yaziliSaatler.add(i);
+      });
+
+    /* EN YOGUN SAAT TEK TANE -- ustteki cumleyle AYNI saat.
+
+       Cumle (`saatlikAlt` ve rozet) `indexOf` kullaniyor, yani
+       maksimuma ulasan ILK saati soyluyor. Grafik ise `deger ===
+       gercekEnCok` diyerek maksimuma esit BUTUN saatleri
+       isaretliyordu. Sekiz tam saatlik bir gunde ekranda "en yogun
+       saat 09:00" yaziyor, eksende ise sekiz saat birden koyu
+       cikiyordu (olculdu: "0910111213141516"). Ayni soruya iki ayri
+       cevap veren arayuz, yanlis cevap veren arayuzdur. */
+    const enYogunIndeks = kovalar.indexOf(gercekEnCok);
 
     saatlikSonOlcusuz = olcusuzKovalar;
 
@@ -3284,7 +3349,7 @@
          "en yogun saat 07:00" diyor; grafikte o saati GOZLE bulmanin
          yolu olmaliydi. */
       const eksenOge = og.saatlikEksen && og.saatlikEksen.children[s];
-      const yogun = (gercekEnCok > 0 && deger === gercekEnCok);
+      const yogun = (gercekEnCok > 0 && s === enYogunIndeks);
       if (eksenOge) {
         if (yogun) {
           if (eksenOge.dataset.yogun !== '1') {
@@ -3306,8 +3371,7 @@
          etiketten kotudur. */
       const yazi = sutun.firstElementChild;
       if (yazi) {
-        const gorunsun = deger > 0 && esik > 0 && deger >= esik;
-        const metin = gorunsun ? sureMetni(deger) : '';
+        const metin = yaziliSaatler.has(s) ? kisaSure(deger) : '';
         if (yazi.textContent !== metin) yazi.textContent = metin;
       }
     }
@@ -3378,7 +3442,7 @@
           : CS(`${gunSozu}: ölçülen süre yok.`,
                `${gunSozu}: no measured time.`);
       } else {
-        const enYogun = kovalar.indexOf(gercekEnCok);
+        const enYogun = enYogunIndeks;
         og.saatlikAlt.textContent = CS(
           `${gunSozu}: toplam ${sur(toplam)} · en yoğun saat `
           + `${String(enYogun).padStart(2, '0')}:00`,
