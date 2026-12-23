@@ -111,7 +111,7 @@ const MolaIcerik = (() => {
           const k = {
             enlem: enlem,
             boylam: boylam,
-            ad: await yerAdiBul(enlem, boylam),
+            ad: '',
           };
           konumYaz(k);
           coz({ konum: k });
@@ -125,16 +125,18 @@ const MolaIcerik = (() => {
     });
   }
 
-  /** Koordinattan şehir adı. Bulunamazsa boş döner — kritik değil. */
-  async function yerAdiBul(enlem, boylam) {
-    try {
-      const u = `https://geocoding-api.open-meteo.com/v1/search?latitude=${enlem}` +
-                `&longitude=${boylam}&count=1&language=tr&format=json`;
-      const c = await fetch(u);
-      const d = await c.json();
-      return (d.results && d.results[0] && d.results[0].name) || '';
-    } catch { return ''; }
-  }
+  /* KOORDINATTAN SEHIR ADI ARANMIYOR (23.12.2026).
+
+     Burada `yerAdiBul` vardi: konumu `geocoding-api.../search?latitude=`
+     adresine gonderip sehir adi istiyordu. O uc TERS ARAMA YAPMIYOR,
+     yalniz `name` kabul ediyor. Olculdu: her istek 400 donuyor
+     ("No String was found at 'name'"), ad hicbir zaman gelmiyordu.
+
+     Yani konum, karsiliginda hicbir sey alinmadan ucuncu bir sunucuya
+     daha gidiyor ve her basista konsola hata dusuyordu. Ekran bundan
+     etkilenmiyor: ad bos iken satir yalniz hava bilgisini yaziyor
+     (`havaDurumunuGoster`, `havaKarti`). Sehir adi isteyen kullanici
+     sehri aramadan secebiliyor; o yol adi aramanin kendisinden aliyor. */
 
   /** Şehir araması — dünya çapında çalışır, anahtar istemez. */
   async function sehirAra(metin) {

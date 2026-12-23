@@ -307,13 +307,36 @@ body {
 }
 
 /* ---------------- Üst şerit ---------------- */
+/* BUYUK YAZIDA AYARLAR DUGMESI EKRANIN DISINA CIKIYORDU.
+
+   Olculdu (23.12.2026, test-cihaz-uclari.html): kok punto %200 iken
+   320 piksel genislikte marka 150 + uc dugme 132 + araliklar 30 = 312
+   piksel, sigan yer 273. `#ayarDugme` sag kenari 328'de kaliyordu ve
+   govde `overflow-x: hidden` oldugu icin KIRPILIYORDU: buyuk yazi
+   kullanan biri ayarlara hic ulasamiyordu.
+
+   Uc dugme bir grupta; sigmazsa grup BUTUN olarak alt satira, saga
+   iniyor. Normal yazida hicbir sey degismiyor: tek satira sigiyor. */
 .ust {
   width: 100%;
   max-width: 720px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
+.ust-dugmeler {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+/* `flex: 1 1 0` SART: satir kirma karari ogenin TABAN genisligine
+   gore veriliyor. Taban `auto` iken marka alt yazinin tek satirlik
+   genisligini istiyordu ve normal yazida 320 pikselde de dugmeler
+   bosuna alt satira iniyordu (olculdu). Taban 0 iken en dar hali
+   (`min-width: auto`) sayiliyor; sigarsa tek satir, kalan yeri marka
+   aliyor ve alt yazisi eskisi gibi kirilarak sigiyor. */
 .marka {
   display: flex;
   align-items: center;
@@ -321,6 +344,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.2px;
   margin-right: auto;
+  flex: 1 1 0;
 }
 .marka img { width: 30px; height: 30px; border-radius: 8px; }
 .marka small {
@@ -836,8 +860,15 @@ h1, h2, h3, h4, .marka > div {
 }
 
 /* ---------------- SEKME ÇUBUĞU ---------------- */
+/* SEKMELER DE AYNI OLCUMDE TASIYORDU: %200 yazida uc sekmenin en
+   dar hali 340 piksel, sigan yer 273; "Bilgiler" 353'e kadar tasip
+   kirpiliyordu. Yatay ic bosluk 18'den 6 piksele indi -- sekmeler
+   `flex: 1` ile esit paylastigi icin yer varken gorunum ayni kaliyor,
+   bosluk yalniz sikisinca kuculuyor. Daha buyuk yazida son care satir
+   kirmak: tasip gorunmez olmaktan iyidir. */
 .sekme-cubugu {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   width: 100%;
   max-width: 720px;
@@ -858,7 +889,7 @@ h1, h2, h3, h4, .marka > div {
   font-size: 0.833333rem;
   flex: 1;
   min-height: 44px;
-  padding: 10px 18px;
+  padding: 10px 6px;
   border: 0;
   border-radius: 999px;
   background: none;

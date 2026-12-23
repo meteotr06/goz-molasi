@@ -97,6 +97,12 @@ const SOZLUK = {
   'Link kopyalandı': 'Link copied',
   'Paylaş': 'Share',
   'Linki kopyala:': 'Copy the link:',
+  /* Rapor sekmesi: gun gezinme dugmeleri ve seviye cubugu. Yalniz
+     `aria-label` olarak duruyorlar; ekran okuyucu Ingilizce kipte
+     bunlari Turkce okuyordu (23.12.2026, test-dil.html). */
+  'Önceki gün': 'Previous day',
+  'Sonraki gün': 'Next day',
+  'Seviye ilerlemesi': 'Level progress',
 
   /* ---- Hafta grafiği: gün adları ----
      Grafik yalnızca VERİ VARKEN çiziliyor; boş geçmişle sınama
@@ -439,6 +445,8 @@ const SOZLUK = {
   'Kapalı — mola gelmesin': 'Off — no breaks',
   'Ayrı saat aralığı': 'Separate hours',
   'Hafta sonu saatleri': 'Weekend hours',
+  'Hafta sonu saatleri — başlangıç': 'Weekend hours — start',
+  'Hafta sonu saatleri — bitiş': 'Weekend hours — end',
   'Seri ve etiketler bu hedefe göre çalışır':
     'Your streak and labels follow this goal',
   'Yeni Göz': 'New Eye',
@@ -458,6 +466,8 @@ const SOZLUK = {
     + 'this is a limit, not a lock: it can be opened in another browser.',
   'Günlük ekran süresi': 'Daily screen time',
   'Yasak saatler': 'Blocked hours',
+  'Yasak saatler — başlangıç': 'Blocked hours — start',
+  'Yasak saatler — bitiş': 'Blocked hours — end',
   'Bu saatlerde uygulama açılmaz': 'The app will not open during these hours',
   'Yasak aralığı': 'Blocked range',
   'Aile kipi için önce bir şifre koy (Kilit bölümünden).':

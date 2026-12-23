@@ -516,11 +516,48 @@ class MolaMotoru {
        `gizlenmeAni` yoksa (hiç gizlenmeden gelen hareket) eski ölçüye
        düşülür; ekran kilidi kanıtı ve gerçek uzun yokluk hâlâ
        sıfırlar — S-1c bunu koruyor. */
-    const uzaktaKalinan = (this.gizlenmeAni != null)
+    const gizliKaldi = this.gizlenmeAni != null;
+    const uzaktaKalinan = gizliKaldi
       ? (simdi - this.gizlenmeAni)
       : (simdi - this.sonHareket);
     this.gizlenmeAni = null;
     this.sonHareket = simdi;
+
+    /* CALISAN SAYACTA DA GERCEK YOKLUK SIFIRLIYOR (23.12.2026).
+
+       06.09.2026'da `gizlendi()` dondurmayi birakti (kullanici karari:
+       sayac arka planda islesin). O commit "gercek yokluk hala
+       sifirliyor, o karar hareketVar'da ve ona dokunulmadi" diyordu --
+       ama asagidaki karar YALNIZ 'bosta' dalindaydi ve sayfayi 'bosta'ya
+       sokan tek yol `gizlendi()` idi. Dondurma kalkinca dal OLDU.
+       Olculdu (_sinama/sinama-sifirlanma.js S-1c): 20 dakika gizli
+       kalan masaustu sayaci 1200 yerine 240 sn gosteriyordu; donuste
+       sifirlanmak yerine bekleyen mola dayatiliyordu.
+
+       Kosul `gizliKaldi`: yokluk SAYFANIN GIZLI KALDIGI sureden
+       olculuyor. Gorunur sayfada dokunmadan okuyan kullanici sifirlanmaz
+       (tik'in kurali: ekran gorunuyorsa goz calisiyor, S-1).
+
+       Telefonda (ayar kapali) sayac ellenmiyor. Bekleyen mola varken ya
+       da sure bitmisken "kaldigi yerden devam ediyor" demek, hemen
+       ardindan acilan molayla celisirdi; o durumda duyuru yapilmiyor. */
+    if ((this.durum === 'calisiyor' || this.durum === 'uyari'
+         || this.durum === 'molaBekliyor') && (gizliKaldi || this.ekranKilitlendi)) {
+      const uzunEsik = Math.max(this.ayarlar.dinlenmeEsigi, 900) * 1000;
+      const gercektenUzaklasti = this.ekranKilitlendi || uzaktaKalinan > uzunEsik;
+      this.ekranKilitlendi = false;
+      if (!gercektenUzaklasti) return;
+      this.istatistik.kesintisizSure = 0;
+      const sifirlanacak = this.ayarlar.uzakKalincaSifirla !== false;
+      if (sifirlanacak) {
+        this.gecikmisMola = null;
+        this.sifirla();
+      }
+      if (sifirlanacak || (this.durum !== 'molaBekliyor' && this.kalanSaniye() > 0)) {
+        this._duyur('dinlenildi', Math.round(uzaktaKalinan / 1000), sifirlanacak);
+      }
+      return;
+    }
 
     if (this.durum === 'bosta') {
       // Sayacı sıfırlamak "gözlerin dinlendi, baştan başla" demektir.

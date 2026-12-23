@@ -161,16 +161,25 @@ window.__cekirdekHazir = window.__onbellekHazir.then(function () {
 
      BU BEKLENTİYİ "DÜZELTİP" 30 saniyeye geri çeken biri, kullanıcının
      şikâyet ettiği pusuyu geri getirir. */
+  /* BEKLENTI 23.12.2026'DA YENIDEN GUNCELLENDI. Ayni gun (06.09)
+     ikinci bir kullanici karari geldi: "bu mola beklemesin ya, direkt
+     yapsin" ve once "sayac bastan kurulmasin" ("kendini sifirlayip
+     duruyor"). Kod o gunden beri sayaci 20:00'a KURMUYOR; durum
+     'molaBekliyor' oluyor ve donuste mola baslatiliyor (arayuz.js,
+     donusuIsle). Yukaridaki `kalanSn > 60` olcutu ARADAKI sozlesmeydi.
+     Korunan sey ayni: sayac sifirlanmiyor, mola kaybolmuyor, karar
+     sebebi uydurulmuyor. Sayfa acilirken degil KULLANICI DONUNCE
+     basliyor -- gizliyken hicbir sey acilmiyor (tik, 'molaBekliyor'). */
   (function () {
     var m = motorKur();
     var sonuc = m.sayaciGeriYukle(kayit('calisiyor', 3, 60));
     var kalanSn = Math.round((m.hedefZaman - Date.now()) / 1000);
     yaz('3 dk uzakta, mola 2 dk önce düştü',
-        'mola TEKLİF edilsin, sayaç sıfırlanmasın, pusu kurulmasın',
-        (sonuc ? 'devam + sayaç ' + kalanSn + ' sn' : 'SIFIRLANDI')
+        'sıfırlanmasın, mola beklesin (molaBekliyor + teklif)',
+        (sonuc ? m.durum + ' + sayaç ' + kalanSn + ' sn' : 'SIFIRLANDI')
           + (m.gecikmisMola ? ' + mola teklif edildi' : ' + TEKLİF YOK'),
-        sonuc === true && !!m.gecikmisMola && !m.sifirlanmaSebebi
-          && kalanSn > 60);
+        sonuc === true && m.durum === 'molaBekliyor' && !!m.gecikmisMola
+          && !m.sifirlanmaSebebi && kalanSn <= 1);
   }());
 
   // ---- 3) Aynı durum, ESKİ 60 sn penceresiyle sıfırlanırdı ----
@@ -423,41 +432,60 @@ window.__cekirdekHazir = window.__onbellekHazir.then(function () {
       return m;
     }
 
-    // 1) Gizlenince O ANDA donmalı.
+    /* BEKLENTILER 23.12.2026'DA GUNCELLENDI.
+       1-4 "gizlenince sayac DONAR" sozlesmesini olcuyordu. 06.09.2026
+       kullanici karariyla (v227, b6e9e04) sayac gizliyken ISLIYOR:
+       "bu sadece ben bakarken artiyor la". O gunden beri bu dort
+       madde kodu degil eski karari olcuyor ve kirmiziydi.
+       Yukaridaki kusur zinciri (kilit -> 00:00) yeni sozlesmede KUSUR
+       DEGIL: sure dolduysa mola hak edilmistir ve donuste verilir.
+       Kusur olan, molanin KAYBOLMASI ya da sayacin sebepsiz 20:00'a
+       donmesiydi; asagidaki maddeler onu olcuyor. */
+
+    /* 1) Gizlenince sayaç İŞLER, gizlenme ANI kaydedilir. */
     var m1 = telefonMotoru();
     m1.gizlendi();
-    yaz('gizlenince sayaç O ANDA donuyor', 'bosta / 900 sn',
-        m1.durum + ' / ' + Math.round(m1.kalanDondurulmus) + ' sn',
-        m1.durum === 'bosta' && Math.round(m1.kalanDondurulmus) === 900);
+    var an1 = m1.gizlenmeAni != null ? Math.round((Date.now() - m1.gizlenmeAni) / 1000) : null;
+    yaz('gizlenince sayaç işler, gizlenme anı kaydedilir', 'calisiyor / an 0 sn',
+        m1.durum + ' / an ' + (an1 === null ? 'YOK' : an1 + ' sn'),
+        m1.durum === 'calisiyor' && an1 !== null && an1 <= 1);
 
-    // 2) ASIL KUSUR: 30 dk kilitten sonra dönüşte 00:00 OLMAMALI.
+    /* 2) 30 dk kilit (telefon, sıfırlama kapalı): mola KAYBOLMAZ, 20:00 olmaz. */
     var m2 = telefonMotoru();
     m2.gizlendi();
-    m2.hedefZaman -= 1800 * 1000;        // telefon 30 dk kilitli
+    m2.hedefZaman -= 1800 * 1000;
+    m2.gizlenmeAni -= 1800 * 1000;
     m2.sonHareket = Date.now() - 1800 * 1000;
-    m2.hareketVar();                     // kilit açıldı
-    var k2 = Math.round(m2.kalanSaniye());
-    yaz('30 dk kilit sonrası dönüş', 'kaldığı yerden (900 sn)',
-        k2 + ' sn', k2 === 900);
+    m2.hareketVar();
+    m2.tik();
+    yaz('30 dk kilit sonrası dönüş (telefon)', 'mola düşer, sayaç 20:00 olmaz',
+        m2.durum + ' / ' + Math.round(m2.kalanSaniye()) + ' sn',
+        m2.durum === 'mola' || m2.durum === 'molaBekliyor');
 
-    // 3) TERS DAL — dondurma olmasaydı 0 görülürdü. Sınamanın
-    //    bozulunca BAĞIRDIĞINI gösterir (K-58).
+    /* 3) KARŞI DAL — masaüstü (sıfırlama açık): 30 dk gerçek yokluk baştan
+       başlatır. Bu dal 06.09'dan 23.12'ye kadar ÖLÜYDÜ (bkz. cekirdek.js
+       hareketVar). */
     var m3 = telefonMotoru();
-    m3.hedefZaman -= 1800 * 1000;        // gizlendi() ÇAĞRILMADI
+    m3.ayarlar.uzakKalincaSifirla = true;
+    m3.gizlendi();
+    m3.hedefZaman -= 1800 * 1000;
+    m3.gizlenmeAni -= 1800 * 1000;
+    m3.hareketVar();
     var k3 = Math.round(m3.kalanSaniye());
-    yaz('ters dal: dondurmadan 30 dk', '0 sn (kusurun kendisi)',
-        k3 + ' sn', k3 === 0);
+    yaz('masaüstü: 30 dk gerçek yokluk', 'baştan (1200 sn)', m3.durum + ' / ' + k3 + ' sn',
+        m3.durum === 'calisiyor' && Math.abs(k3 - 1200) <= 2);
 
-    // 4) Mola eşiğindeyken kilitlenmek molayı KAYBETMEMELİ.
+    /* 4) Mola eşiğindeyken 10 dk kilit: mola KAYBOLMAMALI. */
     var m4 = telefonMotoru();
     m4.hedefZaman = Date.now() + 5 * 1000;
     m4.gizlendi();
     m4.hedefZaman -= 600 * 1000;
+    m4.gizlenmeAni -= 600 * 1000;
     m4.sonHareket = Date.now() - 600 * 1000;
     m4.hareketVar();
-    var k4 = Math.round(m4.kalanSaniye());
-    yaz('mola 5 sn kalmışken 10 dk kilit', 'mola kaybolmasın (≤5 sn)',
-        k4 + ' sn', k4 > 0 && k4 <= 5);
+    m4.tik();
+    yaz('mola 5 sn kalmışken 10 dk kilit', 'mola kaybolmasın', m4.durum,
+        m4.durum === 'mola' || m4.durum === 'molaBekliyor');
 
     // 5) MOLADA gizlenmek dondurmamalı: gözler zaten dinleniyor.
     var m5 = motorKur();
