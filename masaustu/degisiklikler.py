@@ -7,6 +7,19 @@ değiştir, sonra `python masaustu/degisiklikler_uret.py` çalıştır.
 
 DEGISIKLIKLER = [
     {
+        'surum': 255,
+        'tarih': '23 Aralık 2026',
+        'masaustu_surum': None,
+        'ozet': 'Uzun süre uzak kalınca sayaç yine baştan başlıyor; büyük yazıda Ayarlar düğmesi yeniden görünüyor.',
+        'ayar_gozden_gecir': False,
+        'maddeler': [
+            'Uygulama <b>15 dakikadan uzun</b> arka planda kaldıysa (ekran kilitlendi, başka sekmede çalıştın) sayaç yine <b>baştan başlıyor</b>. Bir süredir başlamıyordu ve dönünce bekleyen mola hemen açılıyordu — oysa gözlerin zaten dinlenmişti. Telefonda “Uzun süre uzak kalınca sayacı sıfırla” ayarı kapalıysa hiçbir şey değişmedi.',
+            'Yazıları büyüten cihazlarda (yüzde 200) <b>Ayarlar</b> düğmesi ve <b>Bilgiler</b> sekmesi ekranın dışına taşıyor, basılamıyordu. Artık sığmazsa alt satıra geçiyor.',
+            '“Konumumu kullan” düğmesi konumunu, hiçbir sonuç vermeyen ikinci bir adrese de gönderiyordu. O istek <b>kaldırıldı</b>; konumun artık yalnızca hava durumu ve hava kalitesi için gidiyor.',
+            'Ekran okuyucu İngilizce kipte yedi düğme adını Türkçe okuyordu; çevrildi.',
+        ],
+    },
+    {
         'surum': 151,
         'tarih': '29 Ağustos 2026',
         'masaustu_surum': '1.3',

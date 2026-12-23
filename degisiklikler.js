@@ -29,6 +29,52 @@
  *   ertelemiş olursun.
  */
 const DEGISIKLIKLER = [
+  /* `masaustuSurum` BILEREK YOK: bu uc duzeltme yalniz web surumunde.
+     Masaustu karti `masaustuSurum` eslesen EN YENI kaydi gosteriyor;
+     '1.3' yazilsaydi derlenen exe, kendisinde olmayan duzeltmeleri
+     anlatirdi. */
+  {
+    surum: 255,
+    tarih: '23 Aralık 2026',
+    ozet: 'Uzun süre uzak kalınca sayaç yine baştan başlıyor; büyük yazıda '
+      + 'Ayarlar düğmesi yeniden görünüyor.',
+    ayarGozdenGecir: false,
+    maddeler: [
+      'Uygulama <b>15 dakikadan uzun</b> arka planda kaldıysa (ekran '
+        + 'kilitlendi, başka sekmede çalıştın) sayaç yine <b>baştan '
+        + 'başlıyor</b>. Bir süredir başlamıyordu ve dönünce bekleyen mola '
+        + 'hemen açılıyordu — oysa gözlerin zaten dinlenmişti. Telefonda '
+        + '“Uzun süre uzak kalınca sayacı sıfırla” ayarı kapalıysa hiçbir şey '
+        + 'değişmedi.',
+      'Yazıları büyüten cihazlarda (yüzde 200) <b>Ayarlar</b> düğmesi ve '
+        + '<b>Bilgiler</b> sekmesi ekranın dışına taşıyor, basılamıyordu. '
+        + 'Artık sığmazsa alt satıra geçiyor.',
+      '“Konumumu kullan” düğmesi konumunu, hiçbir sonuç vermeyen ikinci bir '
+        + 'adrese de gönderiyordu. O istek <b>kaldırıldı</b>; konumun artık '
+        + 'yalnızca hava durumu ve hava kalitesi için gidiyor.',
+      'Ekran okuyucu İngilizce kipte yedi düğme adını Türkçe okuyordu; '
+        + 'çevrildi.',
+    ],
+    ozetEn: 'The timer starts over again after a long time away; with large '
+      + 'text the Settings button is visible again.',
+    tarihEn: '23 December 2026',
+    maddelerEn: [
+      'If the app was in the background for <b>more than 15 minutes</b> '
+        + '(screen locked, working in another tab) the timer <b>starts over</b> '
+        + 'again. For a while it did not, and the waiting break opened as soon '
+        + 'as you came back — even though your eyes had already rested. On a '
+        + 'phone with “Reset the timer after a long absence” turned off, nothing '
+        + 'changed.',
+      'On devices with enlarged text (200 percent) the <b>Settings</b> button '
+        + 'and the <b>Facts</b> tab ran off the screen and could not be '
+        + 'pressed. They now move to the next line when they do not fit.',
+      'The “Use my location” button also sent your location to a second '
+        + 'address that never returned anything. That request is <b>gone</b>; '
+        + 'your location is now sent only for the weather and air quality.',
+      'In English mode the screen reader read seven button names in Turkish; '
+        + 'they are translated now.',
+    ],
+  },
   {
     surum: 151,
     masaustuSurum: '1.3',
