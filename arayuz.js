@@ -2593,20 +2593,21 @@
     molaIpucuGoster();
   });
 
-  let ipucuZaman = 0;
+  let ipucuZaman = 0, molaGecen = 0;
   function molaIpucuGoster() {
     const e = $('molaIpucu');
     if (!e) return;
     /* ÜÇ DURUM. Eskiden ikiydi ve ikincisi "birkaç saniye kaldı"
        diyordu — yirmi dakikalık uzun molada düpedüz yalan. */
+    const kaldi = Math.max(1, Math.ceil(ACIL_CIKIS_ESIGI - molaGecen));
     e.textContent = motor.ayarlar.molaAtlanabilir
       ? CS('Mola sürüyor. Geçmek için aşağıdaki düğmeyi basılı tut.',
            'Break in progress. Press and hold the button below to skip it.')
       : acilKip
         ? CS('Mola sürüyor. Bitirmek için aşağıdaki düğmeyi basılı tut.',
              'Break in progress. Press and hold the button below to end it.')
-        : CS(`Mola sürüyor. ${ACIL_CIKIS_ESIGI} saniye sonra bitirme düğmesi çıkar.`,
-             `Break in progress. An end-break button appears after ${ACIL_CIKIS_ESIGI} seconds.`);
+        : CS(`Mola sürüyor. ${kaldi} saniye sonra bitirme düğmesi çıkar.`,
+             `Break in progress. An end-break button appears in ${kaldi} s.`);
     e.hidden = false;
     clearTimeout(ipucuZaman);
     ipucuZaman = setTimeout(() => { e.hidden = true; }, 2500);
@@ -3564,7 +3565,7 @@
   function acilCikisiTazele(kalan) {
     if (!molaAcik || !og.atla) return;
     if (motor.ayarlar.molaAtlanabilir) { acilKip = false; return; }
-    const gecen = molaSuresiAl() - kalan;
+    const gecen = molaGecen = molaSuresiAl() - kalan;
     const acilmali = gecen >= ACIL_CIKIS_ESIGI;
     if (acilmali === acilKip) return;
     acilKip = acilmali;
