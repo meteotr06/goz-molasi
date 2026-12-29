@@ -29,6 +29,27 @@
  *   ertelemiş olursun.
  */
 const DEGISIKLIKLER = [
+  /* `masaustuSurum` yok: yalniz web surumu degisti. */
+  {
+    surum: 257,
+    tarih: '29 Aralık 2026',
+    ozet: 'Yeni görünüm: büyük sayaç, sade ekran, daha açık bir mola ekranı.',
+    ayarGozdenGecir: false,
+    maddeler: [
+      'İlk ekranda yalnız sayaç, başlat ve şimdi mola ver var. Rapor, Bilgiler '
+        + 've Ayarlar bir dokunuş uzakta.',
+      'Mola atlanabiliyorsa mola ekranında <b>5 dk ertele</b> de çıkıyor.',
+      'Kayıtların ve ayarların olduğu gibi duruyor.',
+    ],
+    ozetEn: 'New look: a big timer, a simpler screen and a clearer break screen.',
+    tarihEn: '29 December 2026',
+    maddelerEn: [
+      'The first screen has only the timer, start and take a break now. Report, '
+        + 'Facts and Settings are one tap away.',
+      'If breaks can be skipped, the break screen also offers <b>Snooze 5 min</b>.',
+      'Your records and settings are exactly as they were.',
+    ],
+  },
   /* `masaustuSurum` yok: yalniz web surumu degisti (asagidaki kayitla ayni sebep). */
   {
     surum: 256,

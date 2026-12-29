@@ -17,7 +17,7 @@ const tazeAl = async (k, u) => {
 
 /* Servis işçisi — uygulamanın çevrimdışı çalışmasını sağlar.
    Sürümü değiştirirsen tarayıcı eski dosyaları atar. */
-const SURUM = 'goz-molasi-v256';
+const SURUM = 'goz-molasi-v257';
 
 const DOSYALAR = [
   './',

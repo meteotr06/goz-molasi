@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Göz Molası — Ekran Başında Göz Yorgunluğu İçin 20-20-20 Hatırlatıcısı</title>
 <meta name="description" content="Ekran başında göz yorgunluğu için ücretsiz 20-20-20 hatırlatıcısı. Her 20 dakikada bir 20 saniye mola verdirir. Kurulum yok, çevrimdışı çalışır.">
-<meta name="theme-color" content="#122d36">
+<meta name="theme-color" content="#f1f7f5">
 <!-- AdSense site doğrulaması. Reklamların açılması için yeterli DEĞİL;
      reklam kodu reklam.js'te ve numaralar girilene kadar kapalı. -->
 <meta name="google-adsense-account" content="ca-pub-4471538043632173">
@@ -34,7 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Göz Molası">
-<link rel="stylesheet" href="stil.css?s=v256">
+<link rel="stylesheet" href="stil.css?s=v257">
+<!-- Kayıtlı temayı ilk boyamadan önce koy; açılışta başka renk parlamasın. -->
+<script>try{document.documentElement.dataset.tema=JSON.parse(localStorage.getItem('goz-molasi-v1')||'{}').tema||'beyaz'}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,1101 +61,679 @@
 </head>
 <body data-durum="hazir">
 
-  <!-- iOS için adım adım anlatım -->
-  <dialog class="ayarlar" id="iosPencere">
-    <div class="ayar-govde">
-      <h2>Ana ekrana ekle</h2>
-      <ol class="ios-adim">
-        <li>Safari'nin altındaki <b>Paylaş</b> düğmesine bas
-          <span class="ios-simge">⬆️</span> (kare içinde yukarı ok)</li>
-        <li>Listeyi aşağı kaydır, <b>“Ana Ekrana Ekle”</b> seç</li>
-        <li>Sağ üstten <b>Ekle</b> de</li>
-      </ol>
-      <p class="ipucu">Artık normal bir uygulama gibi açılır, internet olmadan da
-        çalışır ve tarayıcı çubuğu görünmez.</p>
-    </div>
-    <div class="ayar-alt">
-      <button class="dugme ana" id="iosTamam">Anladım</button>
-    </div>
-  </dialog>
+<!-- TEK ÇİZGİ KALINLIĞINDA SİMGELER. Ekranda emoji simge yok; hepsi buradan. -->
+<svg class="simgeler" aria-hidden="true" focusable="false">
+  <symbol id="s-bas" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="s-dur" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="s-basa" viewBox="0 0 24 24"><path d="M5 5v5h5M5.6 14.5A7 7 0 1 0 6.5 8L5 10"/></symbol>
+  <symbol id="s-can" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5zM10 20.5h4"/></symbol>
+  <symbol id="s-sayac" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></symbol>
+  <symbol id="s-rapor" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol>
+  <symbol id="s-bilgi" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19.5"/></symbol>
+  <symbol id="s-ayar" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
+  <symbol id="s-kapat" viewBox="0 0 24 24"><path d="M6.5 6.500l11 11M17.5 6.500l-11 11"/></symbol>
+  <symbol id="s-ileri" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+  <symbol id="s-geri" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="s-asagi" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
+  <symbol id="s-tamam" viewBox="0 0 24 24"><path d="M5 12.500l4.5 4.500L19 7.5"/></symbol>
+  <symbol id="s-paylas" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.500l4 4M7 11H5v9h14v-9h-2"/></symbol>
+  <symbol id="s-indir" viewBox="0 0 24 24"><path d="M12 4v11M8 11.500l4 4 4-4M5 20h14"/></symbol>
+  <symbol id="s-tema" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 8h6.900M12 12h8M12 16h6.9"/></symbol>
+  <symbol id="s-tus" viewBox="0 0 24 24"><path d="M3.5 7h17v10h-17zM7 13.500h10M7 10.500h.010M10.5 10.500h.010M14 10.500h.010M17 10.500h.01"/></symbol>
+  <symbol id="s-kilit" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+  <symbol id="s-uyari" viewBox="0 0 24 24"><path d="M12 4.5 21 19.500H3zM12 10v4.500M12 17v.01"/></symbol>
+  <symbol id="s-pc" viewBox="0 0 24 24"><path d="M3.5 5h17v11h-17zM12 16v3.500M8 19.500h8"/></symbol>
+  <symbol id="s-bag" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.700l1-1"/></symbol>
+  <symbol id="s-goz" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="s-yeni" viewBox="0 0 24 24"><path d="M12 3.500l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z"/></symbol>
+  <symbol id="s-kod" viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/></symbol>
+  <symbol id="s-guven" viewBox="0 0 24 24"><path d="M12 3.5 5 6v6c0 4 3 7 7 8.5 4-1.5 7-4.5 7-8.500V6z"/></symbol>
+</svg>
 
-  <!-- ÜST ŞERİT -->
-  <header class="ust">
-    <div class="marka">
-      <img src="ikon-192.png" alt="">
-      <div>
-        Göz Molası
-        <small>20 DAKİKA · 20 SANİYE · 6 METRE</small>
+<!-- GEZİNME. Telefonda altta, bilgisayarda solda. -->
+<nav class="gezin" aria-label="Bölümler">
+  <div class="gezin-sekme" role="tablist" aria-label="Bölümler">
+    <button type="button" class="sekme secili" id="sekmeDugmeSayac" role="tab"
+            aria-selected="true" aria-controls="sekmeSayac"><svg><use href="#s-sayac"/></svg><span>Sayaç</span></button>
+    <button type="button" class="sekme" id="sekmeDugmeRapor" role="tab"
+            aria-selected="false" aria-controls="sekmeRapor"><svg><use href="#s-rapor"/></svg><span>Rapor</span></button>
+    <button type="button" class="sekme" id="sekmeDugmeBilgiler" role="tab"
+            aria-selected="false" aria-controls="sekmeBilgiler"><svg><use href="#s-bilgi"/></svg><span>Bilgiler</span></button>
+  </div>
+  <button type="button" class="sekme" id="ayarDugme" aria-haspopup="dialog"><svg><use href="#s-ayar"/></svg><span>Ayarlar</span></button>
+</nav>
+
+<main class="govde">
+<header class="ust">
+  <h1 class="marka"><img src="ikon-192.png" alt="" width="30" height="30">Göz Molası</h1>
+  <!-- Yalnız izin henüz sorulmadıysa görünür; cevap verilince durumu Ayarlar yazar. -->
+  <button type="button" class="hap" id="bildirimDugme"><svg><use href="#s-can"/></svg><span>Bildirimi aç</span></button>
+</header>
+
+<!-- ==================== SAYAÇ ==================== -->
+<div id="sekmeSayac" role="tabpanel" aria-labelledby="sekmeDugmeSayac">
+
+  <div class="gok">
+    <button type="button" class="hap kip-ac" id="kipAc" aria-haspopup="dialog"
+            aria-label="Kip"><b id="kipAd">Çalışma</b><span id="kipSure">20 dk · 20 sn</span><svg><use href="#s-asagi"/></svg></button>
+
+    <!-- TEK BİLDİRİM YERİ. Aynı anda birden çok not açık olabilir; ekranda
+         yalnız EN ÖNEMLİSİ görünür (sıra aşağıdaki gibi, stil.css `.notlar`).
+         Kapatılınca sıradaki gelir. -->
+    <div class="notlar">
+      <section class="durum-notu" id="uzunMolaKarti" hidden role="status" aria-live="polite">
+        <div><b id="uzunMolaBaslik">Uzun mola zamanı</b>
+          <p id="uzunMolaMetin"></p>
+          <div class="not-dugmeler">
+            <button type="button" class="dugme ana" id="uzunMolaEvet">Uzun mola ver</button>
+            <button type="button" class="dugme" id="uzunMolaSonra">Şimdi değil</button>
+          </div></div>
+      </section>
+
+      <section class="durum-notu" id="gecikmisMolaSerit" hidden role="status">
+        <div><b id="gecikmisMolaBaslik"></b>
+          <p id="gecikmisMolaMetin"></p>
+          <div class="not-dugmeler"><button type="button" class="dugme ana" id="gecikmisMolaVer"></button></div></div>
+        <button type="button" class="kare" id="gecikmisMolaKapat" aria-label="Kapat"><svg><use href="#s-kapat"/></svg></button>
+      </section>
+
+      <section class="durum-notu" id="durumNotu" hidden role="status">
+        <svg class="not-simge"><use id="durumNotuSimge" href="#s-basa"/></svg>
+        <div><b id="durumNotuBaslik">Sayaç sıfırdan başladı</b>
+          <p id="durumNotuMetin"></p></div>
+        <button type="button" class="kare" id="durumNotuKapat" aria-label="Kapat"><svg><use href="#s-kapat"/></svg></button>
+      </section>
+
+      <!-- İLK AÇILIŞ: anlatmak yerine 6 saniyelik örnekle göster. -->
+      <section class="durum-notu" id="tanitimKart" hidden>
+        <div><b id="tanitimMetin">20 dakikada bir, 20 saniye uzağa bak.</b>
+          <div class="not-dugmeler"><button type="button" class="dugme" id="tanitimGoster">6 saniyelik örneği gör</button></div></div>
+        <button type="button" class="kare" id="tanitimKapat" aria-label="Tanıtımı kapat"><svg><use href="#s-kapat"/></svg></button>
+      </section>
+
+      <div class="durum-notu" id="yenilikNotu" hidden role="status">
+        <div><b id="yenilikBaslik">Uygulama güncellendi</b>
+          <p id="yenilikMetin"></p>
+          <button type="button" class="baglanti-dugme" id="yenilikAyrinti">Neler değişti?</button></div>
+        <button type="button" class="kare" id="yenilikKapat" aria-label="Kapat"><svg><use href="#s-kapat"/></svg></button>
       </div>
     </div>
-    <div class="ust-dugmeler">
-      <button class="dugme sade yuvarlak" id="paylasDugme" title="Paylaş" aria-label="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11H5v9h14v-9h-1"/></svg></button>
-      <button class="dugme sade yuvarlak" id="temaDugme" title="Temayı değiştir" aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
-      <button class="dugme sade yuvarlak" id="ayarDugme" title="Ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
-    </div>
-  </header>
 
-  <!-- SEKME ÇUBUĞU
-       Bilgiler dört ayrı dosyaya dağılmıştı ve hiçbiri tek başına
-       görüntülenemiyordu; yalnızca molalarda tek tek çıkıyorlardı.
-       Merak eden kişinin hepsini görebileceği bir yer yoktu. -->
-  <nav class="sekme-cubugu" role="tablist" aria-label="Bölümler">
-    <button type="button" class="sekme secili" id="sekmeDugmeSayac"
-            role="tab" aria-selected="true" aria-controls="sekmeSayac">Sayaç</button>
-    <button type="button" class="sekme" id="sekmeDugmeRapor"
-            role="tab" aria-selected="false" aria-controls="sekmeRapor">Rapor</button>
-    <button type="button" class="sekme" id="sekmeDugmeBilgiler"
-            role="tab" aria-selected="false" aria-controls="sekmeBilgiler">Bilgiler</button>
-  </nav>
-
-  <!-- HAFTALIK RAPOR.
-       Kullanicinin gosterdigi StayFree ekraninda haftalik ozet vardi.
-       Bizdeki karsiligi BIZIM verimizle: baska uygulamalarin suresini
-       web'den gormek mumkun degil, o yuzden vaat de edilmiyor.
-       YETERSIZ VERIDE SONUC CIKARMIYOR - asagidaki `rapor-yetersiz`
-       bloğu o durumda gorunuyor. -->
-  <section id="sekmeRapor" role="tabpanel" hidden
-           aria-labelledby="sekmeDugmeRapor">
-    <section class="rapor-kart">
-      <h2 class="rapor-baslik">Bu hafta</h2>
-      <p class="rapor-alt" id="raporAralik">son 7 gün</p>
-
-      <div class="rapor-buyuk">
-        <b id="raporToplam">0</b>
-        <span id="raporToplamEtiket">göz molası</span>
-      </div>
-      <p class="rapor-fark gizli" id="raporFark"></p>
-
-      <div class="rapor-kutucuklar">
-        <div class="kutucuk"><b id="raporOrtalama">0</b><span>günde ortalama</span></div>
-        <div class="kutucuk"><b id="raporHedefGun">0</b><span>hedef tutan gün</span></div>
-        <div class="kutucuk"><b id="raporEkran">0</b><span>ekran süresi</span></div>
-        <div class="kutucuk"><b id="raporAtlanan">0</b><span>atlanan mola</span></div>
-      </div>
-
-      <div class="rapor-gunler" id="raporGunler"></div>
-
-      <p class="rapor-cumle gizli" id="raporCumle"></p>
-
-      <p class="rapor-yetersiz gizli" id="raporYetersiz"></p>
-
-      <button type="button" class="dugme sade" id="raporPaylas">Özeti paylaş</button>
-      <p class="rapor-not" id="raporNot" role="status" hidden></p>
-    </section>
-  <!-- SON 7 GÜN, SEVİYE, SAATLER. Sayaç sekmesindeydi; sayfa 2882 piksel
-       uzuyordu ve aynı bilgi iki sekmede birden aranıyordu. -->
-  <section class="hafta-kart" aria-label="Son 7 gün">
-    <div class="hafta-ust">
-      <h3>Son 7 gün <small id="haftaOzet" class="hafta-ozet"></small></h3>
-      <span id="seriRozet" class="seri"></span>
-    </div>
-    <p class="hafta-buyuk gizli" id="haftaBuyuk">
-      <b id="haftaOrtalama">0</b>
-      <span>günde ortalama mola</span>
-    </p>
-    <div class="hafta-grafik" id="haftaGrafik"></div>
-    <!-- EFSANE ANLATTIĞI GRAFİĞİN YANINDA. Yeni bloklar araya girince
-         en dibe düşmüş, saatlik grafiğin altında kalmıştı; orada ne
-         kesikli çizgi var ne düz çizgi. -->
-    <span class="kaynak">Kesikli çizgi günlük hedef: <b id="hedefSayi">8</b> mola · düz çizgi kendi ortalaman</span>
-
-    <!-- SAATLIK DAGILIM. Kullanicinin gosterdigi StayFree ekraninda en
-         belirgin sey buydu: gunun her saati icin bir cubuk. Bizde
-         olculen sey BU uygulamadaki ekran suresi; baska uygulamalari
-         web'den gormek mumkun degil, o yuzden vaat de edilmiyor. -->
-    <!-- SEVIYE. Kullanicinin gosterdigi ekranda "Titanyum · 769 puan ·
-         231 puan Vibranyum icin" vardi; bizdeki karsiligi goz temali.
-         Puan YALNIZ tamamlanan moladan geliyor. -->
-    <!-- ALISKANLIK ETIKETLERI. Veri yetmiyorsa BU KUTU HIC CIKMIYOR;
-         tek gunluk veriden "sen sabahcisin" demek uydurma kesinlik
-         olurdu. -->
-    <div class="etiketler" id="etiketler" hidden></div>
-
-    <section class="seviye-kart">
-      <div class="seviye-ust">
-        <b id="seviyeAd">Yeni Göz</b>
-        <span id="seviyePuan">0 puan</span>
-      </div>
-      <div class="seviye-yol" role="progressbar" aria-valuemin="0"
-           aria-valuemax="100" aria-label="Seviye ilerlemesi">
-        <div class="seviye-cubuk" id="seviyeCubuk"></div>
-      </div>
-      <small id="seviyeSonraki"></small>
-    </section>
-
-    <h3 class="saatlik-baslik" id="saatlikBaslik">Gün içinde uygulamayı açtığın saatler</h3>
-    <!-- NE ISE YARADIGI YAZIYOR. Kullanici bu grafigi gosterip
-         "burasi hic anlasilmiyor" dedi: baslik ne olcuyor soyluyor
-         ama NE ISE YARADIGINI soylemiyordu. -->
-    <p class="saatlik-amac" id="saatlikAmac">Yalnızca bu uygulama açıkken geçen süreyi ölçebiliyoruz — telefonun toplam ekran süresini bir web uygulaması göremez.</p>
-    <!-- GUN GEZGINI. Kullanicinin gosterdigi ekranda gunler arasinda
-         `< 1 Eylul 2026 >` ile geziliyordu. Saatlik dagilim artik
-         gunluk gecmise de yazildigi icin bizde de mumkun. -->
-    <div class="saatlik-gezgin" id="saatlikGezgin">
-      <button type="button" class="gezgin-ok" id="saatlikGeri"
-              aria-label="Önceki gün">‹</button>
-      <b id="saatlikGunAdi">Bugün</b>
-      <button type="button" class="gezgin-ok" id="saatlikIleri"
-              aria-label="Sonraki gün" disabled>›</button>
-    </div>
-    <p class="saatlik-alt" id="saatlikAlt"></p>
-    <!-- TEK DOKUNUSLA COZUM. Kullanici (07.09.2026): "arkada sayma
-         olayini coz, arka planda bi sekilde calissin". Ayari tarif
-         etmek yetmiyordu; dugme ayarin KENDISI. Ses ancak kullanici
-         hareketiyle baslayabildigi icin dugmeye basmak zaten dogru
-         an. Yalniz olculemeyen sure VARKEN ve ayar KAPALIYKEN
-         gorunuyor. -->
-    <button type="button" class="dugme ana kucuk gizli" id="arkaPlanAc"></button>
-    <!-- CUBUGA TIKLAYINCA O SAATIN AYRINTISI. Kullanici 06.09.2026'da
-         "uzerine tikladiginda ayrintili verileri doksun" dedi; donuk
-         bir sayinin sebebini sormak zorunda kalmasin. -->
-    <p class="saatlik-ayrinti gizli" id="saatlikAyrinti" role="status"></p>
-    <!-- OLCEK. Cubuklar en buyuk degere gore olcekleniyor; olcek
-         yazilmazsa 23 saniyelik bir gun 23 saatlik bir gunle ayni
-         gorunur. -->
-    <p class="saatlik-olcek" id="saatlikOlcek"></p>
-    <div class="saatlik-grafik" id="saatlikGrafik" role="img"
-         aria-label="Saatlik ekran süresi"></div>
-    <!-- SAAT EKSENI. Stil dosyasinda `.saatlik-eksen` tanimliydi ve
-         "yalniz 0/6/12/18 yaziliyor" diye aciklamasi da vardi; oge
-         hic konmamisti. 24 isimsiz cubuk kullaniciya hicbir sey
-         anlatmiyordu. -->
-    <div class="saatlik-eksen" id="saatlikEksen" aria-hidden="true"></div>
-  </section>
-
-  </section>
-
-  <div id="sekmeSayac" role="tabpanel" aria-labelledby="sekmeDugmeSayac">
-
-  <!-- SAYAÇ -->
-  <main class="sayac-kart">
-    <div class="halka-kutu">
-      <svg class="halka" viewBox="0 0 200 200" aria-hidden="true">
-        <circle class="iz"   cx="100" cy="100" r="88"></circle>
-        <circle class="dolu" cx="100" cy="100" r="88" id="halkaDolu"
-                stroke-dasharray="552.9" stroke-dashoffset="552.9"></circle>
+    <!-- UFUK: gün gibi. Nokta soldan doğar, sağda ufka değince mola gelir. -->
+    <div class="ufuk">
+      <svg class="yay" viewBox="0 0 320 172" aria-hidden="true">
+        <path class="iz" d="M10 168A150 150 0 0 1 310 168"/>
+        <path class="dolu" id="halkaDolu" d="M10 168A150 150 0 0 1 310 168"/>
+        <g id="gunes"><circle cx="10" cy="168" r="9"/></g>
       </svg>
-      <div class="halka-ic">
-        <div class="sure" id="sureYazi">20:00</div>
+      <div class="sure-ic">
+        <div class="sure" id="sureYazi" role="timer" aria-live="off">20:00</div>
         <div class="durum-yazi" id="durumYazi">Hazır</div>
       </div>
-    </div>
-
-    <div class="sayac-sag">
-      <p id="aciklama" class="sayac-aciklama">
-        Başlat’a bas. 20 dakika sonra ekran 20 saniyeliğine kapanacak,
-        bu sırada gözünü 6 metre uzağa çevir.
-      </p>
-      <!-- Birincil eylemler. Sıfırla buraya konunca üç düğme 363px
-           tutuyor, sağ sütun ise 257px — alta sarıp hizasız duruyordu. -->
-      <div class="dugme-sirasi">
-        <button class="dugme ana" id="baslatDugme">▶ Başlat</button>
-        <button class="dugme" id="molaDugme">Şimdi mola ver</button>
-      </div>
-      <div class="dugme-sirasi ikincil">
-        <button class="dugme sade kucuk" id="sifirlaDugme">↺ Sıfırla</button>
-        <button class="dugme sade kucuk" id="bildirimDugme">🔔 Bildirimlere izin ver</button>
-        <button class="dugme ana kucuk gizli" id="kurDugme">⬇ Uygulama olarak kur</button>
-      </div>
-      <!-- BİLDİRİMİN SINIRI AÇIKÇA YAZIYOR.
-           Ölçüldü: `showTrigger` / `TimestampTrigger` yok, yani
-           gerçekten zamanlanmış bir bildirim kurulamıyor. Bildirimi
-           SAYFA tetikliyor, servis işçisi yalnızca gösteriyor — sayfa
-           uykudaysa tetikleyen kimse yok. Sunucudan itme (push) bunu
-           çözerdi ama bu uygulamanın sunucusu yok ve olmasını da
-           istemiyoruz: hiçbir veri dışarı çıkmıyor. -->
-      <p class="bildirim-siniri" id="bildirimSiniri">Bildirimler uygulama açıkken çalışır. Telefon kilitliyken ya da tarayıcı arka plandayken uyarı gelmeyebilir; bunun için verilerin bir sunucuya gitmesi gerekirdi, göndermiyoruz.</p>
-    </div>
-  </main>
-
-  <!-- SAYAÇ NEDEN SIFIRLANDI
-       Sadece uzun süre kapalı kalındıysa görünür. Sessizce sıfırlanan
-       sayaç "uygulama bozuk" izlenimi veriyordu; sebebi söylenince
-       beklenen bir davranışa dönüşüyor. -->
-  <section class="durum-notu" id="uzunMolaKarti" hidden
-           role="status" aria-live="polite">
-    <span class="durum-notu-simge" aria-hidden="true">☕</span>
-    <div class="uzun-mola-govde">
-      <b id="uzunMolaBaslik">Uzun mola zamanı</b>
-      <p id="uzunMolaMetin"></p>
-      <div class="uzun-mola-dugmeler">
-        <button type="button" class="uzun-mola-evet" id="uzunMolaEvet">
-          Uzun mola ver
-        </button>
-        <button type="button" class="uzun-mola-sonra" id="uzunMolaSonra">
-          Şimdi değil
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section class="durum-notu" id="durumNotu" hidden role="status">
-    <!-- Simge her mesajda DEGISIR: bu kutuyu bes ayri yer
-         dolduruyor ve sabit `↺` (sifirlama) uc mesajda yanlis
-         duruyordu. Varsayilan yine `↺`, cunku kutunun ilk hali
-         sayac sifirlama notudur. -->
-    <span class="durum-notu-simge" id="durumNotuSimge" aria-hidden="true">↺</span>
-    <div>
-      <b id="durumNotuBaslik">Sayaç sıfırdan başladı</b>
-      <p id="durumNotuMetin"></p>
-    </div>
-    <button type="button" class="durum-notu-kapat" id="durumNotuKapat"
-            aria-label="Kapat">✕</button>
-  </section>
-
-  <!-- GECIKMIS MOLA TEKLIFI -- KENDI OGESI.
-       Ustteki `durumNotu` kutusunu BES ayri yer dolduruyor. Oraya bir
-       eylem dugmesi koysaydim, o bes yazardan biri notu doldurdugunda
-       dugmeyi gizlemeyi unutur ve alakasiz bir notun altinda basibos
-       bir "Molami simdi ver" dugmesi kalirdi. Paylasilan bir kutuya
-       tek bir yolun kontrol ettigi ogeyi koymak, o yolu digerlerine
-       bagimli kilar. Bu yuzden ayri. -->
-  <section class="durum-notu" id="gecikmisMolaSerit" hidden role="status">
-    <span class="durum-notu-simge" aria-hidden="true">⏰</span>
-    <div>
-      <b id="gecikmisMolaBaslik"></b>
-      <p id="gecikmisMolaMetin"></p>
-      <button type="button" class="dugme ana kucuk" id="gecikmisMolaVer"></button>
-    </div>
-    <button type="button" class="durum-notu-kapat" id="gecikmisMolaKapat"
-            aria-label="Kapat">✕</button>
-  </section>
-
-  <!-- DONUS ANI. Gunler sonra donen kullaniciya KENDI sayilariyla tek
-       cumle. Gecmisi yoksa hic cikmiyor; uydurma ovgu yok. -->
-  <section class="durum-notu" id="hosGeldinSerit" hidden role="status">
-    <span class="durum-notu-simge" aria-hidden="true">👁️</span>
-    <div>
-      <b id="hosGeldinBaslik"></b>
-      <p id="hosGeldinMetin"></p>
-    </div>
-    <button type="button" class="durum-notu-kapat" id="hosGeldinKapat"
-            aria-label="Kapat">✕</button>
-  </section>
-
-  <!-- KİPLER
-       Rakiplerin kullanıcılarının yıllardır istediği ama hiçbirinde
-       olmayan şey: yaptığın işe göre kayıtlı ayar takımı. Ayar
-       penceresinde değil ANA EKRANDA — bütün mesele her seferinde
-       ayarlara girmek zorunda kalmamak. -->
-  <section class="kip-serit" aria-label="Kip">
-    <span class="kip-etiket">Kip</span>
-    <div class="kip-dugmeler" id="kipDugmeler" role="group"></div>
-  <!-- Kip aile kipi yuzunden eksik uygulandiysa SEBEBI yaziliyor.
-       Sessizce eksik uygulamak "yalan soyleyen arayuz" olurdu. -->
-  <p class="kip-not gizli" id="kipNot" role="status"></p>
-  </section>
-
-  <!-- İLK AÇILIŞ TANITIMI
-       Yalnızca ilk ziyarette, bir kez görünür. Modal DEĞİL: sayfanın
-       üstünde duran bir kart. Karşılama penceresi itici duruyor ve
-       insanlar okumadan kapatıyor. Buradaki asıl fikir anlatmak değil
-       GÖSTERMEK — 6 saniyelik örnek molayla ne olacağını yaşatmak. -->
-  <section class="tanitim" id="tanitimKart" hidden>
-    <div class="tanitim-ust">
-      <b>20 dakikada bir ekranın 20 saniye kapanacak.</b>
-      <button type="button" class="tanitim-kapat" id="tanitimKapat"
-              aria-label="Tanıtımı kapat">×</button>
-    </div>
-    <p id="tanitimMetin">
-      O sırada gözünü 6 metre uzağa çevirmen yeterli. Nasıl bir şey
-      olduğunu şimdi 6 saniyede görebilirsin.
-    </p>
-    <div class="tanitim-dugmeler">
-      <button type="button" class="dugme ana kucuk" id="tanitimGoster">
-        Örnek molayı göster
-      </button>
-      <button type="button" class="dugme sade kucuk" id="tanitimAnladim">
-        Gerek yok, başla
-      </button>
-    </div>
-  </section>
-
-  <!-- MOLA BİTİŞİ KARTI
-       Mola biter bitmez birkaç saniye görünür, sonra kendiliğinden solar.
-       Amacı: yapılan işi görünür kılmak. Molayı tamamlamak soyut bir şey;
-       "bugün 7. molan, 4 gündür üst üste" demek onu somutlaştırıyor.
-       İÇİNE REKLAM KONMAZ — birden beliren reklam AdSense'te ihlal. -->
-  <section class="bitis-kart" id="bitisKart" hidden aria-live="polite">
-    <div class="bitis-tik" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
-           stroke="currentColor" stroke-width="2.6"
-           stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 6 9 17l-5-5"/>
+      <svg class="tepeler" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 90C150 40 260 30 400 70S640 120 780 60 1040 20 1200 80V160H0Z"/>
+        <path d="M0 110C180 60 300 120 480 110S760 60 900 100 1100 130 1200 90V160H0Z"/>
+        <path d="M0 140C200 110 420 150 620 130S1000 110 1200 142V161H0Z"/>
       </svg>
     </div>
-    <div class="bitis-yazi">
-      <b id="bitisBaslik">Mola tamam</b>
-      <span id="bitisAlt"></span>
-    </div>
-    <button type="button" class="bitis-kapat" id="bitisKapat" aria-label="Kapat">×</button>
-  </section>
-
-  <!-- BUGÜNKÜ DURUM -->
-  <section class="istatistik" aria-label="Bugünkü durum">
-    <div class="kutucuk"><b id="istMola">0</b><span>tamamlanan mola</span></div>
-    <div class="kutucuk"><b id="istAtlanan">0</b><span>atlanan mola</span></div>
-    <div class="kutucuk" id="sureKutucuk" title="Bu sayaç yalnızca uygulama açıkken işler."><b id="istSure">0 dk</b><span id="istSureEtiket">takip edilen süre</span></div>
-  </section>
-  <!-- Mola sayısı ile süre farklı zaman tabanından gelir; fark
-       büyüdüğünde sebebi burada yazılır (K-53). -->
-  <p id="sureUyari" class="sure-uyari" hidden aria-live="polite"></p>
-
-  <!-- UYGULAMA OLARAK KURMA DAVETİ. En üstteydi ve gecikmeli çıkınca
-       bütün sayfayı 86 piksel aşağı itiyordu; burada bir şeyi oynatmıyor. -->
-  <div class="kurulum-serit gizli" id="kurulumSerit" role="region" aria-label="Uygulama olarak kur">
-    <img src="ikon-192.png" alt="" class="kurulum-ikon">
-    <div class="kurulum-yazi">
-      <b id="kurulumBaslik">Uygulama olarak kur</b>
-      <span id="kurulumAciklama">Ana ekranına ekle, internetsiz de çalışsın</span>
-    </div>
-    <button class="dugme ana kucuk" id="kurulumEvet">Kur</button>
-    <button class="kurulum-kapat" id="kurulumHayir" aria-label="Kapat">✕</button>
   </div>
 
-  <!-- ANA EKRANDAKİ BİLGİ KARTI -->
-  <section class="bilgi-kart" id="anaBilgi">
-    <h3 id="anaBilgiBaslik">Yükleniyor…</h3>
-    <p id="anaBilgiMetin"></p>
-    <span class="kaynak" id="anaBilgiKaynak"></span>
-    <a class="dugme sade kucuk" href="rehber.html" style="margin-top:12px">📖 Ayrıntılı rehberi oku</a>
-  </section>
+  <div class="yer">
+    <div class="eylem">
+      <button type="button" class="dugme ana buyuk" id="baslatDugme" data-is="bas"><svg><use href="#s-bas"/></svg><span id="baslatYazi">Başlat</span></button>
+      <button type="button" class="dugme yerde" id="molaDugme">Şimdi mola ver</button>
+      <button type="button" class="dugme yerde kare" id="sifirlaDugme" title="Sayacı sıfırla" aria-label="Sayacı sıfırla"><svg><use href="#s-basa"/></svg></button>
+    </div>
+    <section class="bugun" aria-label="Bugünkü durum">
+      <div class="bugun-mola">
+        <p><b id="istMola">0</b> <span>/ <span id="hedefSayi">8</span> mola</span></p>
+        <div class="basamak" id="basamak" aria-hidden="true"></div>
+      </div>
+      <p class="bugun-alt"><span><b id="istAtlanan">0</b> atlanan</span>
+        <span id="sureKutucuk"><b id="istSure">0 dk</b> <span id="istSureEtiket">ekranda</span></span>
+        <span id="seriRozet"></span></p>
+    </section>
+  </div>
 
   <!-- Reklam alanı — SADECE ana ekran. Mola ekranına asla konmaz.
        Numaralar reklam.js'te boşsa bu kutu tamamen kaldırılır. -->
   <aside class="reklam-alani gizli" id="reklamAlani"
          data-birim="ana" data-bicim="horizontal" aria-label="Reklam"></aside>
+</div>
 
-  <!-- Ayni adreste dort uygulama var; birbirlerini tanitsinlar -->
-  <nav class="diger-uyg" aria-label="Diğer uygulamalar">
-    <h2>Diğer ücretsiz uygulamalarım</h2>
-    <a href="../hesap/"><b>Hesap Araçları</b><span>Net maaş, kredi, kira, KDV — 35 araç</span></a>
-    <a href="../mobil/"><b>Hava Durumu</b><span>Saatlik ve 7 günlük</span></a>
-    <a href="../kur-pusulasi/"><b>Kur Pusulası</b><span>Döviz, altın ve tahmin</span></a>
-    <a href="../planlayici/"><b>Haftalık Planlayıcı</b><span>Ders ve iş programı</span></a>
-    <a href="../muhasebe/"><b>Muhasebe</b><span>Gelir, gider, kasa ve cari</span></a>
-  </nav>
+<!-- ==================== RAPOR ==================== -->
+<section id="sekmeRapor" class="sayfa" role="tabpanel" hidden aria-labelledby="sekmeDugmeRapor">
 
-  <!-- WEB Mİ, WINDOWS MU?
-       Karar noktasında lazım olan bilgi. Kapalı dururken tek satır,
-       açılınca tam tablo — ana ekranı kalabalıklaştırmıyor. -->
-  <details class="karsilastirma">
-    <summary>Web sürümü mü, Windows sürümü mü? Farkları</summary>
-    <div class="karsilastirma-ic">
-      <p>
-        İkisi de ücretsiz ve aynı işi yapıyor. Fark, tarayıcının
-        yapabildikleriyle ilgili: <b>tarayıcı, sekmesi kapalıyken hiçbir şey
-        ölçemez</b> — bu bir ayar değil, teknik bir sınır. Hiçbir izin
-        bunu değiştirmiyor.
-      </p>
-      <div class="tablo-kaydir">
-        <table>
-          <thead>
-            <tr><th>&nbsp;</th><th>Web</th><th>Windows</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Kurulum</td><td>yok</td><td>indir, çalıştır</td></tr>
-            <tr><td>Sekme kapalıyken ölçer mi</td><td class="hayir">hayır</td><td class="evet">evet</td></tr>
-            <tr><td>Bilgisayar açılışında başlar mı</td><td class="hayir">hayır</td><td class="evet">evet</td></tr>
-            <tr><td>Hangi programda ne kadar durduğun</td><td class="hayir">hayır</td><td class="evet">evet</td></tr>
-            <tr><td>Şifreyle kapanma koruması</td><td class="hayir">hayır</td><td class="evet">evet</td></tr>
-            <tr><td>Telefonda çalışır mı</td><td class="evet">evet</td><td class="hayir">hayır</td></tr>
-            <tr><td>Kendiliğinden güncellenir mi</td><td class="evet">evet</td><td class="hayir">yeniden indirilir</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="kucuk-not">
-        Windows sürümü imzalı olmadığı için ilk açılışta
-        <b>&ldquo;Windows bilgisayarınızı korudu&rdquo;</b> uyarısı çıkar.
-        Zararlı olduğu anlamına gelmez —
-        <b>Ek bilgi</b> &rarr; <b>Yine de çalıştır</b> ile açılır.
-        Kaynak kodun tamamı açık, istersen kendin derleyebilirsin.
-      </p>
-      <a class="dugme sade kucuk"
-         href="https://github.com/meteotr06/goz-molasi/releases/latest"
-         rel="noopener" target="_blank">⬇ Windows sürümünü indir</a>
-    </div>
-  </details>
-
-  </div><!-- /sekmeSayac -->
-
-  <!-- BİLGİLER SEKMESİ
-       İçerik JS ile kuruluyor: veriler zaten bilgiler.js, dunya.js,
-       mola_icerik.js ve egzersiz.js içinde. Buraya elle yazmak, aynı
-       metnin iki kopyası demek olurdu — bugün bilgiler.py/js ikizinin
-       tam bu yüzden ayrıştığını yakaladık. -->
-  <section id="sekmeBilgiler" role="tabpanel"
-           aria-labelledby="sekmeDugmeBilgiler" hidden>
-    <p class="bilgiler-giris" id="bilgilerGiris">
-      Uygulamadaki bütün bilgiler burada. Her sağlık iddiasının kaynağı
-      altında yazıyor; kanıtı zayıf olanlarda bunu açıkça söylüyoruz.
-    </p>
-    <div id="bilgilerIcerik"></div>
-    <!-- NELER DEĞİŞTİ (K-44). Şeritteki bağlantı buraya kaydırıyor. -->
-    <section id="degisiklikListesi" class="kutu"></section>
+  <section class="durum-notu genis" id="hosGeldinSerit" hidden role="status">
+    <svg class="not-simge"><use href="#s-goz"/></svg>
+    <div><b id="hosGeldinBaslik"></b><p id="hosGeldinMetin"></p></div>
+    <button type="button" class="kare" id="hosGeldinKapat" aria-label="Kapat"><svg><use href="#s-kapat"/></svg></button>
   </section>
 
-  <!-- SÜRÜM GÖRÜNSÜN. "Hangi sürümü kullanıyorsun?" sorusu dört
-       tur boyunca tahminle cevaplandı; artık kullanıcı okuyup
-       söyleyebilir. Damgadan üretiliyor, ikinci bir elle yazılan
-       sayı değil (K-46). -->
-  <p class="surum-satiri" id="surumSatiri"></p>
-  <p class="alt-bilgi">
-    Bu uygulama tıbbi tavsiye değildir. Gözünde sürekli ağrı, bulanık görme veya baş ağrısı
-    varsa göz hekimine görün. Tüm veriler yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.
-    <span class="alt-baglar">
-    <a href="https://github.com/meteotr06/goz-molasi/releases/latest" rel="noopener"
-       target="_blank"><b>Windows sürümü</b></a>
-    <a href="rehber.html"><b>Göz sağlığı rehberi</b></a>
-    <button type="button" class="baglanti-dugme" id="kisayolAc">Kısayollar</button>
-    <a href="gizlilik.html">Gizlilik politikası</a>
-    <a href="https://github.com/meteotr06/goz-molasi" rel="noopener" target="_blank">Kaynak kod</a>
-    </span>
-  </p>
-
-  <!-- YENİ SÜRÜM ŞERİDİ
-       Servis işçisi yeni dosyaları indirdiğinde çıkar. Sayfayı kendi
-       kendine yenilemiyoruz: kullanıcı mola sayacının ortasında
-       olabilir, altından halı çekmek olur. Kararı ona bırakıyoruz. -->
-  <!-- NE DEĞİŞTİ ŞERİDİ (K-44) — güncellendikten SONRA çıkar.
-       Alttaki `guncellemeSerit` ondan farklı: o "yeni sürüm indi,
-       yenile" der, yani henüz güncellenmemiş sayfaya. -->
-  <div class="durum-notu" id="yenilikNotu" hidden role="status">
-    <span class="durum-notu-simge" aria-hidden="true">✦</span>
-    <div>
-      <b id="yenilikBaslik">Uygulama güncellendi</b>
-      <p id="yenilikMetin"></p>
-      <button type="button" class="baglanti-dugme" id="yenilikAyrinti">Neler değişti?</button>
+  <div class="sutunlar">
+  <section>
+    <div class="sayfa-bas">
+      <h2>Bu hafta</h2>
+      <button type="button" class="hap" id="raporPaylas"><svg><use href="#s-paylas"/></svg><span>Özeti paylaş</span></button>
     </div>
-    <button type="button" class="durum-notu-kapat" id="yenilikKapat"
-            aria-label="Kapat">✕</button>
-  </div>
+    <p class="soluk" id="raporAralik">son 7 gün</p>
+    <p class="rapor-not" id="raporNot" role="status" hidden></p>
+    <p class="rapor-buyuk"><b id="raporToplam">0</b> <span id="raporToplamEtiket">göz molası</span></p>
+    <p class="rapor-fark gizli" id="raporFark"></p>
 
-  <div class="guncelleme-serit" id="guncellemeSerit" hidden role="status">
-    <b id="guncellemeMetin">Yeni sürüm hazır</b>
-    <button class="dugme ana kucuk" id="guncelleYenile">Yenile</button>
-    <button class="guncelleme-kapat" id="guncelleKapat" aria-label="Kapat">✕</button>
-  </div>
+    <div class="hafta-kap"><div class="hafta-grafik" id="haftaGrafik"></div>
+      <p class="soluk kucuk cizgi-not">Kesikli çizgi hedefin, düz çizgi ortalaman.</p></div>
+    <p class="soluk kucuk" id="haftaOzet"></p>
 
-  <!-- KISAYOL LİSTESİ
-       Klavye kısayolları vardı ama hiçbir yerde yazmıyordu. Kimsenin
-       bilmediği kısayol kısayol değil; sadece tesadüfen basılan tuş. -->
-  <dialog class="ayarlar" id="kisayolPencere">
-    <div class="ayar-govde">
-      <h2>Kısayollar</h2>
-      <table class="kisayol-tablo">
+    <dl class="olculer">
+      <div><dt>günde ortalama</dt><dd id="raporOrtalama">0</dd></div>
+      <div><dt>hedef tutan gün</dt><dd id="raporHedefGun">0</dd></div>
+      <div><dt>ekran süresi</dt><dd id="raporEkran">0</dd></div>
+      <div><dt>atlanan mola</dt><dd id="raporAtlanan">0</dd></div>
+    </dl>
+
+    <p class="rapor-cumle gizli" id="raporCumle"></p>
+    <p class="rapor-yetersiz gizli" id="raporYetersiz"></p>
+
+    <details class="katla"><summary>Günlerin listesi</summary>
+      <div id="raporGunler" role="img"></div></details>
+  </section>
+
+  <section>
+    <div class="seviye">
+      <p class="seviye-ust"><b id="seviyeAd">Yeni Göz</b><span id="seviyePuan">0 puan</span></p>
+      <div class="seviye-yol" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+           aria-label="Seviye ilerlemesi"><div class="seviye-cubuk" id="seviyeCubuk"></div></div>
+      <p class="soluk kucuk" id="seviyeSonraki"></p>
+    </div>
+    <div class="etiketler" id="etiketler" hidden></div>
+
+    <div class="sayfa-bas saat-bas">
+      <h3 id="saatlikBaslik">Saatlere göre</h3>
+      <div class="gezgin" id="saatlikGezgin">
+        <button type="button" class="kare" id="saatlikGeri" aria-label="Önceki gün"><svg><use href="#s-geri"/></svg></button>
+        <b id="saatlikGunAdi">Bugün</b>
+        <button type="button" class="kare" id="saatlikIleri" aria-label="Sonraki gün" disabled><svg><use href="#s-ileri"/></svg></button>
+      </div>
+    </div>
+    <p class="soluk" id="saatlikAlt"></p>
+    <div class="saatlik-grafik" id="saatlikGrafik" role="img" aria-label="Saatlik ekran süresi"></div>
+    <div class="saatlik-eksen" id="saatlikEksen" aria-hidden="true"></div>
+    <p class="soluk kucuk" id="saatlikOlcek"></p>
+    <!-- ÇUBUĞA DOKUNUNCA O SAATİN AYRINTISI. -->
+    <p class="saatlik-ayrinti gizli" id="saatlikAyrinti" role="status"></p>
+    <button type="button" class="dugme ana gizli" id="arkaPlanAc"></button>
+    <p class="soluk kucuk" id="saatlikAmac">Yalnız bu uygulama açıkken geçen süre ölçülür. Bir web uygulaması telefonun toplam ekran süresini göremez.</p>
+    <p id="sureUyari" class="soluk kucuk" hidden aria-live="polite"></p>
+  </section>
+  </div>
+</section>
+
+<!-- ==================== BİLGİLER ==================== -->
+<section id="sekmeBilgiler" class="sayfa" role="tabpanel" aria-labelledby="sekmeDugmeBilgiler" hidden>
+  <div class="sutunlar">
+  <section>
+    <h2>Bilgiler</h2>
+    <section class="bilgi-kart" id="anaBilgi">
+      <h3 id="anaBilgiBaslik">Yükleniyor…</h3>
+      <p id="anaBilgiMetin"></p>
+      <span class="kaynak" id="anaBilgiKaynak"></span>
+      <span class="bilgi-baska" aria-hidden="true">Başka bir bilgi göster <svg><use href="#s-ileri"/></svg></span>
+    </section>
+    <p class="soluk" id="bilgilerGiris">Her sağlık iddiasının kaynağı altında yazıyor. Kanıtı zayıf olanı açıkça söylüyoruz.</p>
+    <div id="bilgilerIcerik"></div>
+  </section>
+
+  <section>
+    <!-- UYGULAMA OLARAK KURMA DAVETİ. Ana ekranda değil; sayacı aşağı itmesin. -->
+    <div class="durum-notu genis gizli" id="kurulumSerit" role="region" aria-label="Uygulama olarak kur">
+      <svg class="not-simge"><use href="#s-indir"/></svg>
+      <div><b id="kurulumBaslik">Uygulama olarak kur</b>
+        <p id="kurulumAciklama">Ana ekranına ekle, internetsiz de çalışsın</p>
+        <div class="not-dugmeler"><button type="button" class="dugme ana" id="kurulumEvet">Kur</button></div></div>
+      <button type="button" class="kare" id="kurulumHayir" aria-label="Kapat"><svg><use href="#s-kapat"/></svg></button>
+    </div>
+
+    <h3 class="liste-bas">Uygulama</h3>
+    <div class="liste">
+      <button type="button" class="gizli" id="kurDugme"><svg><use href="#s-indir"/></svg><span id="kurYazi">Uygulama olarak kur</span></button>
+      <button type="button" id="paylasDugme"><svg><use href="#s-paylas"/></svg><span id="paylasYazi">Paylaş</span></button>
+      <button type="button" id="temaDugme"><svg><use href="#s-tema"/></svg><span>Temayı değiştir</span></button>
+      <button type="button" id="kisayolAc"><svg><use href="#s-tus"/></svg><span>Kısayollar</span></button>
+      <a href="rehber.html"><svg><use href="#s-bilgi"/></svg><span>Göz sağlığı rehberi</span></a>
+      <a href="gizlilik.html"><svg><use href="#s-guven"/></svg><span>Gizlilik politikası</span></a>
+      <a href="https://github.com/meteotr06/goz-molasi" rel="noopener" target="_blank"><svg><use href="#s-kod"/></svg><span>Kaynak kod</span></a>
+    </div>
+
+    <details class="katla karsilastirma">
+      <summary>Windows sürümü</summary>
+      <p>İkisi de ücretsiz ve aynı işi yapar. Fark tarayıcının sınırı: sekme kapalıyken hiçbir şey ölçemez.</p>
+      <table>
+        <thead><tr><th>&nbsp;</th><th>Web</th><th>Windows</th></tr></thead>
         <tbody>
-          <tr><td><kbd>Boşluk</kbd></td><td>Başlat / duraklat</td></tr>
-          <tr><td><kbd>M</kbd></td><td>Şimdi mola ver</td></tr>
-          <tr><td><kbd>A</kbd></td><td>Ayarları aç / kapat</td></tr>
-          <tr><td><kbd>T</kbd></td><td>Temayı değiştir</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Sayacı sıfırla</td></tr>
-          <tr><td><kbd>B</kbd></td><td>Bilgiler sekmesi</td></tr>
-          <tr><td><kbd>S</kbd></td><td>Sayaç sekmesi</td></tr>
-          <tr><td><kbd>?</kbd></td><td>Bu liste</td></tr>
+          <tr><td>Kurulum</td><td>yok</td><td>indir, çalıştır</td></tr>
+          <tr><td>Sekme kapalıyken ölçer mi</td><td>hayır</td><td class="evet">evet</td></tr>
+          <tr><td>Bilgisayar açılışında başlar mı</td><td>hayır</td><td class="evet">evet</td></tr>
+          <tr><td>Hangi programda ne kadar durduğun</td><td>hayır</td><td class="evet">evet</td></tr>
+          <tr><td>Şifreyle kapanma koruması</td><td>hayır</td><td class="evet">evet</td></tr>
+          <tr><td>Telefonda çalışır mı</td><td class="evet">evet</td><td>hayır</td></tr>
+          <tr><td>Kendiliğinden güncellenir mi</td><td class="evet">evet</td><td>yeniden indirilir</td></tr>
         </tbody>
       </table>
-      <p class="ipucu" id="kisayolTelefon">
-        <b>Telefonda:</b> uygulamayı ana ekrana kurduysan simgeye basılı
-        tutunca “Şimdi mola ver”, “5 dakika duraklat” ve “Rehber”
-        kısayolları çıkar.
-      </p>
-      <p class="ipucu" id="kisayolMolaNot">
-        Mola ekranındayken kısayollar çalışmaz — 20 saniye tuşla
-        geçilebilseydi mola olmazdı.
-      </p>
-    </div>
-    <div class="ayar-alt">
-      <button class="dugme ana" id="kisayolKapat">Anladım</button>
-    </div>
-  </dialog>
+      <p class="soluk kucuk">Windows sürümü imzasızdır; ilk açılışta “Windows bilgisayarınızı korudu” uyarısı çıkar. “Ek bilgi” ve “Yine de çalıştır” ile açılır. Kaynak kodun tamamı açıktır.</p>
+      <a class="dugme" href="https://github.com/meteotr06/goz-molasi/releases/latest"
+         rel="noopener" target="_blank"><svg><use href="#s-indir"/></svg><span>Windows sürümünü indir</span></a>
+    </details>
 
-  <!-- MOLA ÖNCESİ UYARI BALONU -->
-  <!-- MOLA ÖNCESİ UYARI. Kullanıcının isteği: "uyar sen, telefon
-       kapanacak diye; gerisi kullanıcıya kalmış."
-       Bilgi değil SORU: iki seçenek sunuyor. Sessizlik reddetme
-       değildir — hiçbir şey yapılmazsa mola normal başlar. -->
-  <div class="uyari-balon" id="uyariBalon" role="alert" aria-live="assertive">
-    <b id="uyariMetin">Ekran birazdan kararacak</b>
-    <div class="uyari-dugmeler">
-      <button class="dugme ana kucuk" id="hemenMolaDugme">Şimdi molaya geç</button>
-      <button class="dugme sade kucuk" id="erteleDugme">5 dk ertele</button>
-    </div>
+    <details class="katla">
+      <summary>Diğer ücretsiz uygulamalarım</summary>
+      <nav class="diger-uyg" aria-label="Diğer uygulamalar">
+        <a href="../hesap/"><b>Hesap Araçları</b><span>Net maaş, kredi, kira, KDV</span></a>
+        <a href="../mobil/"><b>Hava Durumu</b><span>Saatlik ve 7 günlük</span></a>
+        <a href="../kur-pusulasi/"><b>Kur Pusulası</b><span>Döviz, altın ve tahmin</span></a>
+        <a href="../planlayici/"><b>Haftalık Planlayıcı</b><span>Ders ve iş programı</span></a>
+        <a href="../muhasebe/"><b>Muhasebe</b><span>Gelir, gider, kasa ve cari</span></a>
+      </nav>
+    </details>
+
+    <!-- NELER DEĞİŞTİ (K-44). Nottaki bağlantı buraya kaydırıyor. -->
+    <section id="degisiklikListesi"></section>
+
+    <p class="alt-bilgi soluk kucuk">Bu uygulama tıbbi tavsiye değildir. Gözünde sürekli ağrı, bulanık görme veya baş ağrısı varsa göz hekimine görün. Tüm veriler yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.</p>
+    <p class="soluk kucuk" id="surumSatiri"></p>
+  </section>
   </div>
+</section>
+</main>
 
-  <!-- BAŞKA SEKMEDE AÇIK ÖRTÜSÜ
-       Aynı anda birden çok sekme sayarsa ekran süresi kat kat
-       sayılıyor ve sekmeler birbirinin kaydını eziyor. WhatsApp Web
-       gibi: tek sekme sayar, diğerleri "buradan devam et" der. -->
-  <!-- `aria-modal` VE odak: ortu ekrani kapliyor ama klavye
-       kullanicisi arkasindaki dugmelere sekmeyle gidebiliyordu ve
-       ekran okuyucu ortunun varligini hic duymuyordu. -->
-  <div class="ikinci-sekme" id="ikinciSekme" hidden role="dialog"
-       aria-modal="true" tabindex="-1"
-       aria-labelledby="ikinciBaslik">
-    <div class="ikinci-kutu">
-      <h2 id="ikinciBaslik">Göz Molası başka bir sekmede açık</h2>
-      <p>
-        Sayacın doğru işlemesi için aynı anda tek sekme sayar. Bu sekmede
-        devam etmek istersen diğeri durur — verilerin aynen taşınır,
-        hiçbir şey kaybolmaz.
-      </p>
-      <button type="button" class="dugme ana" id="buradaDevamDugme">
-        Buradan devam et
-      </button>
-    </div>
+<!-- ==================== ÜSTE GELENLER ==================== -->
+
+<!-- KISA HABER: mola bitti, sayaç baştan başladı. Kendiliğinden kaybolur,
+     sayfayı itmez. İÇİNE REKLAM KONMAZ. -->
+<section class="haber" id="bitisKart" hidden aria-live="polite">
+  <svg><use href="#s-tamam"/></svg>
+  <div><b id="bitisBaslik">Mola tamam</b><span id="bitisAlt"></span></div>
+  <button type="button" class="kare" id="bitisKapat" aria-label="Kapat"><svg><use href="#s-kapat"/></svg></button>
+</section>
+
+<!-- YENİ SÜRÜM: sayfayı kendimiz yenilemiyoruz, kararı kullanıcı verir. -->
+<div class="haber" id="guncellemeSerit" hidden role="status">
+  <svg><use href="#s-yeni"/></svg>
+  <div><b id="guncellemeMetin">Yeni sürüm hazır</b></div>
+  <button type="button" class="dugme ana" id="guncelleYenile">Yenile</button>
+  <button type="button" class="kare" id="guncelleKapat" aria-label="Kapat"><svg><use href="#s-kapat"/></svg></button>
+</div>
+
+<!-- MOLA ÖNCESİ UYARI. Sessizlik reddetmek değildir: hiçbir şeye basılmazsa
+     mola normal başlar. -->
+<div class="uyari-balon" id="uyariBalon" role="alert" aria-live="assertive">
+  <b id="uyariMetin">Ekran birazdan kararacak</b>
+  <div class="not-dugmeler">
+    <button type="button" class="dugme ana" id="hemenMolaDugme">Şimdi molaya geç</button>
+    <button type="button" class="dugme yerde" id="erteleDugme">5 dk ertele</button>
   </div>
+</div>
 
-  <!-- MOLA EKRANI (tam ekran örtü) -->
-  <!-- `tabindex="-1"` ŞART: `aria-modal` bir pencere açıldığını
-       söylüyor ama odak kendiliğinden gelmiyor. Kod zaten
-       `.focus()` çağırıyordu; düz bir div odaklanamadığı için
-       çağrı SESSİZCE hiçbir şey yapmıyordu. Ölçüldü: mola
-       açıkken odak hâlâ BODY üzerindeydi. -->
-  <!-- AİLE KİPİ ENGEL EKRANI.
-       `role="alertdialog"`: ekran okuyucu bunu bir uyarı olarak
-       duyurur, sessizce kaplanmış bir sayfa olarak değil. -->
-  <div class="engel-ekran gizli" id="engelEkran" role="alertdialog"
-       aria-labelledby="engelBaslik" aria-describedby="engelAciklama">
-    <div class="engel-kutu">
-      <div class="engel-simge" aria-hidden="true">◍</div>
-      <h2 id="engelBaslik">Şimdi bilgisayar zamanı değil</h2>
-      <p id="engelAciklama"></p>
-      <button class="dugme sade kucuk" id="engelEbeveyn">Ebeveyn girişi</button>
-    </div>
+<!-- KİP SEÇİMİ -->
+<dialog class="tabaka" id="kipPencere" aria-labelledby="kipBaslik">
+  <div class="tabaka-bas"><h2 id="kipBaslik" tabindex="-1" autofocus>Şimdi ne yapıyorsun?</h2>
+    <button type="button" class="kare" id="kipKapat" aria-label="Kapat"><svg><use href="#s-kapat"/></svg></button></div>
+  <p class="soluk" id="aciklama"></p>
+  <div class="kip-dugmeler" id="kipDugmeler" role="group" aria-label="Kip"></div>
+  <p class="kip-not gizli" id="kipNot" role="status"></p>
+</dialog>
+
+<!-- iOS için adım adım anlatım -->
+<dialog class="tabaka" id="iosPencere">
+  <h2>Ana ekrana ekle</h2>
+  <ol class="ios-adim">
+    <li>Safari’nin altındaki <b>Paylaş</b> düğmesine bas <svg><use href="#s-paylas"/></svg></li>
+    <li>Listeyi aşağı kaydır, <b>“Ana Ekrana Ekle”</b> seç</li>
+    <li>Sağ üstten <b>Ekle</b> de</li>
+  </ol>
+  <button type="button" class="dugme ana" id="iosTamam">Anladım</button>
+</dialog>
+
+<dialog class="tabaka" id="kisayolPencere">
+  <h2>Kısayollar</h2>
+  <table class="kisayol-tablo"><tbody>
+    <tr><td><kbd>Boşluk</kbd></td><td>Başlat / duraklat</td></tr>
+    <tr><td><kbd>M</kbd></td><td>Şimdi mola ver</td></tr>
+    <tr><td><kbd>A</kbd></td><td>Ayarları aç / kapat</td></tr>
+    <tr><td><kbd>T</kbd></td><td>Temayı değiştir</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Sayacı sıfırla</td></tr>
+    <tr><td><kbd>B</kbd></td><td>Bilgiler sekmesi</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Sayaç sekmesi</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Bu liste</td></tr>
+  </tbody></table>
+  <p class="soluk kucuk">Telefonda kurulu uygulamanın simgesine basılı tut: “Şimdi mola ver”, “5 dakika duraklat” ve “Rehber” çıkar.</p>
+  <p class="soluk kucuk">Mola ekranındayken kısayollar çalışmaz.</p>
+  <button type="button" class="dugme ana" id="kisayolKapat">Anladım</button>
+</dialog>
+
+<!-- BAŞKA SEKMEDE AÇIK ÖRTÜSÜ: tek sekme sayar, diğerleri devralmayı sorar. -->
+<div class="ortu" id="ikinciSekme" hidden role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="ikinciBaslik">
+  <div>
+    <h2 id="ikinciBaslik">Göz Molası başka bir sekmede açık</h2>
+    <p>Aynı anda tek sekme sayar. Burada devam edersen diğeri durur, hiçbir şey kaybolmaz.</p>
+    <button type="button" class="dugme ana buyuk" id="buradaDevamDugme">Buradan devam et</button>
   </div>
+</div>
 
-  <div class="mola-ekran" id="molaEkran" role="dialog" aria-modal="true"
-       tabindex="-1"
-       aria-labelledby="molaBaslik" aria-describedby="molaAlt">
+<!-- AİLE KİPİ ENGEL EKRANI. `alertdialog`: ekran okuyucu uyarı diye duyurur. -->
+<div class="ortu gizli" id="engelEkran" role="alertdialog" aria-labelledby="engelBaslik" aria-describedby="engelAciklama">
+  <div>
+    <h2 id="engelBaslik">Şimdi bilgisayar zamanı değil</h2>
+    <p id="engelAciklama"></p>
+    <button type="button" class="dugme yerde" id="engelEbeveyn">Ebeveyn girişi</button>
+  </div>
+</div>
+
+<!-- ==================== MOLA EKRANI ==================== -->
+<!-- `tabindex="-1"` ŞART: `aria-modal` pencerenin açıldığını söyler ama odak
+     kendiliğinden gelmez; düz bir div odaklanamadığı için çağrı boşa düşer. -->
+<div class="mola-ekran" id="molaEkran" role="dialog" aria-modal="true" tabindex="-1"
+     aria-labelledby="molaBaslik" aria-describedby="molaAlt">
+  <svg class="mola-tepe" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90C150 40 260 30 400 70S640 120 780 60 1040 20 1200 80V160H0Z"/>
+    <path d="M0 110C180 60 300 120 480 110S760 60 900 100 1100 130 1200 90V161H0Z"/>
+  </svg>
+  <div class="mola-yazi">
     <h2 class="mola-baslik" id="molaBaslik">Gözünü ekrandan ayır</h2>
     <p class="mola-alt" id="molaAlt">Odayı, pencereyi, uzaktaki bir noktayı süz. Yaklaşık 6 metre.</p>
-    <!-- Yalnızca UZUN molada görünür. Davet, iddia değil: eşik yok,
-         kaynak adı yok, "gerekir" yok. 2 saatlik bir arada ayağa
-         kalkmayı önermek için otoriteye ihtiyacımız yok. -->
+    <!-- Yalnız UZUN molada görünür. -->
     <p class="mola-alt" id="uzunMolaNotu" hidden></p>
+  </div>
 
-    <div class="nefes">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <circle class="iz"   cx="100" cy="100" r="92"></circle>
-        <circle class="dolu" cx="100" cy="100" r="92" id="molaHalka"
-                stroke-dasharray="578" stroke-dashoffset="0"></circle>
-      </svg>
-      <!-- Rehberli egzersiz animasyonu halkanın içinde oynar -->
-      <canvas class="egzersiz-tuval" id="egzersizTuval" aria-hidden="true"></canvas>
-    </div>
+  <div class="nefes">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="iz" cx="100" cy="100" r="92"></circle>
+      <circle class="dolu" cx="100" cy="100" r="92" id="molaHalka"
+              stroke-dasharray="578" stroke-dashoffset="0"></circle>
+    </svg>
+    <canvas class="egzersiz-tuval" id="egzersizTuval" aria-hidden="true"></canvas>
+  </div>
 
-    <!-- Sayı her saniye değişiyor; canlı okutulursa ekran okuyucu
-     20 kez konuşur. Süre bir kez, molanın başında duyuruluyor. -->
-    <div aria-hidden="true" class="mola-sayac">
-      <span class="mola-sayi" id="molaSayi">20</span>
-      <span class="mola-sayi-alt">saniye</span>
-    </div>
+  <!-- Sayı her saniye değişiyor; canlı okutulursa ekran okuyucu 20 kez
+       konuşur. Süre bir kez, molanın başında duyuruluyor. -->
+  <div aria-hidden="true" class="mola-sayac">
+    <span class="mola-sayi" id="molaSayi">20</span>
+    <span class="mola-sayi-alt">saniye</span>
+  </div>
 
+  <div class="mola-dip">
     <!-- Molanın 4. saniyesinde belirir -->
     <div class="neden-kart" id="nedenKart">
-      <h4 id="nedenBaslik">Neden?</h4>
+      <h3 id="nedenBaslik">Neden?</h3>
       <p id="nedenMetin"></p>
       <span class="kaynak" id="nedenKaynak"></span>
     </div>
-
-    <div class="mola-alt-sira">
-      <button class="dugme gizli" id="atlaDugme"
-              aria-label="Molayı atla — basılı tut">Atlamak için basılı tut</button>
-      <!-- Geri tuşuna basıldığında çıkan ipucu. Sessizce yutmak,
-           kullanıcıya "tuş bozuk" hissi verirdi. -->
+    <div class="mola-dugmeler">
+      <button type="button" class="dugme yerde gizli" id="molaErtele">5 dk ertele</button>
+      <button type="button" class="dugme yerde gizli" id="atlaDugme">Geçmek için basılı tut</button>
       <p class="mola-ipucu" id="molaIpucu" hidden role="status"></p>
     </div>
-
   </div>
+</div>
 
-  <!-- EKRAN OKUYUCU ALANI — MOLA EKRANININ DISINDA.
+<!-- EKRAN OKUYUCU ALANI — hiçbir şeyin İÇİNDE durmamalı: `visibility:hidden`
+     bir kapsayıcının içindeki canlı alan ekran okuyucuya ulaşmıyor. -->
+<p class="gizli-metin" id="ekranOkuyucu" aria-live="polite"></p>
+<!-- ==================== AYARLAR ==================== -->
+<!-- Gruplar kapalı durur; her başlığın altında içinde ne olduğu yazar. -->
+<dialog class="ayarlar" id="ayarPencere" aria-labelledby="ayarBaslik">
+  <div class="tabaka-bas"><h2 id="ayarBaslik" tabindex="-1" autofocus>Ayarlar</h2>
+    <select id="ayDil" aria-label="Dil / Language">
+      <option value="tr">Türkçe</option>
+      <option value="en">English</option>
+    </select></div>
 
-       Once mola ekraninin ICINDEYDI. Mola kapaliyken o ekran
-       `visibility: hidden` oluyor ve GORUNMEZ bir kapsayicinin
-       icindeki `aria-live` alani ekran okuyucuya ULASMIYOR.
+  <div class="ayar-govde"><div class="ayar-gruplar">
 
-       OLCULDU (06.09.2026): "gozlerin dinlendi, sayac bastan basladi"
-       duyurusu alana yaziliyordu ama kapsayici `visibility: hidden`
-       idi. Goren kullanici sebebi sekiz saniye okuyor, gormeyen
-       HICBIR SEY duymuyordu -- sayac sebepsiz sifirlanmis gibi
-       geliyordu.
-
-       Bu alan uygulamanin TEK duyuru kanali; hicbir seyin icinde
-       durmamali. -->
-  <p class="gizli-metin" id="ekranOkuyucu" aria-live="polite"></p>
-
-  <!-- AYARLAR -->
-  <dialog class="ayarlar" id="ayarPencere">
-    <div class="ayar-govde">
-      <h2>Ayarlar</h2>
-
-      <div class="satir">
-        <label for="ayDil">Dil / Language
-          <small>Uygulamanın dili</small>
-        </label>
-        <select id="ayDil" style="min-height:44px">
-          <option value="tr">Türkçe</option>
-          <option value="en">English</option>
-        </select>
-      </div>
-
-      <!-- RENK TEMASI EN USTE ALINDI.
-           Olculdu (03.09.2026, telefon boyutunda): tema secici, 3320
-           piksellik ayar govdesinin %80'indeydi. Kullanicinin ona
-           ulasmasi icin 639 piksellik pencerede 2343 piksel kaydirmasi
-           gerekiyordu -- yaklasik DORT EKRAN boyu.
-
-           Kullanici "renk secenekleri getir" dedi. On bes tema ZATEN
-           vardi; bulunamiyordu. Bu, aile kipiyle ayni sinif: ozellik
-           saglam, ULASMA YOLU yok. Yeni ozellik yazmak yerine var
-           olani gorunur kilmak dogru cozum -- ustune bir on altincisini
-           eklemek, bulunamayan on besin uzerine bir tane daha koymak
-           olurdu.
-
-           Dilin hemen altinda: ikisi de "uygulama nasil GORUNSUN"
-           sorusu; sure ayarlari "nasil CALISSIN" sorusu ve o ayri. -->
-      <div class="satir" style="display:block">
-        <label>Renk teması
-          <small id="temaAdi">Seçince hemen uygulanır</small>
-        </label>
-        <div class="tema-seridi" id="temaSeridi" role="radiogroup" aria-label="Renk teması"></div>
-      </div>
-
-      <div class="satir" style="display:block">
-        <label>Hazır süreler
-          <small>Kendine uyanı seç, istersen aşağıdan elle değiştir</small>
-        </label>
-        <div class="hazir-sureler" id="hazirSureler"></div>
-      </div>
-
-      <div class="kaydirici">
-        <div class="kaydirici-ust">
-          <label for="ayCalisma">Çalışma süresi</label>
-          <output for="ayCalisma" id="ayCalismaDeger">20 dk</output>
-        </div>
-        <input type="range" id="ayCalisma" min="1" max="90" step="1" value="20">
-        <small>Kaç dakikada bir mola verilsin</small>
-      </div>
-
-      <div class="kaydirici">
-        <div class="kaydirici-ust">
-          <label for="ayMola">Mola süresi</label>
-          <output for="ayMola" id="ayMolaDeger">20 sn</output>
-        </div>
-        <input type="range" id="ayMola" min="5" max="180" step="5" value="20">
-        <small>Ekranın kaç saniye kapalı kalacağı</small>
-      </div>
-
-      <div class="kaydirici">
-        <div class="kaydirici-ust">
-          <label for="ayUyari">Ön uyarı</label>
-          <output for="ayUyari" id="ayUyariDeger">15 sn</output>
-        </div>
-        <input type="range" id="ayUyari" min="0" max="60" step="5" value="15">
-        <small>Molaya kaç saniye kala haber verilsin (0 = uyarma)</small>
-      </div>
-
-      <!-- Seçilen süreler günde ne demek? -->
-      <div class="ozet-kart" id="sureOzeti"></div>
-
-      <!-- GUNLUK HEDEF. Bilerek uzun mola blogunun DISINDA: ilk
-           denememde `#uzunMolaAyar` icine dusmustu ve o blok uzun mola
-           kapaliyken GIZLI - ayar kullaniciya hic gorunmuyordu. -->
-      <!-- EV KALIBI: `.kaydirici` SARMALAYICI div, sinif input'ta degil.
-           Ilk denememde sinifi input'a vermistim ve satir ev duzenine
-           uymuyordu. -->
-      <!-- MOLA EKRANI GORUNUMU. Kullanicinin istedigi ucuncu ayar
-           grubu: karartma, icerik, ses tonu. -->
-      <div class="kaydirici">
-        <div class="kaydirici-ust">
-          <label for="ayKarartma">Mola ekranı karartması</label>
-          <output for="ayKarartma" id="ayKarartmaDeger">15%</output>
-        </div>
-        <input type="range" id="ayKarartma" min="0" max="55" step="5" value="15">
-        <small>Yüzde elli beşin üstüne çıkılmıyor: mola ekranındaki sayı okunur kalmalı</small>
-      </div>
-
-      <div class="satir">
-        <label for="ayMolaIcerik">Mola ekranında ne olsun
-          <small>Hareketli içerik istemiyorsan sadece sayaç seç</small>
-        </label>
-        <select id="ayMolaIcerik">
-          <option value="tam">Nefes halkası ve egzersiz</option>
-          <option value="nefes">Sadece nefes halkası</option>
-          <option value="sayac">Sadece sayaç</option>
-        </select>
-      </div>
-
-      <div class="satir">
-        <label for="aySesTonu">Mola sesi</label>
-        <select id="aySesTonu">
-          <option value="yumusak">Yumuşak</option>
-          <option value="zil">Zil</option>
-          <option value="yok">Sessiz</option>
-        </select>
-      </div>
-
-      <!-- AKSAM KIPI. Renk secenegine "bir tane daha tema" degil,
-           uygulamanin AMACINA bagli bir yaklasim: aksam saatlerinde
-           ekran kendiliginden isinir ve kisilir. -->
-      <div class="satir">
-        <label for="ayAksam">Akşam kipi
-          <small>Akşamdan sonra ekran ısınsın ve kısılsın</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayAksam"><i></i></span>
-      </div>
-      <div class="satir gizli" id="ayAksamSatir">
-        <label for="ayAksamSaat">Akşam saati</label>
-        <select id="ayAksamSaat">
-          <option value="17">17:00</option>
-          <option value="18">18:00</option>
-          <option value="19">19:00</option>
-          <option value="20">20:00</option>
-          <option value="21">21:00</option>
-          <option value="22">22:00</option>
-        </select>
-      </div>
-
-      <!-- KENDI VURGU RENGIN. Hazir listeden secmek yerine kullanici
-           kendi rengini seciyor; tema uzerine YALNIZ vurgu biniyor. -->
-      <div class="satir">
-        <label for="ayVurgu">Kendi vurgu rengin
-          <small>Temanın üstüne yalnız vurgu rengi biner</small>
-        </label>
-        <span class="vurgu-secim">
-          <input type="color" id="ayVurgu" value="#7c5cff">
-          <button type="button" class="dugme sade kucuk" id="ayVurguSifirla">Sıfırla</button>
-        </span>
-      </div>
-
-      <!-- HAFTA SONU. Uc secenek tek ayarda; saat alanlari yalniz
-           "ayrı saat" secilince gorunuyor. -->
-      <div class="satir">
-        <label for="ayHaftaSonu">Hafta sonu
-          <small>Cumartesi ve pazar nasıl çalışsın</small>
-        </label>
-        <select id="ayHaftaSonu">
-          <option value="ayni">Hafta içiyle aynı</option>
-          <option value="kapali">Kapalı — mola gelmesin</option>
-          <option value="ayri">Ayrı saat aralığı</option>
-        </select>
-      </div>
-      <div class="satir gizli" id="ayHsSatir">
-        <label for="ayHsBas">Hafta sonu saatleri</label>
-        <span class="saat-ikili">
-          <input type="time" id="ayHsBas" value="11:00"
-                 aria-label="Hafta sonu saatleri — başlangıç">
-          <span style="color:var(--yazi-soluk)" aria-hidden="true">—</span>
-          <input type="time" id="ayHsBit" value="20:00"
-                 aria-label="Hafta sonu saatleri — bitiş">
-        </span>
-      </div>
-
-      <div class="kaydirici">
-        <div class="kaydirici-ust">
-          <label for="ayHedef">Günlük mola hedefi</label>
-          <output for="ayHedef" id="ayHedefDeger">8 mola</output>
-        </div>
-        <input type="range" id="ayHedef" min="1" max="30" step="1" value="8">
-        <small>Seri ve etiketler bu hedefe göre çalışır</small>
-      </div>
-
-      <div class="satir">
-        <label for="ayUzunMola">Uzun mola
-          <small id="uzunMolaAciklama">Uzun çalışmadan sonra daha uzun bir mola</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayUzunMola"><i></i></span>
-      </div>
-      <div class="kaydirici gizli" id="uzunMolaAyar">
-        <div class="kaydirici-ust">
-          <label for="ayUzunSure">Uzun mola süresi</label>
-          <output for="ayUzunSure" id="ayUzunSureDeger">5 dk</output>
-        </div>
-        <input type="range" id="ayUzunSure" min="1" max="20" step="1" value="5">
-        <small id="uzunMolaNe"></small>
-      </div>
-
-      <div class="satir">
-        <label for="aySaatler">Çalışma saatleri
-          <small>Bu saatlerin dışında hatırlatma gelmez</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="aySaatler"><i></i></span>
-      </div>
-      <div class="satir gizli" id="saatAyar">
-        <label for="ayBasSaat">Saat aralığı</label>
-        <span class="saat-ikili">
-          <!-- İKİ YARISI DA ADLANDIRILIR.
-               Ölçüldü: `ayBasSaat`in `<label for>`i vardı, `ayBitSaat`in
-               HİÇBİR ŞEYİ yoktu (`labels.length = 0`). Ekran okuyucu
-               kullanan biri ilkini "Saat aralığı" diye duyuyor, ikincisini
-               adsız bir alan olarak buluyor ve hangisinin başlangıç
-               hangisinin bitiş olduğunu bilemiyor.
-               Görünen etiket grubu adlandırıyor; her alan kendi adını
-               `aria-label` ile taşıyor. -->
-          <input type="time" id="ayBasSaat" value="09:00"
-                 aria-label="Çalışma saatleri — başlangıç">
-          <span style="color:var(--yazi-soluk)" aria-hidden="true">—</span>
-          <input type="time" id="ayBitSaat" value="18:00"
-                 aria-label="Çalışma saatleri — bitiş">
-        </span>
-      </div>
-
-      <!-- AİLE KİPİ.
-           Metinde bilerek "kilit" demiyoruz. Tarayıcıda bekçi süreç
-           yok: başka tarayıcıdan açılabilir, site verileri silinebilir.
-           Olmayan bir korumaya güvendirmek, hiç koruma koymamaktan
-           kötüdür — ebeveyn bakmayı bırakır. -->
-      <div class="satir">
-        <label for="ayAile">Aile kipi
-          <small>Günlük süre sınırı ve yasak saatler. Şifre ister. Tarayıcıda bu bir kilit değil sınırdır: başka tarayıcıdan açılabilir.</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayAile"><i></i></span>
-      </div>
-      <div class="satir gizli" id="aileSinirSatir">
-        <label for="aySinir">Günlük ekran süresi
-          <output for="aySinir" id="aySinirDeger">sınır yok</output>
-        </label>
-        <input type="range" id="aySinir" min="0" max="480" step="15" value="0">
-        <!-- ETIKET DURUSTLESTIRILDI. Bir web uygulamasi BASKA
-             uygulamalarin suresini goremez; bu sinir yalnizca BU
-             uygulamada gecen sureyi sayar. Ebeveynin "telefon suresi"
-             sandigi sey degil - soylenmezse var sanilan bir koruma
-             olur ve o, hic koruma koymamaktan kotudur. -->
-        <small>Yalnızca bu uygulamada geçen süreyi sayar — telefonun
-        tamamını değil</small>
-      </div>
-      <div class="satir gizli" id="aileYasakSatir">
-        <label for="ayYasak">Yasak saatler
-          <small>Bu saatlerde uygulama açılmaz</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayYasak"><i></i></span>
-      </div>
-      <div class="satir gizli" id="aileYasakSaat">
-        <label for="ayYasakBas">Yasak aralığı</label>
-        <span class="saat-ikili">
-          <input type="time" id="ayYasakBas" value="21:00"
-                 aria-label="Yasak saatler — başlangıç">
-          <span style="color:var(--yazi-soluk)" aria-hidden="true">—</span>
-          <input type="time" id="ayYasakBit" value="07:00"
-                 aria-label="Yasak saatler — bitiş">
-        </span>
-      </div>
-
-      <!-- KULLANICI İSTEĞİ: "moladan çıkışını engelle, bi deyince
-           çıkıyor". Kilitleme değil — Esc her zaman çalışır. -->
-      <div class="satir">
-        <label for="ayMolaKilit">Molada kazayla çıkmayı önle
-          <small>Mola boyunca tam ekrana geçer; geri tuşu ve Esc molayı bitirmez. Kilitlemez: 20 saniye sonra "Molayı bitir" düğmesi belirir, sekme ve uygulama değiştirme hep açıktır.</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayMolaKilit"><i></i></span>
-      </div>
-
-      <div class="satir">
-        <label for="ayAtla">Mola atlanabilsin
-          <small>Kapatırsan atlama düğmesi çıkmaz; yine de 20 saniye sonra bitirme düğmesi belirir</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayAtla"><i></i></span>
-      </div>
-
-      <div class="satir">
-        <label for="aySes">Uyarı sesi
-          <small>Mola başında ve sonunda kısa bir ses</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="aySes"><i></i></span>
-      </div>
-
-      <div class="satir">
-        <label for="ayOtomatik">Açılışta kendiliğinden başla
-          <small>Uygulama açılır açılmaz sayaç dönmeye başlar</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayOtomatik"><i></i></span>
-      </div>
-
-      <div class="satir">
-        <label for="ayTitresim">Titreşim
-          <small>Mola başında ve sonunda telefon titresin</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayTitresim"><i></i></span>
-      </div>
-
-      <div class="satir">
-        <!-- SÖZ, ÖLÇÜLEN GERÇEĞE İNDİRİLDİ.
-             Eskiden "Başka uygulamaya geçsen de sayaç dönmeye devam
-             eder." diyordu. Bilgisayarda doğru, TELEFONDA DEĞİL:
-             tarayıcı arka plandaki sayfayı uyutuyor ve mola vakti
-             gelince uyarı çıkmıyor. Gelmeyen bir uyarıyı vaat etmek,
-             sınırı baştan söylemekten kötüdür. -->
-        <label for="ayArkaPlan">Arka planda çalışmaya devam et
-          <small id="arkaPlanNot">Bilgisayarda başka pencereye geçsen de sayaç döner. Telefonda tarayıcı arka plandaki sayfayı uyutabilir; o sırada mola uyarısı gelmeyebilir. Geri döndüğünde geçen süre gerçek saatten hesaplanır. Pili biraz daha çok kullanır.</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayArkaPlan"><i></i></span>
-      </div>
-
-      <!-- KULLANICI İSTEĞİ: "kapansa bile sayaç arkada saysın".
-           Varsayılan bugünkü davranış (açık); isteyen kapatır. -->
-      <div class="satir">
-        <label for="ayUzakSifirla">Uzun süre uzak kalınca sayacı sıfırla
-          <small>Telefonda <b>kapalı</b>, bilgisayarda <b>açık</b> geliyor. Sebebi: telefonda başka uygulamaya geçmek ekrandan kalkmak değildir, hâlâ ekrana bakıyorsundur. Açıkken 5 dakikadan uzun uzaklaşırsan sayaç baştan başlar; kapalıyken hiç sıfırlanmaz, saatler sonra açsan bile kaldığın yerden devam eder.</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayUzakSifirla"><i></i></span>
-      </div>
-
-      <div class="satir">
-        <label for="ayBosta">Boşta durdurma
-          <small>Dokunulmazsa sayaç durur; 5 dk'dan uzun uzak kalırsan baştan sayar</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayBosta"><i></i></span>
-      </div>
-
-      <div class="satir">
-        <!-- ETIKET GERCEK DENETIME BAGLI. `for="ayEtkinlik"` diye bir oge
-           HIC YOKTU: penceredeki oteki butun satirlarda etiket yazisina
-           dokunmak anahtari degistiriyor, bu satirda hicbir sey
-           olmuyordu. Buradaki denetim bir anahtar degil dugme. -->
-        <label for="etkinlikDugme">Cihaz etkinliğini izle
-          <small id="etkinlikDurum">Sekme arka plandayken de çalışsın</small>
-        </label>
-        <button type="button" class="dugme kucuk" id="etkinlikDugme">İzin ver</button>
-      </div>
-
-      <div class="satir">
-        <label for="ayHava">Molalarda hava durumu
-          <small id="havaDurum">Kapalı — molalarda yalnızca göz bilgisi gösterilir</small>
-        </label>
-        <span class="anahtar"><input type="checkbox" id="ayHava"><i></i></span>
-      </div>
-      <div class="satir" style="display:block">
-        <p class="masaustu-not">
-          Tarayıcı, sekmesi kapalıyken hiçbir şey ölçemez — hiçbir izin bunu
-          değiştirmiyor. Bilgisayarın açık olduğu her an ölçüm yapılmasını
-          istiyorsan
-          <a href="https://github.com/meteotr06/goz-molasi/releases/latest"
-             rel="noopener" target="_blank">Windows sürümünü</a>
-          kullan: açılışta başlar, tepside durur, cihazın tamamını ölçer.
-        </p>
-      </div>
-
-      <div class="satir gizli" id="havaKonumSatir" style="display:block">
-        <!-- BASMADAN ÖNCE SÖYLE — ve okuma sırasında da ÖNCE.
-             Konum, hava durumu için üçüncü bir sunucuya (open-meteo)
-             gidiyor. İlk hâlinde bu not düğmenin ALTINDAYDI: ekran
-             okuyucu önce düğmeyi okuyordu, yani izni isteyen şeyi
-             açıklamasından önce duyuyordu. Metin `arayuz.js` içinde
-             CS() ile kuruluyor; `dil.js` başka bir oturumda. -->
-        <p class="konum-notu" id="konumNotu"></p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-          <button type="button" class="dugme kucuk" id="konumBulDugme">Konumumu kullan</button>
-          <button type="button" class="dugme kucuk gizli" id="konumSilDugme">Konumu unut</button>
-        </div>
-        <!-- `placeholder` erişilebilir ad SAYILMAZ: yazmaya başlayınca
-             kayboluyor ve bazı ekran okuyucular hiç okumuyor. -->
-        <input type="search" id="sehirAlan" autocomplete="off"
-               aria-label="Şehir ara"
-               placeholder="ya da şehir ara — örn. İzmir, Berlin" style="width:100%">
-        <div id="sehirSonuc" class="sehir-sonuc"></div>
-      </div>
-
-      <div class="satir">
-        <label for="ayKilitAlan">Kilit şifresi
-          <small id="kilitDurum">Kapalı — verileri silmek serbest</small>
-        </label>
-        <input type="password" id="ayKilitAlan" inputmode="numeric" autocomplete="off"
-               placeholder="4–8 hane" style="width:110px">
-      </div>
-      <div class="satir" id="kilitDugmeSatir">
-        <span></span>
-        <span style="display:flex;gap:8px">
-          <button type="button" class="dugme kucuk" id="kilitKurDugme">Şifreyi koy</button>
-          <button type="button" class="dugme kucuk gizli" id="kilitKaldirDugme">Şifreyi kaldır</button>
-        </span>
-      </div>
-
-      <div class="kaydirici">
-        <div class="kaydirici-ust">
-          <label for="ayCanlilik">Canlılık</label>
-          <output for="ayCanlilik" id="ayCanlilikDeger">Dengeli</output>
-        </div>
-        <input type="range" id="ayCanlilik" min="60" max="150" step="5" value="100"
-               list="canlilikNoktalari">
-        <datalist id="canlilikNoktalari">
-          <option value="60" label="Sakin"></option>
-          <option value="100" label="Dengeli"></option>
-          <option value="150" label="Canlı"></option>
-        </datalist>
-        <small id="canlilikDurum">Renklerin doygunluğu — yazı okunaklılığı değişmez</small>
-      </div>
-
-      <div class="satir">
-        <label>Tüm verileri sıfırla
-          <small id="sifirlamaDurum">Ayarlar, sayaçlar ve şifre silinir</small>
-        </label>
-        <button type="button" class="dugme kucuk" id="hepsiniSilDugme">Sıfırla</button>
-      </div>
-
-      <p class="ipucu">
-        <b>Kısayollar:</b> <b>Boşluk</b> başlat/duraklat · <b>M</b> hemen mola · <b>Esc</b> pencereyi kapat.
-        <br><b>Not:</b> Tarayıcı, işletim sistemi ekranını kilitleyemez. Bu uygulama sekmenin
-        tamamını kapatır. Sekme kapalıyken hatırlatma gelmesi için uygulamayı
-        ana ekrana ekleyip açık bırak.
-        <br><b>Şifre hakkında:</b> Şifre yalnızca <b>şifrenin kendisini değiştirmeyi</b> ve
-        <b>tüm verileri silmeyi</b> korur. Ayarlar, duraklatma ve molayı atlama serbesttir.
-        Masaüstü sürümünde şifre ayrıca programın kapatılmasını engeller — tarayıcıda
-        böyle bir şey mümkün değil, sekmeyi kapatan herkes kilidi aşar.
-      </p>
+  <details class="grup" open>
+    <summary><b>Süreler</b><small>Mola sıklığı, uzunluğu ve günlük hedef</small></summary>
+    <div class="hazir-sureler" id="hazirSureler"></div>
+    <div class="kaydirici">
+      <label for="ayCalisma">Çalışma süresi</label><output for="ayCalisma" id="ayCalismaDeger">20 dk</output>
+      <input type="range" id="ayCalisma" min="1" max="90" step="1" value="20">
     </div>
-    <div class="ayar-alt">
-      <button class="dugme sade" id="ayarVazgec">Vazgeç</button>
-      <button class="dugme ana" id="ayarKaydet">Kaydet</button>
+    <div class="kaydirici">
+      <label for="ayMola">Mola süresi</label><output for="ayMola" id="ayMolaDeger">20 sn</output>
+      <input type="range" id="ayMola" min="5" max="180" step="5" value="20">
     </div>
-  </dialog>
+    <div class="kaydirici">
+      <label for="ayUyari">Ön uyarı</label><output for="ayUyari" id="ayUyariDeger">15 sn</output>
+      <input type="range" id="ayUyari" min="0" max="60" step="5" value="15">
+    </div>
+    <p class="ozet-kart" id="sureOzeti"></p>
+    <div class="kaydirici">
+      <label for="ayHedef">Günlük mola hedefi</label><output for="ayHedef" id="ayHedefDeger">8 mola</output>
+      <input type="range" id="ayHedef" min="1" max="30" step="1" value="8">
+    </div>
+    <div class="satir">
+      <label for="ayUzunMola">Uzun mola<small id="uzunMolaAciklama">Uzun çalışmadan sonra daha uzun bir mola</small></label>
+      <input type="checkbox" class="anahtar" id="ayUzunMola">
+    </div>
+    <div class="kaydirici gizli" id="uzunMolaAyar">
+      <label for="ayUzunSure">Uzun mola süresi</label><output for="ayUzunSure" id="ayUzunSureDeger">5 dk</output>
+      <input type="range" id="ayUzunSure" min="1" max="20" step="1" value="5">
+      <small id="uzunMolaNe"></small>
+    </div>
+  </details>
 
-  <!-- ŞİFRE SORMA -->
-  <dialog class="ayarlar" id="sifrePencere">
-    <form method="dialog" class="ayar-govde" id="sifreForm">
-      <h2 id="sifreBaslik">Şifre gerekli</h2>
-      <p style="margin:0;font-size:0.875rem;color:var(--yazi-soluk)" id="sifreAciklama">
-        Bu işlem kilitli. Devam etmek için şifreni gir.
-      </p>
-      <!-- Aile kipi şifresi. Açıklama YANINDA duruyordu ama
-           programatik bağı yoktu; ekran okuyucu adsız bir parola
-           alanı buluyordu. Ebeveyn kendi kilidini açamazsa özellik
-           işe yaramaz. -->
-      <input type="password" id="sifreAlan" inputmode="numeric" autocomplete="off"
-             aria-label="Şifre" aria-describedby="sifreAciklama sifreHata"
-             style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--cizgi);
-                    background:var(--zemin);color:var(--yazi);font:inherit;
-                    text-align:center;letter-spacing:6px;font-size:1.25rem">
-      <!-- HATA DUYURULUYOR. Once duz bir <p> idi: yanlis sifre giren
-           veli alanin bosaldigini goruyor ama SEBEBINI duymuyordu.
-           `role="alert"` ile ekran okuyucu metni ANINDA okuyor;
-           `aria-describedby` ile alan da hataya bagli. -->
-      <!-- #57 KONTRAST: satir-ici `color:#f87171` acik temada 2,78:1
-           olcumustu (esik 4,5:1) -- acik temada okunmuyordu. Renk artik
-           stil.css'te #sifreHata kurali uzerinden geliyor, tema-duyarli
-           `--yazi` + kalin yazi kullaniyor; bkz. stil.css. -->
-      <p style="margin:0;font-size:0.8125rem;min-height:18px"
-         id="sifreHata" role="alert" aria-live="assertive"></p>
-      <button type="button" class="dugme sade kucuk" id="sifreUnuttum"
-              style="align-self:flex-start">Şifremi unuttum</button>
-      <div style="display:flex;gap:10px;justify-content:flex-end">
-        <button type="button" class="dugme sade" id="sifreVazgec">Vazgeç</button>
-        <button type="submit" class="dugme ana" id="sifreOnay">Onayla</button>
-      </div>
-    </form>
-  </dialog>
+  <details class="grup">
+    <summary><b>Görünüm</b><small>Renk teması ve akşam kipi</small></summary>
+    <div class="satir dik">
+      <span class="ad">Renk teması<small id="temaAdi">Seçince hemen uygulanır</small></span>
+      <div class="tema-seridi" id="temaSeridi" role="radiogroup" aria-label="Renk teması"></div>
+    </div>
+    <div class="kaydirici">
+      <label for="ayCanlilik">Canlılık</label><output for="ayCanlilik" id="ayCanlilikDeger">Dengeli</output>
+      <input type="range" id="ayCanlilik" min="60" max="150" step="5" value="100">
+      <small id="canlilikDurum">Renklerin doygunluğu; yazı okunaklılığı değişmez</small>
+    </div>
+    <div class="satir">
+      <label for="ayVurgu">Kendi vurgu rengin<small>Temanın üstüne yalnız vurgu rengi biner</small></label>
+      <span class="ikili"><input type="color" id="ayVurgu" value="#0b6a55">
+        <button type="button" class="dugme" id="ayVurguSifirla">Sıfırla</button></span>
+    </div>
+    <div class="satir">
+      <label for="ayAksam">Akşam kipi<small>Akşamdan sonra ekran ısınsın ve kısılsın</small></label>
+      <input type="checkbox" class="anahtar" id="ayAksam">
+    </div>
+    <div class="satir gizli" id="ayAksamSatir">
+      <label for="ayAksamSaat">Akşam saati</label>
+      <select id="ayAksamSaat">
+        <option value="17">17:00</option><option value="18">18:00</option>
+        <option value="19">19:00</option><option value="20">20:00</option>
+        <option value="21">21:00</option><option value="22">22:00</option>
+      </select>
+    </div>
+  </details>
 
-  <script src="degisiklikler.js?s=v256"></script>
-  <script src="dil.js?s=v256"></script>
-  <script src="bilgiler.js?s=v256"></script>
-  <script src="bilgiler_en.js?s=v256"></script>
-  <script src="dunya.js?s=v256"></script>
-  <script src="egzersiz.js?s=v256"></script>
-  <script src="reklam.js?s=v256"></script>
-  <script src="kopru.js?s=v256"></script>
-  <script src="cekirdek.js?s=v256"></script>
-  <script src="mola_icerik.js?s=v256"></script>
-  <script src="arayuz.js?s=v256"></script>
+  <details class="grup">
+    <summary><b>Mola ekranı</b><small>Ne görünsün, nasıl bitsin</small></summary>
+    <div class="satir dik">
+      <label for="ayMolaIcerik">Mola ekranında ne olsun</label>
+      <select id="ayMolaIcerik">
+        <option value="tam">Nefes halkası ve egzersiz</option>
+        <option value="nefes">Sadece nefes halkası</option>
+        <option value="sayac">Sadece sayaç</option>
+      </select>
+    </div>
+    <div class="kaydirici">
+      <label for="ayKarartma">Mola ekranı karartması</label><output for="ayKarartma" id="ayKarartmaDeger">15%</output>
+      <input type="range" id="ayKarartma" min="0" max="55" step="5" value="15">
+    </div>
+    <div class="satir">
+      <label for="ayAtla">Mola atlanabilsin<small>Kapatırsan atla ve ertele düğmeleri çıkmaz; bitirme düğmesi 20 saniye sonra belirir</small></label>
+      <input type="checkbox" class="anahtar" id="ayAtla">
+    </div>
+    <div class="satir">
+      <label for="ayMolaKilit">Molada kazayla çıkmayı önle<small>Tam ekrana geçer; geri tuşu ve Esc molayı bitirmez. Kilit değildir, sekme değiştirmek hep açıktır</small></label>
+      <input type="checkbox" class="anahtar" id="ayMolaKilit">
+    </div>
+    <div class="satir">
+      <label for="ayHava">Molalarda hava durumu<small id="havaDurum">Kapalı: molalarda yalnızca göz bilgisi gösterilir</small></label>
+      <input type="checkbox" class="anahtar" id="ayHava">
+    </div>
+    <div class="satir dik gizli" id="havaKonumSatir">
+      <!-- BASMADAN ÖNCE SÖYLE: konum üçüncü bir sunucuya gidiyor. -->
+      <p class="soluk kucuk" id="konumNotu"></p>
+      <span class="ikili"><button type="button" class="dugme" id="konumBulDugme">Konumumu kullan</button>
+        <button type="button" class="dugme gizli" id="konumSilDugme">Konumu unut</button></span>
+      <input type="search" id="sehirAlan" autocomplete="off" aria-label="Şehir ara"
+             placeholder="ya da şehir ara, örn. İzmir, Berlin">
+      <div id="sehirSonuc"></div>
+    </div>
+  </details>
+
+  <details class="grup">
+    <summary><b>Ses ve bildirim</b><small>Mola gelince nasıl haber verilsin</small></summary>
+    <div class="satir">
+      <label for="aySes">Uyarı sesi<small>Mola başında ve sonunda kısa bir ses</small></label>
+      <input type="checkbox" class="anahtar" id="aySes">
+    </div>
+    <div class="satir">
+      <label for="aySesTonu">Mola sesi</label>
+      <select id="aySesTonu">
+        <option value="yumusak">Yumuşak</option>
+        <option value="zil">Zil</option>
+        <option value="yok">Sessiz</option>
+      </select>
+    </div>
+    <div class="satir">
+      <label for="ayTitresim">Titreşim<small>Mola başında ve sonunda telefon titresin</small></label>
+      <input type="checkbox" class="anahtar" id="ayTitresim">
+    </div>
+    <!-- BİLDİRİMİN SINIRI AÇIKÇA YAZIYOR: bildirimi sayfa tetikliyor, sayfa
+         uykudaysa tetikleyen yok; sunucu kullanmıyoruz. -->
+    <p class="soluk kucuk" id="bildirimSiniri">Bildirimler uygulama açıkken çalışır. Telefon kilitliyken ya da tarayıcı arka plandayken uyarı gelmeyebilir; bunun için verilerin bir sunucuya gitmesi gerekirdi, göndermiyoruz.</p>
+  </details>
+
+  <details class="grup">
+    <summary><b>Ne zaman çalışsın</b><small>Saatler, hafta sonu, arka plan, boşta kalma</small></summary>
+    <div class="satir">
+      <label for="ayOtomatik">Açılışta kendiliğinden başla</label>
+      <input type="checkbox" class="anahtar" id="ayOtomatik">
+    </div>
+    <div class="satir">
+      <label for="aySaatler">Çalışma saatleri<small>Bu saatlerin dışında hatırlatma gelmez</small></label>
+      <input type="checkbox" class="anahtar" id="aySaatler">
+    </div>
+    <div class="satir gizli" id="saatAyar">
+      <label for="ayBasSaat">Saat aralığı</label>
+      <!-- İki alan da ayrı adlandırılır; ekran okuyucu hangisinin başlangıç olduğunu duyar. -->
+      <span class="ikili"><input type="time" id="ayBasSaat" value="09:00" aria-label="Çalışma saatleri, başlangıç">
+        <input type="time" id="ayBitSaat" value="18:00" aria-label="Çalışma saatleri, bitiş"></span>
+    </div>
+    <div class="satir">
+      <label for="ayHaftaSonu">Hafta sonu</label>
+      <select id="ayHaftaSonu">
+        <option value="ayni">Hafta içiyle aynı</option>
+        <option value="kapali">Kapalı: mola gelmesin</option>
+        <option value="ayri">Ayrı saat aralığı</option>
+      </select>
+    </div>
+    <div class="satir gizli" id="ayHsSatir">
+      <label for="ayHsBas">Hafta sonu saatleri</label>
+      <span class="ikili"><input type="time" id="ayHsBas" value="11:00" aria-label="Hafta sonu saatleri, başlangıç">
+        <input type="time" id="ayHsBit" value="20:00" aria-label="Hafta sonu saatleri, bitiş"></span>
+    </div>
+    <div class="satir">
+      <label for="ayArkaPlan">Arka planda çalışmaya devam et<small id="arkaPlanNot">Telefonda tarayıcı arka plandaki sayfayı uyutabilir; o sırada mola uyarısı gelmeyebilir. Dönünce geçen süre gerçek saatten hesaplanır. Pili biraz daha çok kullanır.</small></label>
+      <input type="checkbox" class="anahtar" id="ayArkaPlan">
+    </div>
+    <div class="satir">
+      <label for="ayUzakSifirla">Uzun süre uzak kalınca sayacı sıfırla<small>Açıkken 5 dakikadan uzun uzaklaşırsan sayaç baştan başlar. Kapalıyken kaldığın yerden devam eder.</small></label>
+      <input type="checkbox" class="anahtar" id="ayUzakSifirla">
+    </div>
+    <div class="satir">
+      <label for="ayBosta">Boşta durdurma<small>Ekrana dokunulmazsa sayaç durur</small></label>
+      <input type="checkbox" class="anahtar" id="ayBosta">
+    </div>
+    <div class="satir">
+      <label for="etkinlikDugme">Cihaz etkinliğini izle<small id="etkinlikDurum">Sekme arka plandayken de çalışsın</small></label>
+      <button type="button" class="dugme" id="etkinlikDugme">İzin ver</button>
+    </div>
+  </details>
+
+  <!-- AİLE KİPİ. Metinde bilerek "kilit" demiyoruz: tarayıcıda bekçi süreç
+       yok, olmayan bir korumaya güvendirmek korumasızlıktan kötüdür. -->
+  <details class="grup" id="aileGrup">
+    <summary><b>Aile kipi ve şifre</b><small>Günlük sınır, yasak saatler</small></summary>
+    <div class="satir">
+      <label for="ayKilitAlan">Kilit şifresi<small id="kilitDurum">Kapalı: verileri silmek serbest</small></label>
+      <input type="password" id="ayKilitAlan" inputmode="numeric" autocomplete="off" placeholder="4–8 hane">
+    </div>
+    <div class="ikili saga" id="kilitDugmeSatir">
+      <button type="button" class="dugme" id="kilitKurDugme">Şifreyi koy</button>
+      <button type="button" class="dugme gizli" id="kilitKaldirDugme">Şifreyi kaldır</button>
+    </div>
+    <div class="satir">
+      <label for="ayAile">Aile kipi<small>Şifre ister. Bu bir kilit değil sınırdır: uygulama başka tarayıcıdan açılabilir.</small></label>
+      <input type="checkbox" class="anahtar" id="ayAile">
+    </div>
+    <div class="kaydirici gizli" id="aileSinirSatir">
+      <label for="aySinir">Günlük ekran süresi</label><output for="aySinir" id="aySinirDeger">sınır yok</output>
+      <input type="range" id="aySinir" min="0" max="480" step="15" value="0">
+      <small>Yalnızca bu uygulamada geçen süreyi sayar, telefonun tamamını değil</small>
+    </div>
+    <div class="satir gizli" id="aileYasakSatir">
+      <label for="ayYasak">Yasak saatler<small>Bu saatlerde uygulama açılmaz</small></label>
+      <input type="checkbox" class="anahtar" id="ayYasak">
+    </div>
+    <div class="satir gizli" id="aileYasakSaat">
+      <label for="ayYasakBas">Yasak aralığı</label>
+      <span class="ikili"><input type="time" id="ayYasakBas" value="21:00" aria-label="Yasak saatler, başlangıç">
+        <input type="time" id="ayYasakBit" value="07:00" aria-label="Yasak saatler, bitiş"></span>
+    </div>
+    <p class="soluk kucuk">Şifre yalnız iki şeyi korur: şifreyi değiştirmeyi ve verileri silmeyi. Aile kipi açıksa kurallarını da korur.</p>
+  </details>
+
+  <details class="grup">
+    <summary><b>Verilerim</b><small>Her şeyi sil ve baştan başla</small></summary>
+    <div class="satir">
+      <label for="hepsiniSilDugme">Tüm verileri sıfırla<small id="sifirlamaDurum">Ayarlar, sayaçlar ve şifre silinir</small></label>
+      <button type="button" class="dugme" id="hepsiniSilDugme">Sıfırla</button>
+    </div>
+  </details>
+  </div></div>
+
+  <div class="ayar-alt">
+    <button type="button" class="dugme" id="ayarVazgec">Vazgeç</button>
+    <button type="button" class="dugme ana" id="ayarKaydet">Kaydet</button>
+  </div>
+</dialog>
+
+<!-- ŞİFRE SORMA -->
+<dialog class="tabaka" id="sifrePencere" aria-labelledby="sifreBaslik">
+  <form method="dialog" id="sifreForm">
+    <h2 id="sifreBaslik">Şifre gerekli</h2>
+    <p class="soluk" id="sifreAciklama">Bu işlem kilitli. Devam etmek için şifreni gir.</p>
+    <input type="password" id="sifreAlan" inputmode="numeric" autocomplete="off"
+           aria-label="Şifre" aria-describedby="sifreAciklama sifreHata">
+    <!-- `role="alert"`: yanlış şifrenin sebebi anında duyulsun. -->
+    <p id="sifreHata" role="alert" aria-live="assertive"></p>
+    <div class="ikili saga">
+      <button type="button" class="dugme" id="sifreVazgec">Vazgeç</button>
+      <button type="submit" class="dugme ana" id="sifreOnay">Onayla</button>
+    </div>
+    <button type="button" class="baglanti-dugme" id="sifreUnuttum">Şifremi unuttum</button>
+  </form>
+</dialog>
+
+<script src="degisiklikler.js?s=v257"></script>
+  <script src="dil.js?s=v257"></script>
+  <script src="bilgiler.js?s=v257"></script>
+  <script src="bilgiler_en.js?s=v257"></script>
+  <script src="dunya.js?s=v257"></script>
+  <script src="egzersiz.js?s=v257"></script>
+  <script src="reklam.js?s=v257"></script>
+  <script src="kopru.js?s=v257"></script>
+  <script src="cekirdek.js?s=v257"></script>
+  <script src="mola_icerik.js?s=v257"></script>
+  <script src="arayuz.js?s=v257"></script>
 <!-- UYGULAMA GERÇEKTEN BAŞLADI MI?
 
      Ölçüldü: önbellekte tek bir dosya eksik olunca (çevrimdışı,
@@ -1167,10 +747,10 @@
      o yüzden metin iki dilde sabit yazılı. -->
 <div id="baslamadiUyari" hidden>
   <div>
-    <b>Uygulama eksik yüklendi — sayaç çalışmıyor.</b>
+    <b>Uygulama eksik yüklendi, sayaç çalışmıyor.</b>
     <p>Bazı dosyalar gelmedi. Aşağıdaki düğme önbelleği temizleyip
        yeniden dener. İnternete bağlı olman gerekebilir.</p>
-    <p lang="en"><b>The app loaded incompletely — the timer is not
+    <p lang="en"><b>The app loaded incompletely, the timer is not
        running.</b> Some files did not arrive. The button below clears
        the cache and tries again; you may need to be online.</p>
     <button type="button" id="baslamadiYenile">Temizle ve yenile · Clear and reload</button>

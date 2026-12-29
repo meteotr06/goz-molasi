@@ -11,17 +11,17 @@
 const BILGILER_EN = [
   {
     baslik: 'Sitting: a number, but not a limit',
-    metin: 'There is no firm limit on how long it is safe to sit — the NHS says so ' +
+    metin: 'There is no firm limit on how long it is safe to sit; the NHS says so ' +
            'plainly: there is "not enough evidence to set a time limit." On the same ' +
            'page it still suggests getting up every 30 minutes. The World Health ' +
            'Organization only says to limit sedentary time, without giving any figure. ' +
            'So 30 minutes is a suggestion, not a rule.',
-    kaynak: 'NHS — "Why sitting too much is bad for us" · WHO — Physical activity (29.08.2026)',
+    kaynak: 'NHS, "Why sitting too much is bad for us" · WHO, Physical activity (29.08.2026)',
   },
   {
     baslik: 'Your eyes forget to blink',
     metin: 'You normally blink about 15 times a minute. Staring at a screen drops that to 5–7. ' +
-           'Blinking less dries out the tear film — that is where the burning, stinging and dryness come from.',
+           'Blinking less dries out the tear film; that is where the burning, stinging and dryness come from.',
     kaynak: 'American Academy of Ophthalmology, 2024',
   },
   {
@@ -44,15 +44,15 @@ const BILGILER_EN = [
   },
   {
     baslik: 'Why exactly 6 metres?',
-    metin: 'In eye care, 6 metres counts as "optical infinity" — it is only 0.17 dioptres away from true ' +
+    metin: 'In eye care, 6 metres counts as "optical infinity"; it is only 0.17 dioptres away from true ' +
            'infinity. Look that far and your focusing muscle (the ciliary muscle) relaxes essentially fully. ' +
            'Looking further brings no extra benefit.',
-    kaynak: 'Standard optometric definition — the "far point"',
+    kaynak: 'Standard optometric definition, the "far point"',
   },
   {
     baslik: 'The muscle stays tensed',
     metin: 'Focusing up close contracts the ciliary muscle. Hold that for hours and the muscle stays ' +
-           'tensed — this is the second cause of eye strain, alongside reduced blinking.',
+           'tensed; this is the second cause of eye strain, alongside reduced blinking.',
     kaynak: 'American Optometric Association',
   },
   {
@@ -98,7 +98,7 @@ const BILGILER_EN = [
   {
     baslik: 'Screens do not permanently damage your eyes',
     metin: 'There is no evidence that screen use causes lasting damage to the eye. The symptoms are real ' +
-           'but reversible — they ease once you rest.',
+           'but reversible; they ease once you rest.',
     kaynak: 'American Academy of Ophthalmology',
   },
   {
@@ -118,7 +118,7 @@ const IPUCLARI_EN = [
   },
   {
     baslik: 'Keep it an arm’s length away',
-    metin: 'Sit 50–70 cm from the screen — roughly an arm’s length. Any closer keeps the focusing ' +
+    metin: 'Sit 50–70 cm from the screen, roughly an arm’s length. Any closer keeps the focusing ' +
            'muscle permanently contracted.',
     kaynak: 'American Academy of Ophthalmology',
   },
@@ -126,7 +126,7 @@ const IPUCLARI_EN = [
     baslik: 'Match brightness to the room',
     metin: 'The screen should not be noticeably brighter than the wall behind it. Full brightness in a ' +
            'dark room strains the eyes.',
-    kaynak: 'AOA — computer vision syndrome guidance',
+    kaynak: 'AOA, computer vision syndrome guidance',
   },
   {
     baslik: 'Do not sit in the airflow',
@@ -136,18 +136,76 @@ const IPUCLARI_EN = [
   },
   {
     baslik: 'Blink fully three times, on purpose',
-    metin: 'Most blinks at a screen are incomplete — the lids never fully meet. Blink slowly three times ' +
+    metin: 'Most blinks at a screen are incomplete; the lids never fully meet. Blink slowly three times ' +
            'now, letting them close completely. That is what empties the oil glands at the lid margin.',
     kaynak: 'Ophthalmology & Therapy, 2023',
   },
   {
     baslik: 'Drink some water',
-    metin: 'When the body is short of water, tear production drops too. Use the break to drink a glass — ' +
+    metin: 'When the body is short of water, tear production drops too. Use the break to drink a glass; ' +
            'and you get up while you are at it.',
     kaynak: 'Journal of Clinical Medicine, 2021',
   },
 ];
 
+/* DUNYA kartlarının İngilizcesi; sıra ve kaynak dunya.js ile aynı. */
+const DUNYA_EN = [
+  { baslik: 'A day on Venus is longer than its year',
+    metin: 'Venus takes 243 Earth days to spin once, but only 225 to go around the Sun. So a day there outlasts a year.',
+    kaynak: 'NASA, Venus Fact Sheet' },
+  { baslik: 'Most of the ocean floor is still unmapped',
+    metin: 'Only about a quarter of the seabed has been mapped at modern resolution. We know the surfaces of the Moon and Mars in more detail.',
+    kaynak: 'Seabed 2030 / NOAA' },
+  { baslik: 'An octopus has three hearts',
+    metin: 'Two pump blood to the gills, one to the body. The body heart stops while swimming, which is why octopuses prefer to crawl.',
+    kaynak: 'Wells, Journal of Experimental Biology' },
+  { baslik: 'The Sahara feeds the Amazon',
+    metin: 'Every year the wind carries millions of tonnes of dust from the Sahara to the Amazon. Its phosphorus replaces what the rain washes out of the soil.',
+    kaynak: 'NASA Goddard, 2015 satellite measurements' },
+  { baslik: 'Oxford is older than the Aztec Empire',
+    metin: 'Teaching at Oxford goes back to 1096. The Aztec Empire was founded in 1428, when Oxford was already three centuries old.',
+    kaynak: 'University of Oxford, history page' },
+  { baslik: 'The Moon is moving away',
+    metin: 'The Moon drifts about 3.8 cm further from Earth each year. We measure it by bouncing lasers off mirrors left there by the Apollo missions.',
+    kaynak: 'Lunar Laser Ranging, NASA' },
+  { baslik: 'Antarctica is a desert',
+    metin: 'A desert is defined by rainfall, not heat: less than 250 mm a year. By that measure Antarctica is the largest desert on Earth.',
+    kaynak: 'British Antarctic Survey' },
+  { baslik: 'You have about as many bacteria as cells',
+    metin: 'People used to say "ten times more". A careful count in 2016 put the ratio near 1.3 to 1, so almost even.',
+    kaynak: 'Sender, Fuchs & Milo, PLOS Biology, 2016' },
+  { baslik: 'Trees communicate underground',
+    metin: 'A network of fungal threads carries carbon and nutrients between trees. A shaded seedling can receive sugar from its neighbour.',
+    kaynak: 'Simard et al., Nature, 1997' },
+  { baslik: 'Dolphins sleep with half their brain',
+    metin: 'One half sleeps while the other stays awake, and one eye stays open. They have to: they need to surface to breathe.',
+    kaynak: 'Mukhametov, Neuroscience Letters' },
+  { baslik: 'Honey does not spoil',
+    metin: 'Honey thousands of years old, found in Egyptian pyramids, was still edible. The reason: very little water, high acidity and hydrogen peroxide added by the bees.',
+    kaynak: 'Smithsonian Magazine / National Honey Board' },
+  { baslik: 'About 7,000 languages are spoken today',
+    metin: 'Nearly half of them are endangered. On average, a language disappears with its last speaker every two weeks.',
+    kaynak: 'UNESCO Atlas of the World’s Languages in Danger' },
+  { baslik: 'Sunlight left for you 8 minutes ago',
+    metin: 'Light takes 8 minutes 20 seconds to travel from the Sun to Earth. The light in your window shows the Sun as it was eight minutes ago.',
+    kaynak: 'NASA, Sun Fact Sheet' },
+  { baslik: 'Nepal’s flag is not a rectangle',
+    metin: 'It is the only national flag in the world that is not rectangular. It is made of two stacked triangles.',
+    kaynak: 'Constitution of Nepal, Schedule 1' },
+  { baslik: 'The earliest named author was a woman',
+    metin: 'The oldest author known by name is Enheduanna, an Akkadian priestess who lived around 2300 BC. She put her name in her tablets.',
+    kaynak: 'British Museum / Penn Museum collections' },
+  { baslik: 'Clouds are not light',
+    metin: 'A medium-sized cumulus cloud holds about 500 tonnes of water. It floats not because it is light but because its droplets are tiny.',
+    kaynak: 'USGS Water Science School' },
+  { baslik: 'The longest place name is in New Zealand',
+    metin: 'Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu, 85 letters. It is Maori and names a hill.',
+    kaynak: 'Land Information New Zealand' },
+  { baslik: 'Roman soldiers were not paid in salt',
+    metin: 'The word "salary" does come from sal, meaning salt, but there is no solid evidence that soldiers were paid with it. It is a popular story, not confirmed history.',
+    kaynak: 'Oxford English Dictionary, etymology note' },
+];
+
 if (typeof module !== 'undefined') {
-  module.exports = { BILGILER_EN, IPUCLARI_EN };
+  module.exports = { BILGILER_EN, IPUCLARI_EN, DUNYA_EN };
 }

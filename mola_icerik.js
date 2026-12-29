@@ -50,13 +50,13 @@ const MolaIcerik = (() => {
              'göz kapağını daha çok açar, gözyaşı daha hızlı buharlaşır.',
       kaynak: 'American Optometric Association' },
     { baslik: 'Bir kol boyu uzakta dursun',
-      metin: 'Ekranla aran 50–70 cm olsun — yaklaşık bir kol boyu. Daha yakını ' +
+      metin: 'Ekranla aran 50–70 cm olsun, yaklaşık bir kol boyu. Daha yakını ' +
              'odaklama kasını sürekli kasılı tutar.',
       kaynak: 'American Academy of Ophthalmology' },
     { baslik: 'Parlaklığı odana uydur',
       metin: 'Ekran, arkasındaki duvardan belirgin şekilde parlak olmamalı. ' +
              'Gece karanlık odada tam parlaklık gözü zorlar.',
-      kaynak: 'AOA — bilgisayar görme sendromu önerileri' },
+      kaynak: 'AOA, bilgisayar görme sendromu önerileri' },
     { baslik: 'Klimanın önünde oturma',
       metin: 'Doğrudan üzerine gelen hava akımı gözyaşı tabakasını kurutur. ' +
              'Vantilatör ve klimayı yüzünden başka yöne çevir.',
@@ -67,7 +67,7 @@ const MolaIcerik = (() => {
       kaynak: 'Ophthalmology & Therapy, 2023' },
     { baslik: 'Su iç',
       metin: 'Vücut susuz kaldığında gözyaşı üretimi de düşer. Molayı bir bardak ' +
-             'su içmek için kullan — hem kalkmış olursun.',
+             'su içmek için kullan, hem kalkmış olursun.',
       kaynak: 'Journal of Clinical Medicine, 2021' },
   ];
 
@@ -169,13 +169,13 @@ const MolaIcerik = (() => {
   /* Open-Meteo hava kodu → kısa Türkçe karşılık.
      Kaynak: WMO 4677 hava kodu tablosu. */
   const HAVA_ADI = {
-    0: ['Açık', '☀️'], 1: ['Az bulutlu', '🌤️'], 2: ['Parçalı bulutlu', '⛅'],
-    3: ['Kapalı', '☁️'], 45: ['Sisli', '🌫️'], 48: ['Kırağılı sis', '🌫️'],
-    51: ['Hafif çisenti', '🌦️'], 53: ['Çisenti', '🌦️'], 55: ['Yoğun çisenti', '🌦️'],
-    61: ['Hafif yağmur', '🌧️'], 63: ['Yağmurlu', '🌧️'], 65: ['Kuvvetli yağmur', '🌧️'],
-    71: ['Hafif kar', '🌨️'], 73: ['Kar yağışlı', '🌨️'], 75: ['Yoğun kar', '❄️'],
-    80: ['Sağanak', '🌦️'], 81: ['Sağanak yağmur', '🌧️'], 82: ['Kuvvetli sağanak', '⛈️'],
-    95: ['Gök gürültülü', '⛈️'], 96: ['Dolulu fırtına', '⛈️'], 99: ['Şiddetli fırtına', '⛈️'],
+    0: ['Açık'], 1: ['Az bulutlu'], 2: ['Parçalı bulutlu'],
+    3: ['Kapalı'], 45: ['Sisli'], 48: ['Kırağılı sis'],
+    51: ['Hafif çisenti'], 53: ['Çisenti'], 55: ['Yoğun çisenti'],
+    61: ['Hafif yağmur'], 63: ['Yağmurlu'], 65: ['Kuvvetli yağmur'],
+    71: ['Hafif kar'], 73: ['Kar yağışlı'], 75: ['Yoğun kar'],
+    80: ['Sağanak'], 81: ['Sağanak yağmur'], 82: ['Kuvvetli sağanak'],
+    95: ['Gök gürültülü'], 96: ['Dolulu fırtına'], 99: ['Şiddetli fırtına'],
   };
 
   async function havaGetir() {
@@ -246,27 +246,27 @@ const MolaIcerik = (() => {
   /* Avrupa Hava Kalitesi İndeksi (EAQI) eşikleri — Avrupa Çevre Ajansı */
   function aqiSeviye(a) {
     const ing = _ing();
-    if (a <= 20) return [ing ? 'very good' : 'çok iyi', '🟢'];
-    if (a <= 40) return [ing ? 'good' : 'iyi', '🟢'];
-    if (a <= 60) return [ing ? 'moderate' : 'orta', '🟡'];
-    if (a <= 80) return [ing ? 'poor' : 'kötü', '🟠'];
-    if (a <= 100) return [ing ? 'very poor' : 'çok kötü', '🔴'];
-    return [ing ? 'extremely poor' : 'aşırı kötü', '🟣'];
+    if (a <= 20) return [ing ? 'very good' : 'çok iyi'];
+    if (a <= 40) return [ing ? 'good' : 'iyi'];
+    if (a <= 60) return [ing ? 'moderate' : 'orta'];
+    if (a <= 80) return [ing ? 'poor' : 'kötü'];
+    if (a <= 100) return [ing ? 'very poor' : 'çok kötü'];
+    return [ing ? 'extremely poor' : 'aşırı kötü'];
   }
 
   function kaliteKarti(k) {
     if (!k) return null;
-    const [ad, simge] = aqiSeviye(k.aqi);
+    const [ad] = aqiSeviye(k.aqi);
     const yer = k.ad ? `${k.ad} · ` : '';
     const ing = _ing();
-    const parcalar = [ing ? `Air quality index ${k.aqi} — ${ad}.`
-                          : `Hava kalitesi indeksi ${k.aqi} — ${ad}.`];
+    const parcalar = [ing ? `Air quality index ${k.aqi}; ${ad}.`
+                          : `Hava kalitesi indeksi ${k.aqi}; ${ad}.`];
     if (k.pm25 != null) parcalar.push(`PM2.5: ${Math.round(k.pm25)} µg/m³.`);
 
     if (k.aqi <= 40) {
       parcalar.push(ing
-        ? 'The air is clean — a good moment to open the window and look far.'
-        : 'Hava temiz — pencereyi açıp uzağa bakmak için iyi bir an.');
+        ? 'The air is clean; a good moment to open the window and look far.'
+        : 'Hava temiz; pencereyi açıp uzağa bakmak için iyi bir an.');
     } else if (k.aqi <= 60) {
       parcalar.push(ing
         ? 'Air quality is moderate. If your eyes sting, artificial tears may help.'
@@ -274,18 +274,18 @@ const MolaIcerik = (() => {
     } else {
       parcalar.push(ing
         ? 'The air is polluted. Keep the window shut; dry eye complaints rise ' +
-          'markedly in polluted air. Still, look away from the screen — find the ' +
+          'markedly in polluted air. Still, look away from the screen; find the ' +
           'far corner of the room.'
         : 'Hava kirli. Pencereyi kapalı tut; kirli havada kuru göz şikâyeti ' +
-          'belirgin şekilde artıyor. Yine de gözünü ekrandan ayır — ' +
+          'belirgin şekilde artıyor. Yine de gözünü ekrandan ayır; ' +
           'odanın en uzak köşesine bak.');
     }
     return {
-      baslik: ing ? `${simge} ${ad} (index ${k.aqi})` : `${simge} ${ad} (indeks ${k.aqi})`,
+      baslik: ing ? `Air: ${ad} (index ${k.aqi})` : `Hava ${ad} (indeks ${k.aqi})`,
       metin: yer + parcalar.join(' '),
       kaynak: ing
-        ? 'Open-Meteo (EAQI) · JAMA Ophthalmology, 2018 — pollution and dry eye'
-        : 'Open-Meteo (EAQI) · JAMA Ophthalmology, 2018 — kirlilik ve kuru göz',
+        ? 'Open-Meteo (EAQI) · JAMA Ophthalmology, 2018, pollution and dry eye'
+        : 'Open-Meteo (EAQI) · JAMA Ophthalmology, 2018, kirlilik ve kuru göz',
     };
   }
 
@@ -318,10 +318,10 @@ const MolaIcerik = (() => {
 
   function havaKarti(h) {
     if (!h) return null;
-    const [adTr, simge] = HAVA_ADI[h.kod] || ['—', '🌡️'];
+    const [adTr] = HAVA_ADI[h.kod] || ['Hava'];
     const ad = _ing() ? (HAVA_ADI_EN[h.kod] || adTr) : adTr;
     const yer = h.ad ? `${h.ad} · ` : '';
-    const baslik = `${simge} ${h.sicaklik}° · ${ad}`;
+    const baslik = `${h.sicaklik}° · ${ad}`;
 
     const ing = _ing();
     const parcalar = [];
@@ -331,8 +331,8 @@ const MolaIcerik = (() => {
     if (h.gunduz) {
       const kalan = kalanSure(h.batis, ing);
       parcalar.push(ing
-        ? 'Look out of the window — the easiest way to focus far away.'
-        : 'Pencereden dışarı bak — uzağa odaklanmanın en kolay yolu bu.');
+        ? 'Look out of the window, the easiest way to focus far away.'
+        : 'Pencereden dışarı bak, uzağa odaklanmanın en kolay yolu bu.');
       if (kalan) parcalar.push(ing ? `${kalan} until sunset.` : `Gün batımına ${kalan} var.`);
       parcalar.push(ing
         ? 'Time spent in daylight slows myopia progression, especially in children.'
@@ -340,7 +340,7 @@ const MolaIcerik = (() => {
     } else {
       const kalan = kalanSure(h.dogus, ing);
       parcalar.push(ing
-        ? 'It is dark outside — still, look away and find the far corner of the room.'
+        ? 'It is dark outside. Still, look away and find the far corner of the room.'
         : 'Hava karanlık; yine de gözünü ekrandan ayır ve odanın en uzak köşesine bak.');
       if (kalan) parcalar.push(ing ? `${kalan} until sunrise.` : `Gün doğumuna ${kalan} var.`);
       parcalar.push(ing
@@ -354,11 +354,11 @@ const MolaIcerik = (() => {
 
   /* ================= KİŞİSEL ÖZET ================= */
 
-  function ozetKarti(istatistik) {
+  function ozetKarti(istatistik, ayar = {}) {
     if (typeof Gecmis === 'undefined') return null;
     const bugun = (istatistik && istatistik.tamamlananMola) | 0;
     const hafta = Gecmis.sonGunler(7, istatistik).reduce((t, g) => t + g.sayi, 0);
-    const seri = Gecmis.seri(istatistik);
+    const seri = ayar.hedef > 0 ? Gecmis.seri(istatistik, ayar.hedef) : Gecmis.seri(istatistik);
 
     // İlk gün hiç veri yokken "0 mola verdin" demek moral bozar
     if (bugun === 0 && hafta === 0) return null;
@@ -375,10 +375,11 @@ const MolaIcerik = (() => {
       parcalar.push(ing ? `${seri} days in a row hitting the daily goal.`
                         : `${seri} gündür üst üste günlük hedefi tutturuyorsun.`);
     }
-    const dk = Math.round((hafta * 20) / 60);
+    /* Eski molalarin suresi kayitli degil: bugunku ayara gore hesaplanir ve bu cumlede SOYLENIR. */
+    const sn = ayar.sn > 0 ? Math.round(ayar.sn) : 20, dk = Math.round((hafta * sn) / 60);
     if (dk >= 1) {
-      parcalar.push(ing ? `That is roughly ${dk} minutes of rest for your eyes.`
-                        : `Bu, yaklaşık ${dk} dakikalık toplam göz dinlenmesi demek.`);
+      parcalar.push(ing ? `At ${sn} seconds each, that is roughly ${dk} ${dk === 1 ? 'minute' : 'minutes'} of rest for your eyes.`
+                        : `Her biri ${sn} saniyeden, yaklaşık ${dk} dakika göz dinlenmesi.`);
     }
 
     return {
@@ -429,28 +430,24 @@ const MolaIcerik = (() => {
 
   /* Dünyadan genel kültür kartı.
 
-     İngilizcede NULL döner — henüz çevrilmediler. Bu dosyanın genel
-     kuralı "çevrilmemiş içerik boş karttan iyidir" ama o kural
-     tek tük kelimeler için geçerli; İngilizce kullanıcıya baştan
-     sona Türkçe bir paragraf göstermek işe yaramaz. Tür null
-     dönünce sıra onu sessizce atlıyor. */
+     İngilizcesi `DUNYA_EN` (bilgiler_en.js). */
   let dunyaNo = Math.floor(Math.random() * 1000);
   function dunyaKarti() {
-    if (_ing()) return null;
+    if (_ing() && typeof DUNYA_EN !== 'undefined') return DUNYA_EN[dunyaNo++ % DUNYA_EN.length];
     if (typeof DUNYA === 'undefined' || !DUNYA.length) return null;
     return DUNYA[dunyaNo++ % DUNYA.length];
   }
 
   /** Sıradaki kartı döndürür. Üretilemeyen tür atlanır,
       en kötü ihtimalle göz bilgisine düşer — kart hep dolu gelir. */
-  async function sonraki(istatistik) {
+  async function sonraki(istatistik, ayar) {
     for (let deneme = 0; deneme < SIRA.length; deneme++) {
       const tur = SIRA[adim++ % SIRA.length];
       let k = null;
       if (tur === 'bilgi') k = bilgiKarti();
       else if (tur === 'ipucu') k = ipucuKarti();
       else if (tur === 'dunya') k = dunyaKarti();
-      else if (tur === 'ozet') k = ozetKarti(istatistik);
+      else if (tur === 'ozet') k = ozetKarti(istatistik, ayar);
       else if (tur === 'hava') k = havaIzin ? havaKarti(await havaGetir()) : null;
       else if (tur === 'kalite') k = havaIzin ? kaliteKarti(await kaliteGetir()) : null;
       if (k) return { tur, ...k };

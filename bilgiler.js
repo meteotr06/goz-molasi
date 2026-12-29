@@ -8,12 +8,12 @@
 const BILGILER = [
   {
     baslik: 'Oturmak: sayı var ama sınır yok',
-    metin: 'Ne kadar oturmanın zararlı olduğuna dair kesin bir sınır yok — NHS bunu ' +
+    metin: 'Ne kadar oturmanın zararlı olduğuna dair kesin bir sınır yok; NHS bunu ' +
            'açıkça söylüyor: "sınır koyacak kadar kanıt yok." Yine de aynı sayfada ' +
            '30 dakikada bir kalkmayı öneriyor. Dünya Sağlık Örgütü ise yalnızca ' +
            '"hareketsiz geçen süreyi azaltın" diyor, hiç süre vermiyor. Yani 30 dakika ' +
            'bir kural değil, bir öneri.',
-    kaynak: 'NHS — "Why sitting too much is bad for us" · WHO — Physical activity (29.08.2026)',
+    kaynak: 'NHS, "Why sitting too much is bad for us" · WHO, Physical activity (29.08.2026)',
   },
   {
     baslik: 'Gözün kırpmayı unutuyor',
@@ -38,14 +38,14 @@ const BILGILER = [
     baslik: 'Türkiye’de de yaygın',
     metin: 'Pandemi dönemi ölçümlerinde Türkiye’de dijital göz yorgunluğu görülme oranı yaklaşık %48 çıktı. ' +
            'Sağlık Bakanlığına bağlı hastanelerin hasta bilgilendirme sayfalarında da bu kural öneriliyor.',
-    kaynak: 'BMC Public Health, 2024 · T.C. Sağlık Bakanlığı — Diyarbakır Çocuk Hastalıkları Hastanesi hasta bilgilendirme sayfası, 24.08.2023 (Bakanlık genelgesi değil, bağlı bir hastanenin bilgilendirmesi)',
+    kaynak: 'BMC Public Health, 2024 · T.C. Sağlık Bakanlığı, Diyarbakır Çocuk Hastalıkları Hastanesi hasta bilgilendirme sayfası, 24.08.2023 (Bakanlık genelgesi değil, bağlı bir hastanenin bilgilendirmesi)',
   },
   {
     baslik: 'Neden tam 6 metre?',
-    metin: '6 metre, göz hekimliğinde "optik sonsuzluk" sayılır — gerçek sonsuzluktan sadece 0,17 diyoptri uzaktır. ' +
+    metin: '6 metre, göz hekimliğinde "optik sonsuzluk" sayılır; gerçek sonsuzluktan sadece 0,17 diyoptri uzaktır. ' +
            'Yani oraya baktığında odaklama kasın (siliyer kas) pratikte tamamen gevşer. ' +
            'Daha uzağa bakman ek fayda getirmez.',
-    kaynak: 'Standart optometri tanımı — "uzak nokta"',
+    kaynak: 'Standart optometri tanımı, "uzak nokta"',
   },
   {
     baslik: 'Kas kasılı kalıyor',
@@ -78,7 +78,7 @@ const BILGILER = [
   {
     baslik: 'Çocuklar için asıl mesele: dışarısı',
     metin: 'Guangzhou’da 1903 çocukla yapılan 3 yıllık randomize çalışmada, günde 40 dakika ekstra açık hava dersi ' +
-           'yeni miyopi görülme oranını %39,5’ten %30,4’e düşürdü. Molalar miyopiyi yavaşlatmıyor — açık hava yavaşlatıyor.',
+           'yeni miyopi görülme oranını %39,5’ten %30,4’e düşürdü. Molalar miyopiyi yavaşlatmıyor; açık hava yavaşlatıyor.',
     kaynak: 'He ve ark., JAMA, 2015',
   },
   {
@@ -90,13 +90,13 @@ const BILGILER = [
   {
     baslik: 'Sadece göz değil',
     metin: 'Cochrane’in 2025 derlemesi, ek molaların bel ağrısı şiddetini azaltabileceğini söylüyor (kanıt düzeyi düşük). ' +
-           'Güzel haber: molalar verimini düşürmüyor — daha az süre çalışsan da üretim aynı kalıyor.',
+           'Güzel haber: molalar verimini düşürmüyor; daha az süre çalışsan da üretim aynı kalıyor.',
     kaynak: 'Cochrane Database of Systematic Reviews, 2025',
   },
   {
     baslik: 'Ekran gözünü kalıcı bozmaz',
     metin: 'Amerikan Göz Hekimleri Akademisi net: uzun ekran kullanımı gözde kalıcı hasar bırakmıyor. ' +
-           'Yaşadığın şey yorgunluk ve kuruluk — rahatsız edici ama geri dönüşlü. Bu yüzden mola işe yarıyor.',
+           'Yaşadığın şey yorgunluk ve kuruluk; rahatsız edici ama geri dönüşlü. Bu yüzden mola işe yarıyor.',
     kaynak: 'American Academy of Ophthalmology, 2024',
   },
   {
@@ -114,7 +114,7 @@ const MOLA_CUMLELERI = [
   'Odanın en uzak köşesine bak ve birkaç kez göz kırp.',
   'Gözünü kapat, yavaşça nefes al. Kapalı göz de dinlenmedir.',
   'Omuzlarını geriye at, boynunu yavaşça sağa sola çevir.',
-  'Bilinçli olarak 10 kez tam göz kırp — kapağı tamamen kapat.',
+  'Bilinçli olarak 10 kez tam göz kırp; kapağı tamamen kapat.',
   'Ayağa kalk. 20 saniye ayakta durmak da sayılır.',
   'Uzaktaki bir noktaya odaklan, sonra parmağına, sonra tekrar uzağa.',
   'Bir yudum su iç. Vücudun susuzken göz de kurur.',

@@ -1,2756 +1,541 @@
-/* ============================================================
-   STİL — Göz Molası
-   Renkler tek yerde (:root) tanımlı. Birini değiştirince
-   tüm uygulama değişir. Açık/koyu tema desteklenir.
-   ============================================================ */
+/* ================================================================
+   GÖZ MOLASI — görünüm
+   Düzen: UFUK. Üstte açık gök ve gün yayı, altta koyu petrol zemin.
+   Mola gelince zemin yükselir ve ekranı kaplar.
+   Kurallar: boşta çizim yok, hareket yalnız dokununca (transform ve
+   opacity), dokunma alanı en az 44, yazı en az 13 px.
+   ================================================================ */
 
-/* Renk seçimi bilinçli:
-   Mola ekranı KOYU kalır — amaç gözü dinlendirmek, parlak bir ekran
-   tam tersini yapar. Ama gri/siyah değil: gece mavisinden mora, oradan
-   sıcak bir şafak tonuna giden bir gökyüzü. Vurgular sıcak (kehribar)
-   ve nane yeşili; tek başına soğuk mavi klinik hissi veriyordu. */
+/* ---------- 1. RENK ----------
+   Kök = koyu petrol. `beyaz` ilk açılışın teması (açık petrol). */
 :root {
-  --zemin:       #141130;
-  --zemin-2:     #1c1840;
-  --kart:        #241f4d;
-  --kart-2:      #2c2659;
-  --cizgi:       #3a3268;
-  --yazi:        #f2ecff;
-  --yazi-soluk:  #a99bd0;
-  --vurgu-ham:       #7ee0d2;   /* nane */
-  --vurgu-koyu:  #04211c;
-  --uyari-ham:       #ffc46b;   /* kehribar */
-  --mola-ham:        #ffc46b;
-  --mercan-ham:      #ff8f7a;
-  --golge:       0 14px 38px rgba(8, 4, 30, 0.5);
-  --yuvarlak:    18px;
-
-  /* Mola ekranının gökyüzü gradyanı — her temada koyu kalır */
-  --mola-1-ham: #0c1533; --mola-2-ham: #1b1a46; --mola-3-ham: #2f2154;
-  --mola-4-ham: #4a2a56; --mola-5-ham: #6b3350;
-  --mola-yazi: #fdf3ff; --mola-soluk: #c3a8d8;
+  --zemin:#071a16; --kart:#0e2a24; --kart-2:#15382f; --cizgi:#285a4e;
+  --yazi:#e6f3ee; --yazi-soluk:#9fc1b6;
+  --vurgu-ham:#6fd0b4; --uyari-ham:#f0c98a; --mercan-ham:#eda48f; --mola-ham:#f0c98a;
+  --mola-1-ham:#03130f; --mola-2-ham:#05211b; --mola-3-ham:#0a3a30; --mola-4-ham:#0c5747; --mola-5-ham:#25796a;
+  --mola-yazi:#eaf6f1; --mola-soluk:#a9cdc0;
+  --yuvarlak:16px; color-scheme:dark;
 }
-
-/* Sistem açık temadaysa ve kullanıcı elle koyu seçmediyse */
+:root[data-tema="beyaz"] {
+  --zemin:#f0f6f3; --kart:#ffffff; --kart-2:#e3eee9; --cizgi:#c9dcd4;
+  --yazi:#0b241d; --yazi-soluk:#48625a;
+  --vurgu-ham:#0b6a55; --uyari-ham:#8a5a10; --mercan-ham:#a8432c; --mola-ham:#8a5a10;
+  --mola-1-ham:#04211b; --mola-2-ham:#062e26; --mola-3-ham:#0a4337; --mola-4-ham:#0b6a55; --mola-5-ham:#2c8a72;
+  color-scheme:light;
+}
 @media (prefers-color-scheme: light) {
-  :root:not([data-tema="koyu"]) {
-    --zemin:      #fdf6f0;   /* sıcak krem */
-    --zemin-2:    #f7ebf3;
-    --kart:       #ffffff;
-    --kart-2:     #f7f2fb;
-    --cizgi:      #e6d9e8;
-    --yazi:       #241a3d;
-    --yazi-soluk: #6b5b85;
-    --vurgu-ham:      #0f9b8a;
-    --vurgu-koyu: #04211c;
-    --uyari-ham:      #b06a12;
-    --mola-ham:       #b06a12;
-    --mercan-ham:     #d1543c;
-    --golge:      0 12px 32px rgba(90, 50, 110, 0.13);
+  :root[data-tema="otomatik"], :root:not([data-tema]) {
+    --zemin:#f0f6f3; --kart:#ffffff; --kart-2:#e3eee9; --cizgi:#c9dcd4;
+    --yazi:#0b241d; --yazi-soluk:#48625a;
+    --vurgu-ham:#0b6a55; --uyari-ham:#8a5a10; --mercan-ham:#a8432c; --mola-ham:#8a5a10;
+    --mola-1-ham:#04211b; --mola-2-ham:#062e26; --mola-3-ham:#0a4337; --mola-4-ham:#0b6a55; --mola-5-ham:#2c8a72;
+    color-scheme:light;
   }
 }
+:root[data-tema="koyu"] { --zemin:#141130; --kart:#241f4d; --kart-2:#2c2659; --cizgi:#3a3268; --yazi:#f2ecff; --yazi-soluk:#a99bd0; --vurgu-ham:#7ee0d2; --uyari-ham:#ffc46b; --mola-ham:#ffc46b; --mercan-ham:#ff8f7a; --mola-1-ham:#0c1533; --mola-2-ham:#1b1a46; --mola-3-ham:#2f2154; --mola-4-ham:#4a2a56; --mola-5-ham:#6b3350; --mola-yazi:#fdf3ff; --mola-soluk:#c3a8d8; }
+:root[data-tema="okyanus"] { --zemin:#0a1826; --kart:#16304a; --kart-2:#1d3d5c; --cizgi:#28527a; --yazi:#e9f4ff; --yazi-soluk:#93b6d4; --vurgu-ham:#5fd3e8; --uyari-ham:#ffb877; --mola-ham:#ffb877; --mercan-ham:#ff9b7a; --mola-1-ham:#04121f; --mola-2-ham:#0a2338; --mola-3-ham:#123a52; --mola-4-ham:#1b5266; --mola-5-ham:#2d6b6e; --mola-yazi:#eaf7ff; --mola-soluk:#9dc6dd; }
+:root[data-tema="orman"] { --zemin:#0f1c17; --kart:#1b382c; --kart-2:#224638; --cizgi:#2f5c48; --yazi:#ecf7f0; --yazi-soluk:#9ec4ae; --vurgu-ham:#8fe08a; --uyari-ham:#ffd27a; --mola-ham:#ffd27a; --mercan-ham:#ffab6b; --mola-1-ham:#08150f; --mola-2-ham:#0e251a; --mola-3-ham:#163a27; --mola-4-ham:#245139; --mola-5-ham:#40643a; --mola-yazi:#f0fbf2; --mola-soluk:#a8ceb6; }
+:root[data-tema="safak"] { --zemin:#1d1220; --kart:#361d33; --kart-2:#43253d; --cizgi:#5a3450; --yazi:#ffeef4; --yazi-soluk:#d3a4bb; --vurgu-ham:#ff9eb5; --uyari-ham:#ffd08a; --mola-ham:#ffd08a; --mercan-ham:#ffab8f; --mola-1-ham:#150a16; --mola-2-ham:#2a1226; --mola-3-ham:#472034; --mola-4-ham:#6b3140; --mola-5-ham:#8f4a44; --mola-yazi:#fff2f6; --mola-soluk:#dbb0c2; }
+:root[data-tema="gunbatimi"] { --zemin:#231318; --kart:#3d2124; --kart-2:#4b292a; --cizgi:#653a37; --yazi:#fff0ea; --yazi-soluk:#d5a89b; --vurgu-ham:#ffb08a; --uyari-ham:#ffd68a; --mola-ham:#ffd68a; --mercan-ham:#ff8f6b; --mola-1-ham:#190b10; --mola-2-ham:#30141a; --mola-3-ham:#542323; --mola-4-ham:#7d3a2c; --mola-5-ham:#a55a36; --mola-yazi:#fff4ec; --mola-soluk:#dcb1a0; }
+:root[data-tema="buz"] { --zemin:#0d1620; --kart:#1a2c3d; --kart-2:#22384c; --cizgi:#2f4d68; --yazi:#eaf4fb; --yazi-soluk:#9db8cc; --vurgu-ham:#a8dcf0; --uyari-ham:#ffd9a0; --mola-ham:#ffd9a0; --mercan-ham:#ffb38a; --mola-1-ham:#060e16; --mola-2-ham:#0d1c28; --mola-3-ham:#16303f; --mola-4-ham:#204558; --mola-5-ham:#365e6f; --mola-yazi:#f0f9ff; --mola-soluk:#a9c6d8; }
+:root[data-tema="lavanta"] { --zemin:#181530; --kart:#2b2454; --kart-2:#352c66; --cizgi:#463b80; --yazi:#f0ecff; --yazi-soluk:#b0a4dc; --vurgu-ham:#c0a9ff; --uyari-ham:#ffd28f; --mola-ham:#ffd28f; --mercan-ham:#ffa8c4; --mola-1-ham:#0f0c22; --mola-2-ham:#1b1640; --mola-3-ham:#2d245e; --mola-4-ham:#443577; --mola-5-ham:#61478a; --mola-yazi:#f6f2ff; --mola-soluk:#bfb0e4; }
+:root[data-tema="komur"] { --zemin:#141416; --kart:#242427; --kart-2:#2e2e32; --cizgi:#3d3d42; --yazi:#f0f0f2; --yazi-soluk:#a5a5ad; --vurgu-ham:#d8d8de; --uyari-ham:#c8b48a; --mola-ham:#c8b48a; --mercan-ham:#c99a80; --mola-1-ham:#0a0a0b; --mola-2-ham:#161618; --mola-3-ham:#232326; --mola-4-ham:#323236; --mola-5-ham:#434349; --mola-yazi:#f4f4f6; --mola-soluk:#adadb5; }
+:root[data-tema="dinginlik"] { --zemin:#102830; --kart:#1c4149; --kart-2:#234e57; --cizgi:#2f646c; --yazi:#e8f2ef; --yazi-soluk:#9fbfba; --vurgu-ham:#8fd8c8; --uyari-ham:#f0cfa0; --mola-ham:#f0cfa0; --mercan-ham:#e8a38f; --mola-1-ham:#081a20; --mola-2-ham:#0f2b33; --mola-3-ham:#174049; --mola-4-ham:#21575e; --mola-5-ham:#2f6f70; --mola-yazi:#eef7f4; --mola-soluk:#a8c9c4; }
+:root[data-tema="kiraz"] { --zemin:#1a0f14; --kart:#331b22; --kart-2:#40232a; --cizgi:#57323a; --yazi:#ffeef1; --yazi-soluk:#d0a3ac; --vurgu-ham:#ff9aa8; --uyari-ham:#ffcf8a; --mola-ham:#ffcf8a; --mercan-ham:#ff8f80; --mola-1-ham:#120810; --mola-2-ham:#241019; --mola-3-ham:#401b26; --mola-4-ham:#612635; --mola-5-ham:#8a3a44; --mola-yazi:#fff0f3; --mola-soluk:#d9adb8; }
+:root[data-tema="bakir"] { --zemin:#191512; --kart:#2c251e; --kart-2:#372e26; --cizgi:#4b3f33; --yazi:#f8f2e9; --yazi-soluk:#bfae97; --vurgu-ham:#e8b478; --uyari-ham:#f5d49a; --mola-ham:#f5d49a; --mercan-ham:#e09a75; --mola-1-ham:#0f0c09; --mola-2-ham:#1b1611; --mola-3-ham:#2b231a; --mola-4-ham:#3e3123; --mola-5-ham:#56422c; --mola-yazi:#fbf5ec; --mola-soluk:#c4b39c; }
+:root:is([data-tema="gokyuzu"],[data-tema="kum"],[data-tema="zeytin"],[data-tema="acik"],[data-tema="kagit"]) { --kart:#ffffff; color-scheme:light; }
+:root[data-tema="gokyuzu"] { --zemin:#f6faff; --kart-2:#eaf2fb; --cizgi:#d0deee; --yazi:#17222f; --yazi-soluk:#526173; --vurgu-ham:#1668a8; --uyari-ham:#96590d; --mola-ham:#96590d; --mercan-ham:#b04a49; --mola-1-ham:#071019; --mola-2-ham:#0d1e2e; --mola-3-ham:#163047; --mola-4-ham:#204561; --mola-5-ham:#2f5d78; --mola-yazi:#eff6fd; --mola-soluk:#a6c0d8; }
+:root[data-tema="kum"] { --zemin:#fbf7f0; --kart-2:#f4ede1; --cizgi:#e0d5c1; --yazi:#2b2419; --yazi-soluk:#695d4d; --vurgu-ham:#8f5d0c; --uyari-ham:#8a5a1c; --mola-ham:#8a5a1c; --mercan-ham:#b05436; --mola-1-ham:#100c07; --mola-2-ham:#1d160e; --mola-3-ham:#2f2317; --mola-4-ham:#453221; --mola-5-ham:#5e442b; --mola-yazi:#fbf5ec; --mola-soluk:#c8b69c; }
+:root[data-tema="zeytin"] { --zemin:#f7f8f1; --kart-2:#edf0e3; --cizgi:#d6dcc5; --yazi:#1f2718; --yazi-soluk:#58624c; --vurgu-ham:#436b20; --uyari-ham:#8d6410; --mola-ham:#8d6410; --mercan-ham:#a85a34; --mola-1-ham:#0b1109; --mola-2-ham:#151f11; --mola-3-ham:#23331b; --mola-4-ham:#344828; --mola-5-ham:#4a5f34; --mola-yazi:#f2f7ee; --mola-soluk:#b3c4a6; }
+:root[data-tema="acik"] { --zemin:#fdf6f0; --kart-2:#f7ebf3; --cizgi:#e2d3e4; --yazi:#241a3d; --yazi-soluk:#6b5b85; --vurgu-ham:#0a6d62; --uyari-ham:#8f540c; --mola-ham:#8f540c; --mercan-ham:#b8442c; --mola-1-ham:#101a33; --mola-2-ham:#1d2a4d; --mola-3-ham:#2f3d63; --mola-4-ham:#455073; --mola-5-ham:#5c6482; --mola-yazi:#f4f8ff; --mola-soluk:#b9c6e0; }
+:root[data-tema="kagit"] { --zemin:#faf7f2; --kart-2:#f2ede4; --cizgi:#ddd4c6; --yazi:#2a2620; --yazi-soluk:#665d4d; --vurgu-ham:#0c7565; --uyari-ham:#9a6410; --mola-ham:#9a6410; --mercan-ham:#b8503a; --mola-1-ham:#0f0c09; --mola-2-ham:#1b1611; --mola-3-ham:#2b231a; --mola-4-ham:#3e3123; --mola-5-ham:#56422c; --mola-yazi:#fbf5ec; --mola-soluk:#c4b39c; }
 
-/* ============================================================
-   TEMALAR — masaüstü sürümüyle aynı beş palet.
-   Mola ekranı her temada KOYU kalır: amaç gözü dinlendirmek,
-   parlak bir ekran tam tersini yapar.
-   ============================================================ */
-:root[data-tema="okyanus"] {
-  --zemin: #0a1826;  --zemin-2: #102538;  --kart: #16304a;  --kart-2: #1d3d5c;
-  --cizgi: #28527a;  --yazi: #e9f4ff;     --yazi-soluk: #93b6d4;
-  --vurgu-ham: #5fd3e8;  --vurgu-koyu: #062330; --uyari-ham: #ffb877; --mola-ham: #ffb877;
-  --mercan-ham: #ff9b7a;
-  --mola-1-ham: #04121f; --mola-2-ham: #0a2338; --mola-3-ham: #123a52; --mola-4-ham: #1b5266; --mola-5-ham: #2d6b6e;
-  --mola-yazi: #eaf7ff; --mola-soluk: #9dc6dd;
-}
-:root[data-tema="orman"] {
-  --zemin: #0f1c17;  --zemin-2: #152a22;  --kart: #1b382c;  --kart-2: #224638;
-  --cizgi: #2f5c48;  --yazi: #ecf7f0;     --yazi-soluk: #9ec4ae;
-  --vurgu-ham: #8fe08a;  --vurgu-koyu: #0a2312; --uyari-ham: #ffd27a; --mola-ham: #ffd27a;
-  --mercan-ham: #ffab6b;
-  --mola-1-ham: #08150f; --mola-2-ham: #0e251a; --mola-3-ham: #163a27; --mola-4-ham: #245139; --mola-5-ham: #40643a;
-  --mola-yazi: #f0fbf2; --mola-soluk: #a8ceb6;
-}
-:root[data-tema="safak"] {
-  --zemin: #1d1220;  --zemin-2: #2a1729;  --kart: #361d33;  --kart-2: #43253d;
-  --cizgi: #5a3450;  --yazi: #ffeef4;     --yazi-soluk: #d3a4bb;
-  --vurgu-ham: #ff9eb5;  --vurgu-koyu: #3a0d1e; --uyari-ham: #ffd08a; --mola-ham: #ffd08a;
-  --mercan-ham: #ffab8f;
-  --mola-1-ham: #150a16; --mola-2-ham: #2a1226; --mola-3-ham: #472034; --mola-4-ham: #6b3140; --mola-5-ham: #8f4a44;
-  --mola-yazi: #fff2f6; --mola-soluk: #dbb0c2;
-}
-
-:root[data-tema="gunbatimi"] {
-  --zemin: #231318;  --zemin-2: #31191c;  --kart: #3d2124;  --kart-2: #4b292a;
-  --cizgi: #653a37;  --yazi: #fff0ea;     --yazi-soluk: #d5a89b;
-  --vurgu-ham: #ffb08a;  --vurgu-koyu: #3a1508; --uyari-ham: #ffd68a; --mola-ham: #ffd68a;
-  --mercan-ham: #ff8f6b;
-  --mola-1-ham: #190b10; --mola-2-ham: #30141a; --mola-3-ham: #542323; --mola-4-ham: #7d3a2c; --mola-5-ham: #a55a36;
-  --mola-yazi: #fff4ec; --mola-soluk: #dcb1a0;
-}
-:root[data-tema="buz"] {
-  --zemin: #0d1620;  --zemin-2: #13212e;  --kart: #1a2c3d;  --kart-2: #22384c;
-  --cizgi: #2f4d68;  --yazi: #eaf4fb;     --yazi-soluk: #9db8cc;
-  --vurgu-ham: #a8dcf0;  --vurgu-koyu: #08202c; --uyari-ham: #ffd9a0; --mola-ham: #ffd9a0;
-  --mercan-ham: #ffb38a;
-  --mola-1-ham: #060e16; --mola-2-ham: #0d1c28; --mola-3-ham: #16303f; --mola-4-ham: #204558; --mola-5-ham: #365e6f;
-  --mola-yazi: #f0f9ff; --mola-soluk: #a9c6d8;
-}
-:root[data-tema="lavanta"] {
-  --zemin: #181530;  --zemin-2: #211c42;  --kart: #2b2454;  --kart-2: #352c66;
-  --cizgi: #463b80;  --yazi: #f0ecff;     --yazi-soluk: #b0a4dc;
-  --vurgu-ham: #c0a9ff;  --vurgu-koyu: #1b0d3d; --uyari-ham: #ffd28f; --mola-ham: #ffd28f;
-  --mercan-ham: #ffa8c4;
-  --mola-1-ham: #0f0c22; --mola-2-ham: #1b1640; --mola-3-ham: #2d245e; --mola-4-ham: #443577; --mola-5-ham: #61478a;
-  --mola-yazi: #f6f2ff; --mola-soluk: #bfb0e4;
-}
-:root[data-tema="komur"] {
-  --zemin: #141416;  --zemin-2: #1c1c1f;  --kart: #242427;  --kart-2: #2e2e32;
-  --cizgi: #3d3d42;  --yazi: #f0f0f2;     --yazi-soluk: #a5a5ad;
-  --vurgu-ham: #d8d8de;  --vurgu-koyu: #151517; --uyari-ham: #c8b48a; --mola-ham: #c8b48a;
-  --mercan-ham: #c99a80;
-  --mola-1-ham: #0a0a0b; --mola-2-ham: #161618; --mola-3-ham: #232326; --mola-4-ham: #323236; --mola-5-ham: #434349;
-  --mola-yazi: #f4f4f6; --mola-soluk: #adadb5;
-}
-
-/* Paletteki üç boşluk: sıcak kırmızı, sıcak nötr ve ikinci bir
-   açık tema. Kömür renksiz ve soğuk; bakır onun sıcak karşılığı. */
-/* Simgenin paletiyle aynı: alacakaranlıkta su. Doygunluk bilerek
-   düşük — uygulamanın işi gözü dinlendirmek, uyarmak değil. */
-:root[data-tema="dinginlik"] {
-  --zemin: #102830;  --zemin-2: #16353f;  --kart: #1c4149;  --kart-2: #234e57;
-  --cizgi: #2f646c;  --yazi: #e8f2ef;     --yazi-soluk: #9fbfba;
-  --vurgu-ham: #8fd8c8; --vurgu-koyu: #06231f;
-  --uyari-ham: #f0cfa0; --mola-ham: #f0cfa0; --mercan-ham: #e8a38f;
-  --mola-1-ham: #081a20; --mola-2-ham: #0f2b33; --mola-3-ham: #174049;
-  --mola-4-ham: #21575e; --mola-5-ham: #2f6f70;
-  --mola-yazi: #eef7f4; --mola-soluk: #a8c9c4;
-}
-
-:root[data-tema="kiraz"] {
-  --zemin: #1a0f14;  --zemin-2: #26151b;  --kart: #331b22;  --kart-2: #40232a;
-  --cizgi: #57323a;  --yazi: #ffeef1;     --yazi-soluk: #d0a3ac;
-  --vurgu-ham: #ff9aa8; --vurgu-koyu: #3d0d18;
-  --uyari-ham: #ffcf8a; --mola-ham: #ffcf8a; --mercan-ham: #ff8f80;
-  --mola-1-ham: #120810; --mola-2-ham: #241019; --mola-3-ham: #401b26;
-  --mola-4-ham: #612635; --mola-5-ham: #8a3a44;
-  --mola-yazi: #fff0f3; --mola-soluk: #d9adb8;
-}
-:root[data-tema="bakir"] {
-  --zemin: #191512;  --zemin-2: #221d18;  --kart: #2c251e;  --kart-2: #372e26;
-  --cizgi: #4b3f33;  --yazi: #f8f2e9;     --yazi-soluk: #bfae97;
-  --vurgu-ham: #e8b478; --vurgu-koyu: #2a1a0a;
-  --uyari-ham: #f5d49a; --mola-ham: #f5d49a; --mercan-ham: #e09a75;
-  --mola-1-ham: #0f0c09; --mola-2-ham: #1b1611; --mola-3-ham: #2b231a;
-  --mola-4-ham: #3e3123; --mola-5-ham: #56422c;
-  --mola-yazi: #fbf5ec; --mola-soluk: #c4b39c;
-}
-:root[data-tema="kagit"] {
-  --zemin: #faf7f2;  --zemin-2: #f2ede4;  --kart: #ffffff;  --kart-2: #f7f3ec;
-  --cizgi: #e2dace;  --yazi: #2a2620;     --yazi-soluk: #6b6252;
-  --vurgu-ham: #0f9280; --vurgu-koyu: #00120e;
-  --uyari-ham: #9a6410; --mola-ham: #9a6410; --mercan-ham: #b8503a;
-  --golge: 0 12px 32px rgba(90, 70, 40, 0.12);
-  --mola-1-ham: #0f0c09; --mola-2-ham: #1b1611; --mola-3-ham: #2b231a;
-  --mola-4-ham: #3e3123; --mola-5-ham: #56422c;
-  --mola-yazi: #fbf5ec; --mola-soluk: #c4b39c;
-}
-
-/* ---- AÇIK TEMALAR ----
-   Uygulama ilk açıldığında beyaz gelir. Ana ekranın aydınlık olması
-   mola ekranıyla çelişmiyor: mola ekranı HER temada koyu kalıyor,
-   çünkü asıl iş orada. */
-:root[data-tema="beyaz"] {
-  --zemin: #ffffff;  --zemin-2: #f4f6f7;  --kart: #ffffff;  --kart-2: #f2f5f6;
-  --cizgi: #dfe5e6;  --yazi: #16232a;     --yazi-soluk: #5a6b72;
-  --vurgu-ham: #0f8c78; --vurgu-koyu: #00120e;
-  --uyari-ham: #9a6410; --mola-ham: #9a6410; --mercan-ham: #b8503a;
-  --golge: 0 10px 28px rgba(22, 40, 48, 0.10);
-  --mola-1-ham: #081a20; --mola-2-ham: #0f2b33; --mola-3-ham: #174049;
-  --mola-4-ham: #21575e; --mola-5-ham: #2f6f70;
-  --mola-yazi: #eef7f4; --mola-soluk: #a8c9c4;
-}
-:root[data-tema="kum"] {
-  --zemin: #fbf7f0;  --zemin-2: #f4ede1;  --kart: #ffffff;  --kart-2: #f7f1e7;
-  --cizgi: #e5dccb;  --yazi: #2b2419;     --yazi-soluk: #6d6151;
-  /* Ölçtüm: #a06a12 + koyu yazı 4.01 veriyordu (eşik 4.5).
-     Vurgu bir tık koyulaşıp yazı beyaza döndü: 5.62. */
-  --vurgu-ham: #8f5d0c; --vurgu-koyu: #ffffff;
-  --uyari-ham: #8a5a1c; --mola-ham: #8a5a1c; --mercan-ham: #b05436;
-  --golge: 0 10px 28px rgba(90, 70, 40, 0.11);
-  --mola-1-ham: #100c07; --mola-2-ham: #1d160e; --mola-3-ham: #2f2317;
-  --mola-4-ham: #453221; --mola-5-ham: #5e442b;
-  --mola-yazi: #fbf5ec; --mola-soluk: #c8b69c;
-}
-:root[data-tema="gokyuzu"] {
-  --zemin: #f6faff;  --zemin-2: #eaf2fb;  --kart: #ffffff;  --kart-2: #eff5fd;
-  --cizgi: #d8e4f2;  --yazi: #17222f;     --yazi-soluk: #566577;
-  --vurgu-ham: #1668a8; --vurgu-koyu: #ffffff;
-  --uyari-ham: #96590d; --mola-ham: #96590d; --mercan-ham: #b04a49;
-  --golge: 0 10px 28px rgba(30, 60, 100, 0.11);
-  --mola-1-ham: #071019; --mola-2-ham: #0d1e2e; --mola-3-ham: #163047;
-  --mola-4-ham: #204561; --mola-5-ham: #2f5d78;
-  --mola-yazi: #eff6fd; --mola-soluk: #a6c0d8;
-}
-:root[data-tema="zeytin"] {
-  --zemin: #f7f8f1;  --zemin-2: #edf0e3;  --kart: #ffffff;  --kart-2: #f2f5ea;
-  --cizgi: #dde2ce;  --yazi: #1f2718;     --yazi-soluk: #5c6650;
-  /* Ölçtüm: #4c7a26 + koyu yazı 3.64 veriyordu. Beyaz yazı: 6.25. */
-  --vurgu-ham: #436b20; --vurgu-koyu: #ffffff;
-  --uyari-ham: #8d6410; --mola-ham: #8d6410; --mercan-ham: #a85a34;
-  --golge: 0 10px 28px rgba(60, 80, 40, 0.11);
-  --mola-1-ham: #0b1109; --mola-2-ham: #151f11; --mola-3-ham: #23331b;
-  --mola-4-ham: #344828; --mola-5-ham: #4a5f34;
-  --mola-yazi: #f2f7ee; --mola-soluk: #b3c4a6;
-}
-
-/* Kullanıcı ayarlardan elle açık tema seçtiyse */
-:root[data-tema="acik"] {
-  --zemin:      #fdf6f0;
-  --zemin-2:    #f7ebf3;
-  --kart:       #ffffff;
-  --kart-2:     #f7f2fb;
-  --cizgi:      #e6d9e8;
-  --yazi:       #241a3d;
-  --yazi-soluk: #6b5b85;
-  --vurgu-ham:      #0f9b8a;
-  --vurgu-koyu: #04211c;
-  --uyari-ham:      #b06a12;
-  --mola-ham:       #b06a12;
-  --mercan-ham:     #d1543c;
-  --golge:      0 12px 32px rgba(90, 50, 110, 0.13);
-  /* Açık tema seçilse bile mola ekranı koyu kalır: göz dinlenecek */
-  --mola-1-ham: #101a33; --mola-2-ham: #1d2a4d; --mola-3-ham: #2f3d63;
-  --mola-4-ham: #455073; --mola-5-ham: #5c6482;
-  --mola-yazi: #f4f8ff; --mola-soluk: #b9c6e0;
-}
-
-/* ============================================================
-   CANLILIK
-
-   Tema paletleri yukarıda HAM olarak duruyor (--vurgu-ham vb.).
-   Gerçek renkler burada, kullanıcının seçtiği canlılığa göre
-   türetiliyor.
-
-   Neden OKLCH? Bu renk uzayında "l" algılanan açıklık, "c" ise
-   doygunluk. Yalnızca c'yi çarpıyoruz, l'ye dokunmuyoruz — yani
-   renk canlanır ya da soluklaşır ama yazı/zemin kontrastı yerinde
-   kalır. RGB'de doygunluğu artırmak açıklığı da kaydırıyor ve
-   okunaklılık bozuluyordu.
-
-   Desteklemeyen tarayıcı ham rengi olduğu gibi alır; hiçbir şey
-   bozulmaz, sadece kaydırıcı işe yaramaz.
-   ============================================================ */
+/* Canlılık yalnız doygunluğu değiştirir; açıklığa dokunmaz ki yazı
+   karşıtlığı yerinde kalsın. */
 :root {
-  --canlilik: 1;
-
-  --vurgu:  var(--vurgu-ham);
-  --uyari:  var(--uyari-ham);
-  --mercan: var(--mercan-ham);
-  --mola:   var(--mola-ham);
-  --mola-1: var(--mola-1-ham); --mola-2: var(--mola-2-ham);
-  --mola-3: var(--mola-3-ham); --mola-4: var(--mola-4-ham);
-  --mola-5: var(--mola-5-ham);
+  --canlilik:1;
+  --vurgu:var(--vurgu-ham); --uyari:var(--uyari-ham); --mercan:var(--mercan-ham); --mola:var(--mola-ham);
+  --mola-1:var(--mola-1-ham); --mola-2:var(--mola-2-ham); --mola-3:var(--mola-3-ham); --mola-4:var(--mola-4-ham); --mola-5:var(--mola-5-ham);
 }
-
 @supports (color: oklch(from white l c h)) {
   :root {
-    --vurgu:  oklch(from var(--vurgu-ham)  l calc(c * var(--canlilik)) h);
-    --uyari:  oklch(from var(--uyari-ham)  l calc(c * var(--canlilik)) h);
-    --mercan: oklch(from var(--mercan-ham) l calc(c * var(--canlilik)) h);
-    --mola:   oklch(from var(--mola-ham)   l calc(c * var(--canlilik)) h);
-
-    /* Mola ekranının gökyüzü gradyanı da canlılığa uyuyor.
-       Burada çarpanı biraz kısıyoruz: mola ekranı 20 saniye boyunca
-       tam ekran duruyor, en canlı ayarda bile gözü yormamalı. */
-    --mola-1: oklch(from var(--mola-1-ham) l calc(c * (1 + (var(--canlilik) - 1) * 0.6)) h);
-    --mola-2: oklch(from var(--mola-2-ham) l calc(c * (1 + (var(--canlilik) - 1) * 0.6)) h);
-    --mola-3: oklch(from var(--mola-3-ham) l calc(c * (1 + (var(--canlilik) - 1) * 0.6)) h);
-    --mola-4: oklch(from var(--mola-4-ham) l calc(c * (1 + (var(--canlilik) - 1) * 0.6)) h);
-    --mola-5: oklch(from var(--mola-5-ham) l calc(c * (1 + (var(--canlilik) - 1) * 0.6)) h);
+    --m:calc(1 + (var(--canlilik) - 1) * .6);
+    --vurgu:oklch(from var(--vurgu-ham) l calc(c * var(--canlilik)) h);
+    --uyari:oklch(from var(--uyari-ham) l calc(c * var(--canlilik)) h);
+    --mercan:oklch(from var(--mercan-ham) l calc(c * var(--canlilik)) h);
+    --mola:oklch(from var(--mola-ham) l calc(c * var(--canlilik)) h);
+    --mola-1:oklch(from var(--mola-1-ham) l calc(c * var(--m)) h);
+    --mola-2:oklch(from var(--mola-2-ham) l calc(c * var(--m)) h);
+    --mola-3:oklch(from var(--mola-3-ham) l calc(c * var(--m)) h);
+    --mola-4:oklch(from var(--mola-4-ham) l calc(c * var(--m)) h);
+    --mola-5:oklch(from var(--mola-5-ham) l calc(c * var(--m)) h);
   }
 }
+:root {
+  --vurgu-metin:var(--vurgu);
+  --vurgu-metin:color-mix(in oklab, var(--vurgu) 55%, var(--yazi));
+  /* Koyu mola zemininde parlayan yeşil: egzersiz ve halka bunu kullanır. */
+  --isik:color-mix(in oklab, var(--vurgu-ham) 35%, #d8fff2);
+  --basla:"Fraunces", Georgia, "Times New Roman", serif;
+  --gezin:64px;
+}
 
+/* Türkçe harfleri tam olan başlık yazısı; dosyalar yerelde. */
+@font-face { font-family:'Fraunces'; font-style:normal; font-weight:600; font-display:swap; src:url('yazi/fraunces-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Fraunces'; font-style:normal; font-weight:600; font-display:swap; src:url('yazi/fraunces-latinext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
-* { box-sizing: border-box; }
-
-html, body { margin: 0; padding: 0; }
-
+/* ---------- 2. TABAN ---------- */
+*, ::before, ::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; background:var(--zemin); }
 body {
-  background:
-    radial-gradient(900px 520px at 12% -6%, color-mix(in srgb, var(--vurgu) 16%, transparent), transparent 70%),
-    radial-gradient(900px 520px at 88% 4%, color-mix(in srgb, var(--uyari) 14%, transparent), transparent 70%),
-    radial-gradient(1100px 600px at 50% -10%, var(--zemin-2), transparent 70%),
-    var(--zemin);
-  background-attachment: fixed;
-  /* Uygulama gibi dursun: metin seçimi ve sürükleyerek yenileme kapalı */
-  -webkit-user-select: none;
-  user-select: none;
-  overscroll-behavior-y: contain;
-  color: var(--yazi);
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100dvh;          /* mobil tarayıcı çubuğunu hesaba katar */
-  /* Telefonun çentiği ve alt çubuğu içeriği kesmesin.
-     DİKKAT: bu satırlar kısayol `padding`ten SONRA gelmeli, yoksa
-     kısayol bunları eziyor ve çentik koruması hiç çalışmıyor. */
-  padding: max(18px, env(safe-area-inset-top))
-           max(16px, env(safe-area-inset-right))
-           max(32px, env(safe-area-inset-bottom))
-           max(16px, env(safe-area-inset-left));
-  gap: 16px;
-  overflow-x: hidden;
-  -webkit-tap-highlight-color: transparent;
+  margin:0; min-height:100dvh; background-color:var(--zemin); color:var(--yazi);
+  font:1rem/1.45 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  overflow-x:hidden; overscroll-behavior-y:contain; -webkit-tap-highlight-color:transparent;
+  user-select:none; -webkit-user-select:none;
 }
+h1, h2, h3, p, dl, dd, ul { margin:0; }
+button, input, select { font:inherit; color:inherit; }
+button, summary, select, a { touch-action:manipulation; }
+[hidden], .gizli { display:none !important; }
+.gizli-metin { position:absolute; top:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.simgeler { position:absolute; width:0; height:0; }
+svg { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+:focus-visible { outline:3px solid var(--vurgu); outline-offset:2px; }
+.yer :focus-visible, .mola-ekran :focus-visible, .gezin :focus-visible, .ortu :focus-visible, .uyari-balon :focus-visible, .haber :focus-visible { outline-color:var(--mola-yazi); }
+.soluk { color:var(--yazi-soluk); }
+.kucuk { font-size:.875rem; }
+.kaynak { display:block; font-size:.8125rem; color:var(--yazi-soluk); }
+.saga { justify-content:flex-end; }
+.ikili { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 
-/* ---------------- Üst şerit ---------------- */
-/* BUYUK YAZIDA AYARLAR DUGMESI EKRANIN DISINA CIKIYORDU.
-
-   Olculdu (23.12.2026, test-cihaz-uclari.html): kok punto %200 iken
-   320 piksel genislikte marka 150 + uc dugme 132 + araliklar 30 = 312
-   piksel, sigan yer 273. `#ayarDugme` sag kenari 328'de kaliyordu ve
-   govde `overflow-x: hidden` oldugu icin KIRPILIYORDU: buyuk yazi
-   kullanan biri ayarlara hic ulasamiyordu.
-
-   Uc dugme bir grupta; sigmazsa grup BUTUN olarak alt satira, saga
-   iniyor. Normal yazida hicbir sey degismiyor: tek satira sigiyor. */
-.ust {
-  width: 100%;
-  max-width: 720px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.ust-dugmeler {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-}
-/* `flex: 1 1 0` SART: satir kirma karari ogenin TABAN genisligine
-   gore veriliyor. Taban `auto` iken marka alt yazinin tek satirlik
-   genisligini istiyordu ve normal yazida 320 pikselde de dugmeler
-   bosuna alt satira iniyordu (olculdu). Taban 0 iken en dar hali
-   (`min-width: auto`) sayiliyor; sigarsa tek satir, kalan yeri marka
-   aliyor ve alt yazisi eskisi gibi kirilarak sigiyor. */
-.marka {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  margin-right: auto;
-  flex: 1 1 0;
-}
-.marka img { width: 30px; height: 30px; border-radius: 8px; }
-.marka small {
-  display: block;
-  font-weight: 500;
-  font-size: 0.6875rem;
-  color: var(--yazi-soluk);
-  letter-spacing: 0.6px;
-}
-
-/* ---------------- Düğmeler ---------------- */
+/* ---------- 3. DÜĞMELER ---------- */
 .dugme {
-  appearance: none;
-  border: 1px solid var(--cizgi);
-  background: var(--kart);
-  color: var(--yazi);
-  font: inherit;
-  font-weight: 600;
-  padding: 11px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;            /* parmakla rahat basılsın */
-}
-@media (hover: hover) { .dugme:hover { border-color: var(--vurgu); } }
-.dugme:active { transform: scale(0.97); }
-.dugme:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
-.dugme.ana {
-  background: var(--vurgu);
-  border-color: var(--vurgu);
-  /* Yazi rengi SABIT DEGIL: kullanici kendi vurgu rengini secebiliyor
-     ve `--vurgu` burada ZEMIN. Sabit koyu yazi, koyu bir vurguda
-     okunmaz kaliyordu - olculdu: #111111 vurguda karsitlik 1,04.
-     `--vurgu-yazi` JS'te rengin parlakligindan hesaplaniyor; ayarli
-     degilse eski sabit deger yedek olarak kaliyor. */
-  color: var(--vurgu-yazi, #001a16);
-}
-/* İkincil, dar düğmeler — yine de parmakla basılabilir kalsın */
-.dugme.kucuk { padding: 9px 14px; min-height: 40px; font-size: 0.8125rem; }
-.dugme.sade { background: transparent; }
-/* min-width ve flex-shrink:0 SART. width:44px yaziyordu ama ust serit
-   bir flex satiri; dar ekranda tarayici dugmeleri 41px'e kadar
-   sikistiriyordu. WCAG 2.5.8 alt siniri 44x44. */
-.dugme.yuvarlak {
-  padding: 11px; width: 44px; min-width: 44px; min-height: 44px;
-  flex: 0 0 auto; justify-content: center;
-}
-
-/* ---------------- Sayaç kartı ---------------- */
-.sayac-kart {
-  width: 100%;
-  max-width: 720px;
-  background: linear-gradient(155deg, var(--kart-2), var(--kart) 60%);
-  border: 1px solid var(--cizgi);
-  border-radius: 28px;
-  box-shadow: var(--golge);
-  padding: 28px 22px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.halka-kutu { position: relative; width: min(66vw, 260px); aspect-ratio: 1; }
-/* Halkanın arkasında yumuşak ışık — düz zemin cansız duruyordu */
-.halka-kutu::before {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--vurgu) 26%, transparent), transparent 68%);
-  pointer-events: none;
-}
-.halka { width: 100%; height: 100%; transform: rotate(-90deg); }
-.halka .iz   { fill: none; stroke: var(--cizgi); stroke-width: 10; }
-.halka .dolu {
-  fill: none;
-  stroke: var(--vurgu);
-  stroke-width: 10;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 0.25s linear, stroke 0.4s ease;
-}
-body[data-durum="uyari"] .halka .dolu { stroke: var(--uyari); }
-
-.halka-ic {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-}
-.sure {
-    /* CLAMP ALT SINIRLARI BILEREK px.
-
-     px->rem donusumunde bunlar da rem yapilmisti. Olculdu
-     (28.08.2026, 360x640 + %200 yazi): alt sinir kokle buyuyunce
-     taban 38px yerine 76px oluyor; sayac halkasi (`.halka-ic`)
-     238px'e cikip sikisamiyor ve sayfayi YATAY KAYDIRIYOR.
-
-     Bu alti bildirim zaten duyarli - ortadaki `vw`/`vh` ekrana gore
-     olcekliyor. Kullanicinin "yazilari buyut" ayarinin asil hedefi
-     govde yazisi; ekran boyu sayaci ayrica buyutmek gerekmiyor. */
-  font-size: clamp(38px, 12vw, 56px);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -1px;
-  line-height: 1;
-}
-.durum-yazi {
-  font-size: 0.8125rem;
-  color: var(--yazi-soluk);
-  text-transform: uppercase;
-  letter-spacing: 1.4px;
-  font-weight: 600;
-}
-
-.dugme-sirasi { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-
-/* ---------------- İstatistik ---------------- */
-.istatistik {
-  width: 100%;
-  max-width: 720px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-.kutucuk {
-  background: linear-gradient(160deg, var(--kart-2), var(--kart));
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yuvarlak);
-  padding: 16px 12px;
-  text-align: center;
-  box-shadow: 0 4px 14px rgba(8, 4, 30, 0.22);
-}
-.kutucuk b {
-  display: block;
-  font-size: 1.375rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.4px;
-}
-.kutucuk span { font-size: 0.75rem; color: var(--yazi-soluk); }
-
-/* ---------------- Son 7 gün ---------------- */
-.hafta-kart {
-  width: 100%;
-  max-width: 720px;
-  background: linear-gradient(160deg, var(--kart-2), var(--kart));
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yuvarlak);
-  padding: 16px 18px 14px;
-  box-shadow: 0 4px 14px rgba(8, 4, 30, 0.22);
-}
-.hafta-ust {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.hafta-ust h3 { margin: 0; font-size: 0.9375rem; }
-.seri { font-size: 0.8125rem; font-weight: 700; color: var(--vurgu); white-space: nowrap; }
-
-/* ---------------- Son 7 gün grafiği ----------------
-   Satır yükseklikleri SABİT: sayı 15px, çubuk alanı 92px, gün adı 16px.
-   Böylece çubuğun %'si sadece çubuk alanına göre hesaplanıyor ve hedef
-   çizgisi tam olması gereken yere oturuyor. (Önceden çubuk tüm hücrenin
-   %'siydi, etiketler de aynı hücredeydi; hedef çizgisi ancak
-   "calc(%X - Ypx + 18px)" gibi bir düzeltmeyle tutturulabiliyordu.) */
-.hafta-grafik {
-  --cubuk-alan: 92px;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-}
-.gun {
-  display: grid;
-  grid-template-rows: 15px var(--cubuk-alan) 16px;
-  align-items: end;
-  justify-items: center;
-  gap: 4px;
-}
-.cubuk-alan { position: relative; width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
-.gun i {
-  display: block;
-  width: 100%;
-  max-width: 34px;
-  border-radius: 6px 6px 3px 3px;
-  background: var(--cizgi);
-  min-height: 3px;
-  transition: height .4s ease, background-color .3s ease;
-}
-.gun.hedefte i { background: var(--vurgu); }
-.gun.bugun i    { background: var(--uyari); }
-.gun.bugun.hedefte i { background: var(--vurgu); }
-.gun b { font-size: 0.6875rem; font-variant-numeric: tabular-nums; color: var(--yazi-soluk); }
-.gun.hedefte b { color: var(--vurgu); }
-.gun span { font-size: 0.6875rem; color: var(--yazi-soluk); }
-.gun.bugun span { color: var(--yazi); font-weight: 700; }
-
-/* Hedef çizgisi — çubuk alanının içinde, JS yüzdeyi veriyor.
-   19px = gün adı satırı (16) + boşluk (4) eksi 1px kenarlık payı. */
-/* Ortalama çizgisi: DÜZ ve vurgu renginde.
-   Hedef çizgisi kesikli ve soluk; iki kesikli çizgi yan yana ayırt
-   edilemezdi. Renk tek başına anlatmıyor — biçim de farklı. */
-.ortalama-cizgi {
-  position: absolute;
-  left: 0; right: 0;
-  bottom: calc(19px + var(--ort-oran, .5) * var(--cubuk-alan));
-  border-top: 2px solid var(--vurgu);
-  opacity: .40;
-  pointer-events: none;
-}
-
-.hedef-cizgi {
-  position: absolute;
-  left: 0; right: 0;
-  bottom: calc(19px + var(--hedef-oran, .5) * var(--cubuk-alan));
-  border-top: 1px dashed var(--yazi-soluk);
-  opacity: .45;
-  pointer-events: none;
-}
-
-/* Hiç veri yokken 7 tane 3 piksellik kütük göstermek bozuk duruyordu */
-.hafta-bos {
-  grid-column: 1 / -1;          /* yoksa 7 sütunlu grid'in ilk sütununa sıkışıyor */
-  margin: 0;
-  display: flex; align-items: center; justify-content: center;
-  height: calc(var(--cubuk-alan, 92px) + 35px);
-  padding: 0 12px;
-  font-size: 0.8125rem; line-height: 1.5; text-align: center;
-  color: var(--yazi-soluk);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gun i { transition: none; }
-}
-
-/* ---------------- Bilgi kartı (ana ekran) ---------------- */
-.bilgi-kart {
-  width: 100%;
-  max-width: 720px;
-  background: var(--kart);
-  border: 1px solid var(--cizgi);
-  border-left: 4px solid var(--vurgu);
-  border-radius: var(--yuvarlak);
-  padding: 16px 18px;
-}
-.bilgi-kart h3 { margin: 0 0 6px; font-size: 0.9375rem; }
-
-/* "NELER DEGISTI" KARTI. `index.html` ve `arayuz.js` `.kutu` ve
-   `.kutu-baslik` siniflarini kullaniyordu ama stil dosyasinda BU
-   SECICILER HIC YOKTU: bolum, ustundeki butun bilgi kartlarinin
-   aksine cercevesiz, zeminsiz ve genisligi sinirsiz duruyordu.
-   Ayni gorunum icin ayni degerler -- `.bilgi-kart` ile birebir. */
-.kutu {
-  width: 100%;
-  max-width: 720px;
-  background: var(--kart);
-  border: 1px solid var(--cizgi);
-  border-left: 4px solid var(--vurgu);
-  border-radius: var(--yuvarlak);
-  padding: 16px 18px;
-}
-.kutu-baslik { margin: 0 0 6px; font-size: 0.9375rem; }
-
-/* SAAT CIFTI. Ucu de ayni isi yapiyor ama ikisi satir ici stille,
-   biri hic stilsiz yazilmisti: hafta sonu cifti bosluksuz ve
-   ayirac siz duruyordu. Tek tanim, uc yer. */
-.saat-ikili {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.bilgi-kart p  { margin: 0; font-size: 0.875rem; line-height: 1.55; color: var(--yazi-soluk); }
-/* CIFT SOLDURMA YOK. `--yazi-soluk` zaten karsitligi olculmus
-   soluk bir token; ustune `opacity` binince ekranda gorunen renk
-   baska bir renk oluyor ve olcum 4,02-4,32'ye dusuyordu (esik 4,5).
-   Solukluk isteniyorsa yeri token, saydamlik degil. */
-.kaynak { display: block; margin-top: 8px; font-size: 0.71875rem; color: var(--yazi-soluk); }
-
-/* ---------------- Uyarı balonu ---------------- */
-.uyari-balon {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translate(-50%, 140%);
-  z-index: 40;
-  background: var(--kart);
-  border: 1px solid var(--uyari);
-  border-radius: 999px;
-  box-shadow: var(--golge);
-  padding: 12px 14px 12px 20px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2),
-              visibility 0s 0.35s;
-  /* KAPALIYKEN SEKME SIRASINDAN DA CIKIYOR.
-     Balon yalnizca ekran DISINA itiliyordu; `visibility` acik kaldigi
-     icin icindeki "5 dk ertele" dugmesi odaklanabilir kaliyordu.
-     OLCULDU: 30 odaklanabilir ogenin 29.'su; Tab'la oraya varip
-     Enter'a basan biri gormedigi bir dugmeye basiyor ve sayac
-     1199 sn'den 299 sn'ye dusuyordu - "ertele" dugmesi molayi on bes
-     dakika ONE cekiyordu. Ekran okuyucu da olmayan bir dugmeyi
-     okuyordu.
-     Gecis suresi kadar gecikme: kayip animasyonu bitsin, sonra
-     agactan cikssin. */
-  visibility: hidden;
-  max-width: calc(100vw - 24px);
-}
-.uyari-balon.acik {
-  transform: translate(-50%, 0);
-  visibility: visible;
-  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2),
-              visibility 0s;
-}
-/* `nowrap` KALDIRILDI — yazı sarabilsin.
-
-   Ölçüldü (28.08.2026, %200 yazı): uyarı yazısı 398px'e çıkıyor,
-   balon 331px; satır kırılamadığı için yazı balonun VE EKRANIN
-   dışına taşıyordu (sağ kenar 426, çerçeve 345). Yazıyı büyüten
-   kullanıcı tam da göz zorluğu çeken kullanıcı, ve uygulamanın ana
-   uyarısını okuyamıyordu — bu bir görünüm tercihi değil, işlev kaybı.
-
-   Tek başına kaldırmak YETMİYOR: balonun genişliği içeriğe bağlı
-   olduğu için satır kırılınca balon da daralıyor ve yazı gereksiz
-   yere dört satıra iniyordu. Onun için aşağıda `width: max-content`
-   var — bugünkü genişliği aynen koruyup üst sınırın içinde sarmayı
-   sağlıyor. */
-.uyari-balon b { font-size: 0.875rem; }
-
-/* HIDDEN HER ZAMAN KAZANIR.
-   HTML'in `hidden` özniteliğinin varsayılan kuralı `display: none`,
-   ama sınıfa yazılan her `display` onu eziyor. .durum-notu ve
-   .guncelleme-serit'e `display: flex` yazmıştım; ikisi de
-   hidden="true" olduğu hâlde çiziliyordu — biri ekranda boş bir kutu
-   olarak duruyordu.
-
-   Aynı hata iki ayrı projede daha çıktı, yani sınıfsal. Tek kural
-   hepsini kapatıyor. `!important` burada haklı: `hidden` bir niyet
-   beyanı, görünüm tercihi değil. */
-/* `--soluk` ON KURALDA KULLANILIYOR, HICBIR TEMADA TANIMLI DEGILDI.
-   Tanimsiz bir degiskene basvuran `color` bildirimi GECERSIZ sayilir
-   ve oge devraldigi rengi alir: soluk gorunmesi gereken on yazi
-   (kisayol tablosu, rehber yukleniyor, kapatma carpilari) tam
-   kontrastla ciziliyordu. Kardesi `--yazi-soluk` on sekiz yerde,
-   her temada tanimli; takma ad olarak baglandi - ikinci bir palet
-   tanimlamak ikisinin ayrismasi demekti. */
-:root { --soluk: var(--yazi-soluk); }
-
-/* VURGU RENKLI YAZI ICIN AYRI TOKEN — TEK TANIM.
-
-   `--vurgu` bir ZEMIN/CERCEVE rengi olarak tasarlandi; zeminin
-   uzerinde YAZI olarak kullanildiginda on yedi temanin cogunda
-   4,5 esigini tutmuyor (olculdu: baglantilar 3,23, `td.evet` 3,46).
-
-   Vurguyu tumden birakmak o yazilarin kimligini siler; karisim hue'yu
-   koruyup yaziya dogru cekiyor, yani her temada zeminden uzaklasiyor.
-   Oran tahminle degil OLCULEREK secildi (17 tema supurmesi).
-
-   NIYE TEK TOKEN: ayni karisimi her kurala elle yazmak, K-102'nin ta
-   kendisi olurdu -- biri degisir, otekiler geride kalir. Simge,
-   cerceve ve buyuk baslik gibi 4,5 esigine tabi OLMAYAN yerler
-   `--vurgu` kullanmaya devam ediyor. */
-:root { --vurgu-metin: color-mix(in oklab, var(--vurgu) 55%, var(--yazi)); }
-
-/* #57 KONTRAST -- sifre hata metni.
-   index.html'de satir-ici `color:#f87171` vardi; acik temada olculdu:
-   2,78:1 (esik 4,5:1) -- okunmuyordu. `--mercan`/`--mercan-ham` da
-   `--vurgu` gibi ZEMIN/CERCEVE icin tasarlandi, yazi icin 17 tema
-   uzerinden OLCULMEDI (--vurgu-metin'in tersine); yeni bir karisim
-   orani icat edip yine olcmeden guvenmek ayni hatayi tekrarlardi.
-   Bunun yerine her temada zaten dogru kontrastta olan `--yazi`
-   kullanilir; kalin yazi ayirt edici kilar. Renk tek basina anlam
-   tasimadigi icin JS tarafinda mesajlarin basina "⚠ " da eklendi
-   (bkz. arayuz.js, sifreHata atamalari). */
-#sifreHata { color: var(--yazi); font-weight: 700; }
-
-[hidden] { display: none !important; }
-
-/* "Uygulama başlamadı" uyarısı. Stil dosyası gelmemiş olabilir diye
-   kritik değerler satır içinde de tekrar edilmiyor — bu kutu görünmezse
-   zaten sayfa hiç açılmamış demektir ve tarayıcı kendi hatasını gösterir. */
-#baslamadiUyari {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(10, 14, 20, 0.92);
-  color: #fff;
-}
-#baslamadiUyari > div { max-width: 34rem; font-size: 0.9375rem; line-height: 1.55; }
-#baslamadiUyari p { margin: 10px 0; }
-#baslamadiUyari button {
-  margin-top: 12px;
-  min-height: 48px;
-  padding: 10px 18px;
-  font: inherit;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.35);
-  background: rgba(255,255,255,.12);
-  color: #fff;
-  cursor: pointer;
-}
-
-/* Bildirimin sınırını anlatan not — vaadi küçülten metin,
-   düğmenin hemen altında durmalı ki okunmadan izin verilmesin. */
-.bildirim-siniri {
-  margin: 8px 0 0;
-  font-size: 0.78125rem;
-  line-height: 1.5;
-  color: var(--yazi-soluk);
-  max-width: 52ch;
-}
-
-/* ---------- BASLIK YAZISI (Fraunces) ----------
-   Depoda duruyor, disaridan CEKILMIYOR: uygulama internetsiz calisiyor
-   ve Google'dan yazi cekmek o vaadi bozardi. `sw.js` onbellegine de
-   eklendi, yoksa cevrimdisi acilista baslik sistem yazisina duserdi.
-
-   Iki alt kume: Turkce'nin ğ/ş/İ harfleri `latin-ext` icinde. Ingilizce
-   kullanan biri o 32 KB'i hic indirmez.
-
-   `font-display: swap` bilincli: yazi gelene kadar baslik GORUNUR
-   kalsin. Gorunmez baslik, gec gelen baslikatan kotudur. */
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('yazi/fraunces-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
-                 U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122,
-                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('yazi/fraunces-latinext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
-                 U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
-                 U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-                 U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-/* Yalnizca BASLIKLAR. Govde ve sayaclar sistem yazisinda kaliyor:
-   sayac `tabular-nums` istiyor ve 67 KB'lik dosyayi ilk cizime
-   sokmuyoruz. */
-h1, h2, h3, h4, .marka > div {
-  font-family: Fraunces, Georgia, 'Times New Roman', serif;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-/* Marka altindaki kucuk satir serif OLMASIN - orada versal ve seyrek
-   harf araligi var, serif orada okunurlugu dusuruyor. */
-.marka > div small {
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  letter-spacing: .08em;
-}
-
-/* Şeritteki bağlantı: görünüm aynı, dokunma alanı büyük.
-   Ortak `.baglanti-dugme` `padding:0` taşıyor ve 21px kalıyor —
-   telefonda dar. Sınıfı değiştirmiyoruz, orada da kullanılıyor;
-   yalnızca burada dolgu veriyoruz. Negatif kenar boşluğu, büyüyen
-   kutunun yerleşimi itmesini engelliyor. */
-#yenilikAyrinti {
-  padding: 12px 8px;
-  margin: -8px -8px -4px;
-}
-
-/* Ayni sebep, alt bilgideki "Kisayollar": olculdu 50x29 px, parmak
-   icin 44 gerekiyor. Yine ortak sinifi degil YALNIZ bu ornegi
-   buyutuyoruz; negatif kenar bosluu satirin yerlesimini bozmuyor. */
-#kisayolAc {
-  padding: 10px 6px;
-  margin: -10px -6px;
-}
-
-.mola-ipucu {
-  margin: 10px 0 0;
-  padding: 8px 14px;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  max-width: 34ch;
-}
-
-/* NELER DEĞİŞTİ listesi (K-44) */
-.degisiklik-kayit { margin-top: 10px; }
-.degisiklik-kayit ul { margin: 6px 0 0; padding-left: 18px; }
-.degisiklik-kayit li { margin: 4px 0; font-size: 0.875rem; line-height: 1.5; }
-.onemli-not {
-  margin: 8px 0 0;
-  padding: 8px 10px;
-  font-size: 0.875rem;
-  border-left: 3px solid var(--uyari, #b54708);
-  background: color-mix(in oklch, var(--kart) 92%, var(--uyari, #b54708));
-  border-radius: 0 8px 8px 0;
-}
-
-/* ---------------- SEKME ÇUBUĞU ---------------- */
-/* SEKMELER DE AYNI OLCUMDE TASIYORDU: %200 yazida uc sekmenin en
-   dar hali 340 piksel, sigan yer 273; "Bilgiler" 353'e kadar tasip
-   kirpiliyordu. Yatay ic bosluk 18'den 6 piksele indi -- sekmeler
-   `flex: 1` ile esit paylastigi icin yer varken gorunum ayni kaliyor,
-   bosluk yalniz sikisinca kuculuyor. Daha buyuk yazida son care satir
-   kirmak: tasip gorunmez olmaktan iyidir. */
-.sekme-cubugu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto 14px;
-  padding: 4px;
-  background: var(--kart);
-  border: 1px solid var(--cizgi);
-  border-radius: 999px;
-}
-.sekme {
-  /* Punto BILEREK yaziliyor. Eskiden hic yazilmiyordu ve
-     dugme tarayicinin kendi varsayilanina dusuyordu
-     (13.3333px) - o deger kok puntoyla BUYUMUYOR. Olculdu:
-     kok 16->32 yapilinca butun yazilar buyurken bu iki sekme
-     ayni kaliyordu. Deger, o gunku hesaplanan puntonun tam
-     karsiligi: 13.3333 / 16 = 0.833333rem - gorunum aynen
-     korunuyor, yalnizca artik olcekleniyor. */
-  font-size: 0.9375rem;
-  flex: 1;
-  min-height: 44px;
-  padding: 10px 6px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--soluk);
-  font-family: inherit; font-weight: 600; line-height: 1.2;          /* `font: ... inherit` gecersizdi, sekmeler Arial kaliyordu */
-  cursor: pointer;
-  transition: background .15s, color .15s;
-}
-@media (hover: hover) { .sekme:hover { color: var(--yazi); } }
-/* SECILI SEKME YAZISI, DUGMEYLE AYNI KAYNAKTAN.
-
-   Burada `var(--ana-yazi, #0d2b28)` yaziyordu ve `--ana-yazi` BUTUN
-   depoda baska hicbir yerde tanimli degildi: her tema sessizce
-   #0d2b28 yedegine dusuyordu. Olculdu -- zeytin vurgusunda 2,41:1,
-   varsayilan vurguda 3,62:1; ikisi de 4,5 esiginin altinda.
-
-   `--vurgu-yazi` ise CALISAN mekanizma: vurgunun parlakligindan
-   siyah/beyaz secen JS her tema degisiminde onu kuruyor
-   (arayuz.js/vurguYazisiniTazele). Ikinci bir renk degiskeni
-   uretmek, ayrismasi icin ikinci bir firsat uretmek demek. */
-.sekme.secili { background: var(--vurgu); color: var(--vurgu-yazi, #001a16); }
-
-.bilgiler-giris {
-  max-width: 720px;
-  margin: 0 auto 18px;
-  color: var(--soluk);
-  font-size: 0.84375rem;
-  line-height: 1.55;
-}
-.bilgi-bolum { max-width: 720px; margin: 0 auto 26px; }
-.bilgi-bolum > h3 {
-  font-size: 0.9375rem;
-  margin: 0 0 4px;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-.bilgi-bolum > h3 small {
-  font-weight: 400;
-  font-size: 0.75rem;
-  color: var(--soluk);
-}
-.bilgi-bolum > p.bolum-not {
-  margin: 0 0 12px;
-  font-size: 0.78125rem;
-  color: var(--soluk);
-  line-height: 1.5;
-}
-.bilgi-oge {
-  padding: 14px 16px;
-  margin-bottom: 8px;
-  background: var(--kart);
-  border: 1px solid var(--cizgi);
-  border-radius: 14px;
-}
-.bilgi-oge b { display: block; font-size: 0.90625rem; margin-bottom: 5px; }
-.bilgi-oge p { margin: 0; font-size: 0.84375rem; line-height: 1.55; color: var(--yazi); }
-/* DISARIDAN GELEN AD SIGMALI.
-
-   Sehir arama sonuclari bir cografi servisten geliyor; ad ne kadar
-   uzun olacagini biz belirlemiyoruz. Olculdu (29.08.2026, 360 px):
-   85 harflik gercek bir yer adi (Yeni Zelanda) gelince dugme 246 px
-   kaliyor, icerik 599 px oluyor - ad KESILIYOR, kullanici okuyamiyor.
-
-   `anywhere` SART, `break-word` YETMIYOR - olcerek ogrendim. Dugme
-   `display: flex` ve `break-word` EN KUCUK ICERIK GENISLIGINI
-   dusurmuyor; esnek oge kelimenin tam genisligini korumaya devam
-   ediyor. Ayni dugme, ayni metin: `break-word` 599 px, `anywhere`
-   244 px.
-
-   NIYE GENEL DEGIL (`body`'ye yazilmadi): once oyle denedim, ama
-   normal boyutta gorunumu bozmadigini OLCEMEDIM - olcum aracimin
-   gurultu tabani (ayni CSS ile iki kez: 145 fark) aradigim farktan
-   buyuk. Zarari olculemeyen degisiklik tasinmaz; kural dis metnin
-   dustugu yere sinirli tutuldu.
-
-   DIS METNIN DUSTUGU UC NOKTA (sayilarak bulundu):
-     1. `#sehirSonuc`  - arama sonuclari (cografi servis)
-     2. `#havaDurum`   - ayarlardaki durum satiri (secilen adin ADI)
-     3. `#nedenBaslik` - moladaki hava karti basligi (ayni ad)
-
-   Once yalnizca 1'i duzeltmistim: adin SECILDIGI yeri. Ama ad
-   KAYDEDILIYOR ve baska iki yerde daha gosteriliyor. Olculdu:
-   85 harflik ad kayitliyken ayar penceresinde `.ayar-govde` 305 px
-   kutuda 608 px icerik, `.satir` 246'da 586 - ikisi de kesiliyor.
-
-   Ders: bir metnin GIRDIGI yeri duzeltmek, GOSTERILDIGI yerleri
-   duzeltmez. Metnin gittigi her yeri say. */
-#sehirSonuc .dugme,
-#sehirSonuc button,
-#havaDurum,
-#nedenBaslik { overflow-wrap: anywhere; }
-
-/* UZUN KELIME BOLUNEBILSIN.
-   Yeni Zelanda'daki 85 harflik yer adi tek parca ve 375 px ekrana
-   sigmiyordu; kabi zorla genisletip butun sayfayi yatay kaydiriyordu.
-   Olctum: 123 px tasma. Uzun adresler ve kaynak baglantilari da ayni
-   sorunu cikarir, o yuzden kural genel. */
-.bilgi-oge b, .bilgi-oge p, .bilgi-oge .kaynak,
-.rehber-govde p, .rehber-govde li, .rehber-govde h1,
-.rehber-govde h2, .rehber-govde h3 {
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-/* Rehberdeki tablolar kendi icinde kaysin, sayfayi kaydirmasin */
-.rehber-govde table { display: block; overflow-x: auto; max-width: 100%; }
-.bilgi-oge .kaynak { display: block; margin-top: 7px; }
-.rehber-govde { max-width: 720px; margin: 0 auto; }
-.rehber-govde h1 { font-size: 1.25rem; }
-.rehber-govde h2 { font-size: 1.0625rem; margin-top: 26px; }
-.rehber-govde h3 { font-size: 0.9375rem; }
-.rehber-govde img, .rehber-govde table { max-width: 100%; }
-.rehber-yukleniyor { color: var(--soluk); font-size: 0.8125rem; }
-
-/* Bağlantı gibi görünen DÜĞME.
-   href="#" bir bağlantı değil, eylem. Sınama "kırık iç bağlantı"
-   diye yakaladı ve haklıydı: hiçbir yere gitmiyor, ekran okuyucuya
-   "bağlantı" diye tanıtılıyordu. */
-.baglanti-dugme {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-@media (hover: hover) { .baglanti-dugme:hover { color: var(--vurgu); } }
-
-/* ---------------- KISAYOL LİSTESİ ---------------- */
-.kisayol-tablo { width: 100%; border-collapse: collapse; margin-top: 4px; }
-.kisayol-tablo td { padding: 8px 4px; border-bottom: 1px solid var(--cizgi); }
-.kisayol-tablo td:first-child { width: 96px; }
-.kisayol-tablo td:last-child { color: var(--soluk); font-size: 0.84375rem; }
-kbd {
-  display: inline-block;
-  min-width: 30px;
-  padding: 3px 8px;
-  text-align: center;
-  font: 600 0.78125rem/1.4 ui-monospace, "SF Mono", Consolas, monospace;
-  color: var(--yazi);
-  background: var(--kart-2, var(--kart));
-  border: 1px solid var(--cizgi);
-  border-bottom-width: 2px;
-  border-radius: 6px;
-}
-
-/* ---------------- SAYAÇ SIFIRLANMA NOTU ---------------- */
-.durum-notu {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 14px 0 0;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: color-mix(in oklch, var(--kart) 88%, var(--vurgu));
-  border: 1px solid color-mix(in oklch, var(--kart) 60%, var(--vurgu));
-}
-.uzun-mola-govde { flex: 1 1 auto; }
-.uzun-mola-dugmeler {
-  display: flex;
-  flex-wrap: wrap;          /* 320 px'te alt alta insin, tasmasin */
-  gap: 8px;
-  margin-top: 10px;
-}
-.uzun-mola-dugmeler button {
-  /* WCAG 2.5.8: 44x44. Bunlar cumle icinde DEGIL, bagimsiz dugmeler -
-     satir ici istisnasi burada gecmez. */
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 10px;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-.uzun-mola-evet {
-  background: var(--vurgu);
-  /* `--zemin` DEGIL: zemin, vurgunun uzerinde okunaklı olmak zorunda
-     degil. Olculdu -- beyaz temada 4,16:1, Acik temada 3,23:1.
-     Vurgu zeminli her yazi ayni kaynaktan: `--vurgu-yazi`. */
-  color: var(--vurgu-yazi, #001a16);
-  border: 1px solid var(--vurgu);
-  font-weight: 600;
-}
-.uzun-mola-sonra {
-  background: none;
-  color: var(--soluk);
-  border: 1px solid var(--cizgi);
-}
-.durum-notu-simge {
-  font-size: 1.125rem;
-  line-height: 1.2;
-  color: var(--vurgu);
-  flex: 0 0 auto;
-}
-.durum-notu b { font-size: 0.875rem; display: block; }
-.durum-notu p {
-  margin: 4px 0 0;
-  font-size: 0.8125rem;
-  color: var(--soluk);
-  line-height: 1.45;
-}
-.durum-notu-kapat {
-  margin-left: auto;
-  background: none;
-  border: 0;
-  color: var(--soluk);
-  font-size: 0.9375rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 6px;
-  /* 32x32 yazmistim - parmakla vurulamayacak kadar kucuk.
-     WCAG 2.5.8 alt siniri 44x44. */
-  min-width: 44px;
-  min-height: 44px;
-  flex: 0 0 auto;
-}
-@media (hover: hover) { .durum-notu-kapat:hover { color: var(--yazi); } }
-
-.surum-satiri {
-  margin: 12px 0 0;
-  text-align: center;
-  font-size: 0.75rem;
-  /* CIFT SOLDURMA YOK (bkz. `.kaynak`). `--yazi-soluk` zaten soluk;
-     ustune 0,75 saydamlik binince olculen karsitlik 3,28'e dusuyordu.
-     Surum numarasi kucuk bir yazi, ama okunamayan bir surum numarasi
-     "hangi surumdeyim" sorusunu cevaplamaz. */
-  color: var(--yazi-soluk);
-}
-
-.konum-notu {
-  margin: 0 0 8px;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--yazi-soluk);
-  max-width: 46ch;
-}
-
-.uyari-dugmeler {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-/* Balon artık iki düğme taşıyor; hap biçimi dar telefonda
-   sığmıyordu. Yuvarlaklık korunuyor ama sarabiliyor. */
-.uyari-balon {
-  flex-wrap: wrap;
-  border-radius: 20px;
-  /* Balonun genişliği İÇERİKTEN BAĞIMSIZ.
-
-     `nowrap` kaldırılınca yazı sarabiliyor — asıl istediğimiz bu. Ama
-     balon esnek bir kutu ve genişliği içeriğine bağlıydı: yazı sarınca
-     balon da daralıp yazıyı gereksiz yere dört satıra indiriyordu
-     (180px'e düşüyordu).
-
-     ÜÇ SEÇENEK ÖLÇÜLDÜ (375px ekran):
-
-       şimdiki (nowrap)   EN 235×155 · TR 324×103 · %200'de TAŞIYOR
-       yalnız nowrap'siz  EN 180×184 · yazı gereksiz sarıyor
-       min-width: 235     EN 235×155 (aynı) · TR 235×174 (BOZULDU)
-       width: max-content EN 345×103 · TR 345×103 · %200 TEMİZ
-
-     Tek bir genişlik iki dili birden koruyamıyor: Türkçe metin daha
-     uzun. `max-content` ikisini de aynı genişliğe getiriyor ve ikisinde
-     de taşmayı bitiriyor. Sapma bilerek kabul edildi — İngilizce balon
-     235'ten 345'e çıkıyor, Türkçe zaten 324'tü. Karşılığında yazıyı
-     büyüten kullanıcı uygulamanın ANA UYARISINI okuyabiliyor; bu bir
-     görünüm tercihi değil, işlev. */
-  width: max-content;
-  max-width: min(92vw, 30rem);
-}
-
-/* (Bu blok dosyanın SONUNA taşındı — kısa ekran kuralı sonra
-   geldiği için burada eziliyordu.) */
-/* ---------------- YENİ SÜRÜM ŞERİDİ ---------------- */
-.guncelleme-serit {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translate(-50%, 140%);
-  z-index: 41;
-  background: var(--kart);
-  border: 1px solid var(--vurgu);
-  border-radius: 999px;
-  box-shadow: var(--golge);
-  padding: 10px 12px 10px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-  max-width: calc(100vw - 24px);
-}
-.guncelleme-serit.acik { transform: translate(-50%, 0); }
-.guncelleme-serit b { font-size: 0.875rem; }
-.guncelleme-kapat {
-  background: none;
-  border: 0;
-  color: var(--soluk);
-  font-size: 1rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 6px;
-  /* 32x32 cok kucuktu - WCAG 2.5.8 alt siniri 44x44 */
-  min-width: 44px;
-  min-height: 44px;
-}
-@media (hover: hover) { .guncelleme-kapat:hover { color: var(--yazi); } }
-
-/* ---------------- MOLA EKRANI ---------------- */
-/* ---- AİLE KİPİ ENGEL EKRANI ----
-   Mola ekranından AYRI duruyor: mola geçici ve iyi bir şey, engel
-   ise bir sınırın dolduğunu söylüyor. İkisi aynı görünseydi kullanıcı
-   engeli "molayı atlayıp geçerim" sanırdı. */
-.engel-ekran {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  padding: max(24px, env(safe-area-inset-top)) 24px
-           max(24px, env(safe-area-inset-bottom));
-  background: var(--zemin);
-  color: var(--yazi);
-}
-
-.engel-kutu {
-  max-width: 30rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-  text-align: center;
-}
-
-.engel-simge { font-size: 3rem; color: var(--vurgu); line-height: 1; }
-
-.engel-kutu h2 {
-  margin: 0;
-  font-size: 1.35rem;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-
-.engel-kutu p {
-  margin: 0;
-  color: var(--yazi-soluk);
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:48px; padding:8px 18px; border:1px solid var(--cizgi); border-radius:14px;
+  background:var(--kart); color:var(--yazi); font-weight:600; line-height:1.2;
+  text-decoration:none; text-align:center; cursor:pointer; transition:transform .12s, opacity .12s;
+}
+.dugme.kucuk { min-height:44px; padding:6px 14px; }
+.dugme.ana { background:var(--vurgu); border-color:var(--vurgu); color:var(--vurgu-yazi, #fff); }
+.dugme.buyuk { min-height:60px; font-size:1.1875rem; border-radius:18px; }
+.dugme.yerde { background:transparent; border-color:color-mix(in srgb, var(--mola-yazi) 38%, transparent); color:var(--mola-yazi); }
+.dugme:disabled { opacity:.55; cursor:default; }
+.kare { display:inline-grid; place-items:center; flex:none; width:44px; height:44px; min-height:44px; padding:0; border:0; border-radius:12px; background:transparent; color:inherit; cursor:pointer; }
+.kare:disabled { opacity:.3; cursor:default; }
+.hap { display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:4px 14px; border:1px solid var(--cizgi); border-radius:22px; background:var(--kart); color:var(--yazi); font-size:.9375rem; font-weight:600; cursor:pointer; transition:transform .12s; }
+.hap svg { width:19px; height:19px; color:var(--vurgu-metin); }
+.baglanti-dugme { min-height:44px; padding:0; border:0; background:none; color:var(--vurgu-metin); font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.dugme:active, .hap:active, .kip-sec:active, .sure-sec:active { transform:scale(.97); }
+@media (hover:hover) {
+  .dugme:hover, .hap:hover { border-color:var(--vurgu); }
+  .dugme.yerde:hover { border-color:var(--mola-yazi); }
+  .kare:hover:not(:disabled) { background:color-mix(in srgb, currentColor 10%, transparent); }
+}
+
+/* ---------- 4. İSKELET ---------- */
+.govde { display:flex; flex-direction:column; min-height:100dvh; padding-bottom:calc(var(--gezin) + env(safe-area-inset-bottom)); }
+.ust { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; min-height:52px; padding:max(8px, env(safe-area-inset-top)) 16px 0; }
+.marka { display:flex; align-items:center; gap:9px; font:600 1.125rem/1.2 var(--basla); }
+.marka img { border-radius:8px; }
+.gezin {
+  position:fixed; z-index:20; left:0; right:0; bottom:0; display:grid; grid-template-columns:3fr 1fr;
+  min-height:var(--gezin); padding-bottom:env(safe-area-inset-bottom); background:var(--mola-2); color:var(--mola-soluk);
+}
+.gezin-sekme { display:grid; grid-template-columns:repeat(3, 1fr); }
+.sekme { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-width:0; min-height:56px; padding:6px 2px; border:0; background:none; color:inherit; font-size:clamp(13px, .8125rem, 4.4vw); font-weight:600; cursor:pointer; }
+.sekme svg { width:24px; height:24px; }
+.sekme.secili { color:var(--mola-yazi); }
+.sekme.secili svg { stroke-width:2.3; }
+@media (hover:hover) { .sekme:hover { color:var(--mola-yazi); } }
+
+/* ---------- 5. SAYAÇ: UFUK ---------- */
+#sekmeSayac { flex:1; display:flex; flex-direction:column; }
+.gok { flex:1; display:flex; flex-direction:column; align-items:center; gap:10px; padding-top:8px; }
+.kip-ac { max-width:calc(100% - 28px); font-weight:400; color:var(--yazi-soluk); }
+.kip-ac b { color:var(--yazi); font-weight:600; }
+.notlar { width:100%; max-width:560px; padding:0 14px; }
+/* Aynı anda tek not: açık olanların ilki. */
+.notlar > .durum-notu:not([hidden]) ~ .durum-notu { display:none; }
+.durum-notu { display:flex; align-items:flex-start; gap:10px; padding:10px 6px 12px 14px; border-radius:var(--yuvarlak); background:var(--kart); font-size:.9375rem; }
+.durum-notu > div { flex:1; min-width:0; padding-top:6px; overflow-wrap:anywhere; }
+.durum-notu b { font-size:1rem; line-height:1.3; }
+.durum-notu p { color:var(--yazi-soluk); }
+.durum-notu > .not-simge { margin-top:7px; color:var(--vurgu-metin); }
+.durum-notu.genis { background:var(--kart-2); margin-bottom:18px; }
+.not-dugmeler { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.not-dugmeler .dugme { min-height:44px; }
+
+.ufuk { position:relative; width:100%; margin-top:auto; display:grid; justify-items:center; padding-bottom:30px; }
+.yay { width:min(94%, 430px); height:auto; aspect-ratio:320/172; grid-area:1/1; overflow:visible; stroke-linecap:butt; }
+.yay .iz { stroke:var(--cizgi); stroke-width:5; }
+.yay .dolu { stroke:var(--vurgu); stroke-width:7; stroke-dasharray:471.24; }
+#gunes circle { fill:var(--vurgu); stroke:var(--zemin); stroke-width:4; }
+.sure-ic { grid-area:1/1; align-self:end; text-align:center; padding-bottom:36px; z-index:1; max-width:78%; }
+.sure { font-size:min(21.5vw, 6rem); font-weight:300; line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.durum-yazi { margin-top:4px; font-size:1.0625rem; color:color-mix(in srgb, var(--yazi) 82%, var(--zemin)); text-wrap:balance; }
+.tepeler { position:absolute; left:0; right:0; bottom:-1px; width:100%; height:92px; stroke:none; pointer-events:none; }
+.tepeler path:nth-child(1) { fill:color-mix(in oklab, var(--mola-5) 34%, var(--zemin)); }
+.tepeler path:nth-child(2) { fill:color-mix(in oklab, var(--mola-4) 72%, var(--zemin)); }
+.tepeler path:nth-child(3) { fill:var(--mola-3); }
+.yer { background:var(--mola-3); color:var(--mola-yazi); padding:4px 16px 14px; }
+.eylem { display:grid; grid-template-columns:1fr auto; gap:10px; max-width:560px; margin:0 auto; }
+.eylem .ana { grid-column:1/-1; background:var(--mola-yazi); border-color:var(--mola-yazi); color:var(--mola-2); }
+.eylem .kare { width:52px; height:auto; border:1px solid color-mix(in srgb, var(--mola-yazi) 38%, transparent); border-radius:14px; }
+.yer .bugun { max-width:560px; margin:14px auto 0; }
+.bugun-mola { display:flex; align-items:baseline; gap:12px; }
+.bugun-mola b { font-size:1.5rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.basamak { flex:1; display:flex; gap:3px; }
+.basamak i { flex:1; height:8px; border-radius:4px; background:color-mix(in srgb, var(--mola-yazi) 20%, transparent); }
+.basamak i.dolu { background:var(--isik); }
+.bugun-alt { display:flex; flex-wrap:wrap; gap:2px 16px; margin-top:4px; font-size:.9375rem; color:var(--mola-soluk); }
+.bugun-alt b { color:var(--mola-yazi); font-weight:600; }
+.reklam-alani { margin:20px auto; max-width:720px; text-align:center; }
+.reklam-etiket { display:block; font-size:.8125rem; color:var(--yazi-soluk); }
+.reklam-sahte { display:grid; place-items:center; min-height:90px; border:1px dashed var(--cizgi); border-radius:14px; color:var(--yazi-soluk); }
+.reklam-sahte-ic { padding:12px; }
+body[data-durum="duraklatildi"] .yay .dolu, body[data-durum="bosta"] .yay .dolu, body[data-durum="saatDisi"] .yay .dolu { opacity:.45; }
+body[data-durum="uyari"] .yay .dolu, body[data-durum="molaBekliyor"] .yay .dolu { stroke:var(--uyari); }
+body[data-durum="uyari"] #gunes circle, body[data-durum="molaBekliyor"] #gunes circle { fill:var(--uyari); }
+
+/* ---------- 6. RAPOR VE BİLGİLER ---------- */
+.sayfa { overflow-wrap:break-word; width:100%; max-width:1080px; margin:0 auto; padding:14px 16px 28px; animation:gel .16s ease-out; }
+@keyframes gel { from { opacity:0; transform:translateY(6px); } }
+h2 { font:600 1.625rem/1.2 var(--basla); }
+.sayfa h3, .liste-bas { font-size:1.0625rem; font-weight:600; }
+.sayfa-bas { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; }
+.sutunlar > section + section { margin-top:34px; }
+.rapor-buyuk { margin-top:12px; font-size:1.125rem; color:var(--yazi-soluk); }
+.rapor-buyuk b { font-size:3.5rem; font-weight:300; line-height:1; letter-spacing:-.03em; color:var(--yazi); font-variant-numeric:tabular-nums; }
+.rapor-fark { font-weight:600; color:var(--vurgu-metin); }
+.rapor-not { margin:8px 0; color:var(--vurgu-metin); font-weight:600; }
+.rapor-cumle, .rapor-yetersiz { margin-top:14px; font:600 1.1875rem/1.4 var(--basla); }
+.rapor-yetersiz { font:inherit; color:var(--yazi-soluk); }
+
+.hafta-kap { margin:18px 0 8px; }
+.hafta-grafik { --cubuk:112px; position:relative; display:grid; grid-template-columns:repeat(7, 1fr); gap:clamp(6px, 2vw, 14px); }
+.gun { display:flex; flex-direction:column; align-items:stretch; min-width:0; text-align:center; font-size:clamp(13px, .8125rem, 4vw); line-height:20px; color:var(--yazi-soluk); }
+.gun b { height:20px; color:var(--yazi); font-variant-numeric:tabular-nums; }
+.gun > span:last-child { height:20px; margin-top:4px; white-space:nowrap; }
+.cubuk-alan { height:var(--cubuk); display:flex; align-items:flex-end; }
+.cubuk-alan i { width:100%; border-radius:6px 6px 0 0; background:color-mix(in oklab, var(--vurgu) 38%, var(--zemin)); }
+.gun.hedefte i { background:var(--vurgu); }
+.gun.bugun > span:last-child { color:var(--yazi); font-weight:700; }
+.hedef-cizgi, .ortalama-cizgi { position:absolute; left:0; right:0; bottom:calc(24px + var(--hedef-oran, .5) * var(--cubuk)); border-top:2px dashed var(--yazi); opacity:.5; pointer-events:none; }
+.ortalama-cizgi { bottom:calc(24px + var(--ort-oran, .5) * var(--cubuk)); border-top:1px solid var(--uyari); opacity:.9; }
+.hafta-bos { grid-column:1/-1; margin:0; padding:26px 12px; text-align:center; color:var(--yazi-soluk); background:var(--kart-2); border-radius:var(--yuvarlak); }
+#haftaGrafik:has(.hafta-bos) ~ .cizgi-not, .hafta-not + .cizgi-not { display:none; }
+.cizgi-not { margin-top:8px; }
+.hafta-not { margin:8px 0 0; font-size:.875rem; color:var(--yazi-soluk); }
+
+.olculer { display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; margin-top:20px; padding-top:18px; border-top:1px solid var(--cizgi); }
+.olculer div { display:flex; flex-direction:column-reverse; justify-content:flex-end; }
+.olculer dt { font-size:.875rem; color:var(--yazi-soluk); }
+.olculer dd { font-size:1.375rem; font-weight:600; font-variant-numeric:tabular-nums; }
+
+.katla { border-top:1px solid var(--cizgi); margin-top:18px; }
+.katla + .katla { margin-top:0; }
+summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; cursor:pointer; list-style:none; font-weight:600; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:""; flex:none; width:9px; height:9px; margin:-4px 6px 0 0; border:solid var(--yazi-soluk); border-width:0 2px 2px 0; transform:rotate(45deg); }
+details[open] > summary::after { transform:rotate(-135deg); margin-top:4px; }
+.katla > :not(summary) { margin-bottom:12px; }
+.rapor-gun { display:grid; grid-template-columns:5rem 1fr 2.5rem; align-items:center; gap:10px; min-height:30px; font-size:.9375rem; }
+.rapor-gun .yol { height:8px; border-radius:4px; background:var(--kart-2); overflow:hidden; }
+.rapor-gun .dolgu { display:block; height:100%; border-radius:4px; background:var(--vurgu); }
+.rapor-gun .sayi { text-align:right; font-variant-numeric:tabular-nums; }
+.rapor-gun[data-bugun] .ad { font-weight:700; }
+.rapor-gun[data-veri] { color:var(--yazi-soluk); }
+
+.seviye-ust { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.seviye-ust b { font:600 1.25rem/1.3 var(--basla); }
+.seviye-ust span { color:var(--yazi-soluk); font-variant-numeric:tabular-nums; }
+.seviye-yol { height:10px; margin:8px 0 6px; border-radius:5px; background:var(--kart-2); overflow:hidden; }
+.seviye-cubuk { height:100%; border-radius:5px; background:var(--vurgu); }
+.etiketler { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.etiket { padding:4px 11px; border-radius:14px; background:var(--kart-2); font-size:.875rem; }
+
+.saat-bas { margin-top:26px; }
+.gezgin { display:flex; align-items:center; margin-right:-10px; }
+.gezgin b { min-width:5.5rem; text-align:center; font-weight:600; }
+.saatlik-grafik { display:grid; grid-template-columns:repeat(24, 1fr); gap:2px; height:124px; margin-top:12px; border-bottom:1px solid var(--cizgi); border-radius:4px; cursor:pointer; }
+.saatlik-sutun { display:flex; flex-direction:column; justify-content:flex-end; min-width:0; height:100%; padding-top:20px; }
+.saatlik-deger { align-self:center; height:20px; margin-top:-20px; font-size:clamp(13px, .8125rem, 4vw); line-height:20px; white-space:nowrap; color:var(--yazi); position:relative; z-index:1; padding:0 2px; border-radius:4px; background:var(--zemin); }
+.saatlik-olculemeyen { background:repeating-linear-gradient(45deg, var(--cizgi) 0 2px, transparent 2px 5px); border-radius:3px 3px 0 0; }
+.saatlik-cubuk { min-height:3px; flex-shrink:1; border-radius:3px 3px 0 0; background:color-mix(in oklab, var(--vurgu) 55%, var(--zemin)); }
+.saatlik-sutun[data-bos="1"] .saatlik-cubuk { background:var(--cizgi); }
+.saatlik-sutun[data-yogun="1"] .saatlik-cubuk { background:var(--vurgu); }
+.saatlik-sutun[data-secili="1"] .saatlik-cubuk { outline:2px solid var(--uyari); }
+.saatlik-eksen { display:grid; grid-template-columns:repeat(24, 1fr); gap:2px; margin-top:4px; font-size:clamp(13px, .8125rem, 4vw); color:var(--yazi-soluk); font-variant-numeric:tabular-nums; }
+.saatlik-eksen span { display:grid; justify-content:center; width:0; margin:auto; min-height:1.4em; white-space:nowrap; }
+.saatlik-eksen span[data-yogun="1"] { color:var(--vurgu-metin); font-weight:700; }
+.saatlik-eksen span[data-yogun="1"] + span[data-etiketli="1"], .saatlik-eksen span[data-etiketli="1"]:has(+ span[data-yogun="1"]) { color:transparent; }
+.saatlik-ayrinti { margin:8px 0; font-weight:600; }
+#arkaPlanAc { margin:10px 0; width:100%; }
+
+.bilgi-kart { margin:12px 0 18px; padding:18px; border-radius:var(--yuvarlak); background:var(--mola-3); color:var(--mola-yazi); cursor:pointer; }
+.bilgi-kart h3 { margin-bottom:6px; font:600 1.25rem/1.3 var(--basla); }
+.bilgi-kart .kaynak { margin-top:8px; color:var(--mola-soluk); }
+.bilgi-baska { display:flex; align-items:center; gap:6px; margin-top:12px; font-size:.9375rem; font-weight:600; }
+.bilgi-baska svg { width:18px; height:18px; }
+.bilgi-kart, .bilgi-oge, .rehber-govde, .alt-bilgi { user-select:text; -webkit-user-select:text; }
+#bilgilerIcerik { margin-top:12px; }
+.bilgi-bolum { border-top:1px solid var(--cizgi); }
+.bilgi-oge { padding:0 0 16px; }
+.bilgi-oge p { margin:3px 0 4px; }
+.bolum-not { margin-bottom:12px; color:var(--yazi-soluk); font-size:.9375rem; }
+.rehber-govde { padding-bottom:16px; overflow-wrap:anywhere; }
+.rehber-govde h2 { font-size:1.25rem; margin:22px 0 6px; }
+.rehber-govde h3 { margin:16px 0 4px; }
+.rehber-govde p, .rehber-govde li { margin-bottom:8px; }
+.rehber-govde ul, .rehber-govde ol { padding-left:20px; }
+.rehber-govde a { color:var(--vurgu-metin); }
+.rehber-govde table { display:block; overflow-x:auto; }
+.liste { display:grid; margin-top:4px; }
+.liste > * { display:flex; align-items:center; gap:12px; min-height:52px; padding:6px 2px; border:0; border-bottom:1px solid var(--cizgi); background:none; color:var(--yazi); text-align:left; text-decoration:none; cursor:pointer; }
+.liste svg { color:var(--vurgu-metin); }
+@media (hover:hover) { .liste > :hover, .diger-uyg a:hover, summary:hover { color:var(--vurgu-metin); } }
+table { width:100%; border-collapse:collapse; font-size:.9375rem; }
+th, td { padding:9px 8px 9px 0; border-bottom:1px solid var(--cizgi); text-align:left; vertical-align:top; }
+th, td.evet { font-weight:600; }
+td.evet { color:var(--vurgu-metin); }
+.karsilastirma .dugme { margin-top:6px; width:100%; }
+.liste + .katla { margin-top:0; border-top:0; }
+.diger-uyg { display:grid; }
+.diger-uyg a { display:grid; min-height:52px; align-content:center; padding:4px 0; color:var(--yazi); text-decoration:none; }
+.diger-uyg span { font-size:.875rem; color:var(--yazi-soluk); }
+#degisiklikListesi { padding-top:18px; border-top:1px solid var(--cizgi); scroll-margin-top:12px; }
+#degisiklikListesi h2 { font-size:1.25rem; }
+.degisiklik-kayit { margin-top:10px; }
+.degisiklik-kayit ul { padding-left:18px; margin-top:4px; }
+.degisiklik-kayit li { margin-bottom:4px; }
+.onemli-not { margin-top:6px; color:var(--uyari); font-weight:600; }
+.alt-bilgi { margin:22px 0 8px; }
+
+/* Rehber, guide ve gizlilik sayfaları da bu dosyayı kullanır. */
+.yazi, .metin { padding:18px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); overflow-wrap:break-word; }
+.yazi h1, .metin h1 { font-family:var(--basla); }
+
+/* ---------- 7. ÜSTE GELENLER ---------- */
+.haber { position:fixed; z-index:60; left:12px; right:12px; top:max(12px, env(safe-area-inset-top)); max-width:520px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:10px 6px 10px 16px; border-radius:var(--yuvarlak); background:var(--mola-4); color:var(--mola-yazi); opacity:0; transform:translateY(-12px); transition:opacity .18s, transform .18s; }
+.haber.gorunur, .haber.acik { opacity:1; transform:none; }
+.haber > div { flex:1; min-width:0; }
+.haber span { display:block; font-size:.875rem; }
+.haber .dugme { min-height:44px; background:var(--mola-yazi); border-color:var(--mola-yazi); color:var(--mola-2); }
+.uyari-balon { position:fixed; z-index:50; left:0; right:0; bottom:0; padding:20px 16px calc(20px + env(safe-area-inset-bottom)); background:var(--mola-2); color:var(--mola-yazi); border-radius:22px 22px 0 0; text-align:center; transform:translateY(100%); visibility:hidden; transition:transform .2s ease-out; }
+.uyari-balon.acik { transform:none; visibility:visible; }
+.uyari-balon b { display:block; font:600 1.25rem/1.35 var(--basla); }
+.uyari-balon .not-dugmeler { max-width:460px; margin:14px auto 0; display:grid; grid-template-columns:1.5fr 1fr; }
+.uyari-balon .dugme { min-height:52px; padding:8px 10px; }
+.uyari-balon .ana { background:var(--mola-yazi); border-color:var(--mola-yazi); color:var(--mola-2); }
+
+dialog { border:0; color:var(--yazi); background:var(--zemin); }
+dialog::backdrop { background:rgba(2, 14, 11, .62); }
+dialog[open] { animation:cik .18s ease-out; }
+@keyframes cik { from { opacity:0; transform:translateY(24px); } }
+.tabaka { width:100%; max-width:560px; max-height:88dvh; margin:auto auto 0; padding:20px 16px calc(20px + env(safe-area-inset-bottom)); border-radius:22px 22px 0 0; overflow-y:auto; }
+.tabaka-bas { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; }
+.tabaka > .tabaka-bas { flex-wrap:nowrap; }
+.tabaka > .dugme { width:100%; margin-top:14px; }
+.tabaka p { margin-top:6px; }
+.kip-dugmeler { display:grid; gap:8px; margin-top:14px; }
+.kip-sec, .sure-sec { display:grid; gap:1px; align-content:center; min-height:60px; padding:9px 16px; border:2px solid transparent; border-radius:14px; background:var(--kart); text-align:left; cursor:pointer; transition:transform .12s; }
+.kip-sec b, .sure-sec b { font-weight:600; font-size:1.0625rem; }
+.kip-sec span, .sure-sec span { font-size:.875rem; color:var(--yazi-soluk); }
+.kip-sec[aria-pressed="true"], .sure-sec[aria-pressed="true"] { border-color:var(--vurgu); background:var(--kart-2); }
+.kip-not { color:var(--uyari); font-weight:600; }
+.ios-adim { padding-left:20px; }
+.ios-adim li { margin:10px 0; }
+.ios-adim svg { vertical-align:-5px; color:var(--vurgu-metin); }
+kbd { display:inline-block; min-width:30px; padding:2px 8px; border:1px solid var(--cizgi); border-radius:6px; background:var(--kart); font:600 .875rem/1.5 inherit; text-align:center; }
+.kisayol-tablo { margin-top:8px; }
+.tabaka input { width:100%; margin-top:12px; }
+#sifreHata { min-height:1.4em; color:var(--mercan); font-weight:600; }
+.ortu { position:fixed; z-index:70; inset:0; display:grid; place-items:center; padding:24px; overflow:auto; background:var(--mola-3); color:var(--mola-yazi); text-align:center; }
+.ortu > div { max-width:420px; display:grid; gap:14px; }
+.ortu p { color:var(--mola-soluk); }
+.ortu .ana { background:var(--mola-yazi); border-color:var(--mola-yazi); color:var(--mola-2); }
+#engelEkran { z-index:75; }
+#baslamadiUyari { position:fixed; z-index:200; inset:0; display:grid; place-items:center; padding:24px; background:#062e26; color:#fff; }
+#baslamadiUyari > div { max-width:34rem; }
+#baslamadiUyari button { margin-top:12px; min-height:48px; padding:10px 18px; border:1px solid #fff; border-radius:14px; background:transparent; }
+
+/* ---------- 8. AYARLAR ---------- */
+.ayarlar { width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; }
+.ayarlar[open] { display:flex; flex-direction:column; }
+.ayarlar > .tabaka-bas { padding:max(10px, env(safe-area-inset-top)) 16px 8px; }
+.ayar-govde { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 16px 20px; }
+.ayar-alt { display:grid; grid-template-columns:1fr 1.6fr; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:var(--kart); }
+.grup { border-top:1px solid var(--cizgi); }
+.grup > summary { min-height:64px; padding:8px 0; flex-wrap:nowrap; }
+.grup > summary b { display:block; flex:none; width:100%; font-size:1.0625rem; }
+.grup > summary { display:grid; grid-template-columns:1fr auto; column-gap:12px; align-content:center; }
+.grup > summary small { grid-column:1; }
+.grup > summary::after { grid-area:1/2/3/3; align-self:center; }
+.grup small { display:block; font-size:.8125rem; font-weight:400; line-height:1.4; color:var(--yazi-soluk); }
+.grup[open] { padding-bottom:16px; }
+.satir { display:flex; align-items:center; justify-content:space-between; gap:8px 16px; min-height:56px; padding:6px 0; }
+.satir > label, .satir > .ad { flex:1 1 9rem; min-width:0; overflow-wrap:anywhere; }
+.satir > :not(label, .ad) { flex:0 1 auto; max-width:100%; }
+.satir.dik { display:block; }
+.satir.dik > * { display:block; margin-bottom:10px; }
+.satir.dik > .ikili { display:flex; }
+.satir.dik > .tema-seridi { display:grid; }
+.satir.dik > select { width:100%; max-width:none; }
+[autofocus] { outline:none; }
+.satir > label[for="ayHaftaSonu"] { flex-basis:6rem; }
+.kaydirici { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:0 12px; padding:8px 0 4px; }
+.kaydirici output { font-weight:600; font-variant-numeric:tabular-nums; }
+.kaydirici input, .kaydirici small { grid-column:1/-1; }
+input[type="range"] { -webkit-appearance:none; appearance:none; width:100%; height:44px; margin:0; background:transparent; cursor:pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height:6px; border-radius:3px; background:var(--cizgi); }
+input[type="range"]::-moz-range-track { height:6px; border-radius:3px; background:var(--cizgi); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; margin-top:-10px; border-radius:50%; background:var(--vurgu); border:0; }
+input[type="range"]::-moz-range-thumb { width:26px; height:26px; border-radius:50%; background:var(--vurgu); border:0; }
+.anahtar { -webkit-appearance:none; appearance:none; flex:none !important; position:relative; width:56px; height:44px; margin:0; background:none; cursor:pointer; }
+.anahtar::before { content:""; position:absolute; inset:7px 1px; border-radius:15px; background:var(--kart-2); border:2px solid var(--yazi-soluk); }
+.anahtar::after { content:""; position:absolute; top:13px; left:7px; width:18px; height:18px; border-radius:50%; background:var(--yazi-soluk); transition:transform .15s; }
+.anahtar:checked::before { background:var(--vurgu); border-color:var(--vurgu); }
+.anahtar:checked::after { transform:translateX(24px); background:var(--vurgu-yazi, #fff); }
+select, input[type="time"], input[type="search"], input[type="password"], input[type="text"] { min-height:46px; padding:6px 12px; border:1px solid var(--yazi-soluk); border-radius:12px; background:var(--kart); color:var(--yazi); }
+.satir select { max-width:52vw; }
+.satir input[type="password"] { width:9.5rem; }
+.satir.dik input[type="search"] { width:100%; }
+input[type="color"] { width:52px; height:46px; padding:4px; border:1px solid var(--yazi-soluk); border-radius:12px; background:var(--kart); cursor:pointer; }
+.hazir-sureler { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:4px 0 10px; }
+.sure-sec { padding:9px 12px; }
+.ozet-kart { margin:6px 0 10px; padding:12px 14px; border-radius:14px; background:var(--kart-2); font-size:.9375rem; }
+.uyari-notu { display:block; margin-top:4px; color:var(--uyari); font-weight:600; }
+.tema-seridi { display:grid; grid-template-columns:repeat(auto-fill, minmax(48px, 1fr)); gap:10px; margin-top:10px; }
+.tema-sec { position:relative; height:48px; border:1px solid var(--yazi-soluk); border-radius:14px; cursor:pointer; }
+.tema-sec i { position:absolute; top:50%; width:14px; height:14px; margin-top:-7px; border-radius:50%; }
+.nokta1 { left:calc(50% - 16px); }
+.nokta2 { left:calc(50% + 2px); }
+.tema-sec[aria-checked="true"] { outline:3px solid var(--vurgu); outline-offset:2px; }
+.sehir-secenek { display:block; width:100%; min-height:48px; padding:6px 2px; border:0; border-bottom:1px solid var(--cizgi); background:none; text-align:left; cursor:pointer; }
+.sehir-secenek span { display:block; font-size:.875rem; color:var(--yazi-soluk); }
+
+/* ---------- 9. MOLA EKRANI ---------- */
 .mola-ekran {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  /* GÜVENLİ ALAN. Çentikli telefonlarda başlık, alttaki gezinti
-     çubuğunun olduğu yerde ise kaynak satırı kesiliyordu. */
-  padding: calc(24px + env(safe-area-inset-top, 0px))
-           calc(24px + env(safe-area-inset-right, 0px))
-           calc(24px + env(safe-area-inset-bottom, 0px))
-           calc(24px + env(safe-area-inset-left, 0px));
-  text-align: center;
-  /* Gece mavisinden mora, oradan şafak tonuna — masaüstü sürümüyle
-     aynı gradyan. Siyah değil ama yine de koyu: göz dinlenecek.
-     Renkler temaya göre değişir, koyuluk hep aynı kalır. */
-  background:
-    radial-gradient(60% 45% at 50% 48%,
-      color-mix(in srgb, var(--vurgu) 14%, transparent), transparent 70%),
-    linear-gradient(170deg, var(--mola-1) 0%, var(--mola-2) 28%,
-      var(--mola-3) 55%, var(--mola-4) 80%, var(--mola-5) 100%);
-  /* backdrop-filter YOK: gradyan zaten tamamen opak (mola-1..5 hepsi
-     düz renk), altında görünecek bir şey olmadığı için bulanıklık
-     saf GPU israfıydı — üstelik 20 saniye boyunca her karede. */
-  color: var(--mola-yazi);
+  position:fixed; z-index:100; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:12px;
+  padding:max(28px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); overflow:hidden auto; overscroll-behavior:contain; text-align:center;
+  color:var(--mola-yazi); outline:none;
+  background:linear-gradient(rgba(0,0,0,var(--mola-karartma,.15)), rgba(0,0,0,var(--mola-karartma,.15))), linear-gradient(var(--mola-1), var(--mola-3));
+  opacity:0; visibility:hidden; transform:translateY(36px); transition:opacity .2s ease-out, transform .2s ease-out, visibility .2s;
+}
+.mola-ekran.acik { opacity:1; visibility:visible; transform:none; }
+.mola-ekran > :not(.mola-tepe) { position:relative; flex:none; }
+.mola-tepe { position:absolute; left:0; bottom:0; width:100%; height:34%; stroke:none; pointer-events:none; }
+.mola-tepe path { fill:var(--mola-4); opacity:.32; }
+.mola-tepe path + path { fill:var(--mola-2); opacity:.75; }
+.mola-yazi { max-width:34rem; }
+.mola-baslik { font:600 clamp(1.625rem, 6.6vw, 2.5rem)/1.2 var(--basla); text-wrap:balance; }
+.mola-alt { margin-top:8px; font-size:1.125rem; color:var(--mola-soluk); text-wrap:balance; }
+.nefes { position:relative; display:grid; place-items:center; width:min(60vw, 29dvh, 320px); aspect-ratio:1; }
+.nefes::before { content:""; position:absolute; inset:4%; border-radius:50%; background:var(--mola-4); opacity:.45; animation:nefesAl 10s ease-in-out infinite; }
+.mola-ekran:not(.acik) .nefes::before { animation:none; }
+@keyframes nefesAl { 0%, 100% { transform:scale(.8); } 50% { transform:scale(1); } }
+.nefes svg { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+.nefes .iz { stroke:color-mix(in srgb, var(--mola-yazi) 16%, transparent); stroke-width:5; }
+.nefes .dolu { stroke:var(--isik); stroke-width:6; }
+.egzersiz-tuval { position:relative; width:82%; height:82%; }
+.mola-ekran[data-icerik="sayac"] .nefes, .mola-ekran[data-icerik="nefes"] .egzersiz-tuval { display:none; }
+.mola-sayac { display:grid; }
+.mola-sayi { font-size:clamp(4.5rem, 15dvh, 9rem); font-weight:300; line-height:.95; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.mola-ekran[data-icerik="sayac"] .mola-sayi { font-size:clamp(7rem, 34dvh, 16rem); }
+.mola-sayi-alt { font-size:1.0625rem; color:var(--mola-soluk); }
+.mola-ekran.bitmek-uzere .mola-sayi { color:var(--isik); }
+.mola-dip { width:100%; max-width:34rem; display:grid; gap:12px; }
+.neden-kart { visibility:hidden; opacity:0; transition:opacity .2s; font-size:.9375rem; }
+.neden-kart.gorunur { visibility:visible; opacity:1; }
+.neden-kart h3 { font-size:1rem; font-weight:600; }
+/* Molada okumak amaç değil: telefonda üç satır; karta dokununca tamamı. */
+.neden-kart p { margin-top:2px; color:var(--mola-soluk); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; }
+.neden-kart .kaynak { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; line-clamp:1; overflow:hidden; }
+.neden-kart .kaynak { margin-top:3px; color:var(--mola-soluk); }
+.neden-kart.tam :is(p, .kaynak) { -webkit-line-clamp:none; line-clamp:none; }
+.mola-dugmeler { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; min-height:48px; }
+.mola-dugmeler .dugme { flex:1 1 9rem; max-width:20rem; background-color:color-mix(in srgb, var(--mola-1) 45%, transparent); touch-action:none; -webkit-touch-callout:none; }
+#molaErtele { flex-grow:.6; touch-action:manipulation; }
+.mola-ipucu { flex-basis:100%; font-size:.9375rem; }
 
-  /* KARARTMA ORTUSU. Gradyanin uzerine siyah bir katman biniyor;
-     yogunlugu `--mola-karartma` ayarindan geliyor. Renkleri tek tek
-     koyulastirmak 18 temada ayri ayri dogru gorunmeyi gerektirirdi. */
-  box-shadow: inset 0 0 0 100vmax
-    rgba(0, 0, 0, var(--mola-karartma, 0.15));
-
-  /* İçerik ekrana sığmazsa kaydırılabilsin.
-     "safe center": normal center, taşma olduğunda içeriği İKİ uçtan
-     birden kırpıyor — 1280x600 gibi kısa ekranlarda hem başlık hem
-     "atla" düğmesi görünmez oluyordu. safe center taşma varında
-     flex-start gibi davranır, hiçbir şey kaybolmaz. */
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  justify-content: safe center;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.45s ease, visibility 0.45s;
-}
-.mola-ekran.acik { opacity: 1; visibility: visible; }
-
-/* ICERIK SECIMI. Gizlenen oge `display:none` ile tumden cikiyor:
-   `visibility` biraksaydik ekran okuyucu yine okurdu. */
-.mola-ekran[data-icerik="sayac"] .nefes,
-.mola-ekran[data-icerik="sayac"] .egzersiz-tuval { display: none; }
-.mola-ekran[data-icerik="nefes"] .egzersiz-tuval { display: none; }
-
-/* Mola ekranindaki kaynak satirlari (karti disinda kalanlar da)
-   TEMANIN degil MOLA EKRANININ rengini kullanir: ekran her temada
-   koyu, tema rengi ise acik temalarda koyu olur ve kaybolur.
-   Asil kusur `.neden-kart .kaynak` kuralindaydi - asagida. */
-.mola-ekran .kaynak {
-  color: var(--mola-yazi);
-  opacity: 1;
-}
-
-.mola-baslik {
-  font-size: clamp(20px, 5vw, 28px);
-  font-weight: 700;
-  margin: 0;
-}
-.mola-alt {
-  margin: 0;
-  color: var(--mola-soluk);
-  font-size: clamp(14px, 3.6vw, 17px);
-  max-width: 30ch;
-  line-height: 1.5;
-}
-
-/* Nefes dairesi — 20 sn boyunca yavaşça büyüyüp küçülür */
-.nefes {
-  position: relative;
-  /* 30dvh de sınıra girdi: eskiden yalnızca genişliğe bakıyordu,
-     geniş ama kısa ekranlarda (1280x600) daire 220px kalıp
-     içeriği ekran dışına itiyordu. */
-  width: min(58vw, 30dvh, 220px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-}
-.nefes::before {
-  content: "";
-  position: absolute;
-  inset: -18%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(126, 224, 210, 0.34), rgba(255, 196, 107, 0.10) 55%, transparent 72%);
-  animation: nefesAl 10s ease-in-out infinite;
-}
-.nefes svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.nefes .iz   { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 6; }
-.nefes .dolu {
-  fill: none;
-  stroke: var(--mola);
-  stroke-width: 6;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 0.25s linear;
-}
-/* Egzersiz animasyonu halkanın içinde oynar */
-.egzersiz-tuval {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Geri sayım halkanın altında — merkez egzersize ait */
-.mola-sayac {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  margin-top: -6px;
-}
-.mola-sayi {
-  font-size: clamp(34px, 9vw, 50px);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-.mola-sayi-alt {
-  font-size: 0.75rem;
-  color: var(--mola-soluk);
-  letter-spacing: 1px;
-}
-
-@keyframes nefesAl {
-  0%, 100% { transform: scale(0.86); opacity: 0.75; }
-  50%      { transform: scale(1.06); opacity: 1; }
-}
-
-/* Molanın birkaç saniye sonrasında beliren "neden" kartı */
-.neden-kart {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-  padding: 16px 20px;
-  max-width: 560px;
-  width: 100%;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.neden-kart.gorunur { opacity: 1; transform: translateY(0); }
-.neden-kart h4 {
-  margin: 0 0 6px;
-  font-size: 0.875rem;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--mola);
-}
-.neden-kart p { margin: 0; font-size: 0.9375rem; line-height: 1.6; }
-/* KAYNAK SATIRI KARTIN KENDI YAZI RENGINDE.
-
-   `--mola-soluk` ile yaziliyordu ve kartin zemini uzerinde karsitlik
-   3,83-4,39 arasinda kaliyordu (esik 4,5) - on sekiz temanin sekizinde.
-   Ayni kartin BASLIGI ayni ekranda 13,5-15,5 aliyor, cunku o
-   `--mola-yazi` kullaniyor. Fark renkte, zeminde degil.
-
-   OLCUM YONTEMI (bu maddede uc kez yanlis olctum, yazIYORUM):
-   · Mola ekraninin zemini `rgba(0,0,0,0)`; gorunen renk bir
-     `radial-gradient`ten geliyor. Degiskenden olcen arac 1,5 gibi
-     tumden yanlis sayilar uretti.
-   · Ince yazida ekrandan piksel ornekleyince kenar yumusatmasi
-     olcumu asagi cekiyor.
-   · Dogrusu MELEZ: yazi rengi hesaplanan degerden, zemin ekrandan
-     (metin olmayan seritten) ornekleniyor. */
-.neden-kart .kaynak { color: var(--mola-yazi); }
-
-.mola-alt-sira { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; min-height: 44px; }
-.mola-ekran .dugme {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #eaf4ff;
-}
-.gizli { display: none !important; }
-
-/* ---------------- Ayarlar penceresi ---------------- */
-/* Ayar penceresi ekrandan uzun olabiliyor (temalar, hazır süreler,
-   kaydırıcılar, çalışma saatleri, şifre...). Gövde kaysın ama
-   Kaydet/Vazgeç HEP GÖRÜNSÜN — yoksa kullanıcı düğmeyi bulamıyor
-   ve "ayar kaydedilmiyor" sanıyor. */
-dialog.ayarlar {
-  border: 1px solid var(--cizgi);
-  background: var(--kart);
-  color: var(--yazi);
-  border-radius: 22px;
-  padding: 0;
-  width: min(460px, calc(100vw - 32px));
-  /* `visualViewport` varsa gerçek görünen alan; yoksa 88dvh.
-     Sebebi: `dvh` ekran klavyesini hesaba katmıyor. */
-  /* Değişken yalnızca DARALTIR; `88dvh` her zaman üst sınır.
-     Sebebi ölçüldü: değişken bayat kalınca pencere 420 px'lik
-     ekranda 715 px'te takıldı ve taştı — yani "düzeltme" tam
-     yardım etmesi gereken yerde zarar verdi. Bir değişkene
-     güvenmek yerine iki sınırın küçüğü alınıyor. */
-  max-height: min(var(--gorunur-yukseklik, 88dvh), 88dvh, 900px);
-  box-shadow: var(--golge);
-  flex-direction: column;
-  overflow: hidden;
-}
-dialog.ayarlar:not([open]) { display: none; }
-dialog.ayarlar[open] { display: flex; }
-dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(3px); }
-.ayar-govde {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  flex: 1;
-  min-height: 0;
-}
-.ayar-govde h2 { margin: 0; font-size: 1.125rem; }
-.satir { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.satir label { font-size: 0.875rem; }
-.satir small { display: block; color: var(--yazi-soluk); font-size: 0.75rem; margin-top: 2px; }
-.satir input[type="number"] {
-  width: 90px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--cizgi);
-  background: var(--zemin);
-  color: var(--yazi);
-  font: inherit;
-  text-align: center;
-}
-.satir select {
-  padding: 9px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--cizgi);
-  background: var(--zemin);
-  color: var(--yazi);
-  font: inherit;
-}
-.anahtar { position: relative; width: 50px; height: 28px; flex: none; }
-.anahtar input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.anahtar i {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: var(--cizgi);
-  transition: background 0.2s ease;
-}
-.anahtar i::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.2s ease;
-}
-.anahtar input:checked + i { background: var(--vurgu); }
-.anahtar input:checked + i::after { transform: translateX(22px); }
-.anahtar input:focus-visible + i { outline: 3px solid var(--vurgu); outline-offset: 2px; }
-
-/* ---------------- Kaydırıcılı süre ayarı ----------------
-   Sayı kutusuna elle yazmak telefonda zahmetli; kaydırıcıyla
-   parmakla ayarlanıyor ve değer anında yanında görünüyor. */
-.kaydirici { padding: 12px 0 4px; }
-/* KAYDIRICILAR 44 PX. Ekran nobetcisi olctu (03.09.2026): yeni eklenen
-   hedef kaydiricisi 129x32 idi, dokunma esiginin altinda - dort ekran
-   durumunda da. Kural tek kaydiriciya degil HEPSINE yaziliyor:
-   ayni esigi bir sonraki eklenen de gecsin. */
-.kaydirici input[type=range] { min-height: 44px; }
-/* SECIM KUTULARI DA 44 PX. Yeni eklenen hafta sonu secimi 43 px cikti -
-   bir piksel eksik de eksiktir. Kural tek kutuya degil ayarlar
-   penceresindeki HEPSINE yaziliyor. */
-.ayarlar select { min-height: 44px; }
-.kaydirici-ust {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-.kaydirici-ust label { font-size: 0.875rem; }
-.kaydirici-ust output {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--vurgu);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.kaydirici small { display: block; color: var(--yazi-soluk); font-size: 0.75rem; margin-top: 6px; }
-
-.kaydirici input[type="range"] {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  height: 44px;                 /* parmakla rahat tutulsun (dokunma hedefi) */
-  background: transparent;
-  margin: 0;
-  cursor: pointer;
-}
-.kaydirici input[type="range"]::-webkit-slider-runnable-track {
-  height: 8px;
-  border-radius: 999px;
-  background: var(--cizgi);
-}
-.kaydirici input[type="range"]::-moz-range-track {
-  height: 8px;
-  border-radius: 999px;
-  background: var(--cizgi);
-}
-.kaydirici input[type="range"]::-webkit-slider-thumb {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 26px;
-  height: 26px;
-  margin-top: -9px;   /* 8px iz ile 26px topu ortala */
-  border-radius: 50%;
-  background: var(--vurgu);
-  border: 3px solid var(--kart);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-.kaydirici input[type="range"]::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--vurgu);
-  border: 3px solid var(--kart);
-}
-.kaydirici input[type="range"]:focus-visible {
-  outline: 3px solid var(--vurgu);
-  outline-offset: 4px;
-  border-radius: 999px;
-}
-
-/* Seçilen sürelerin günlük karşılığı */
-.ozet-kart {
-  background: color-mix(in srgb, var(--vurgu) 12%, var(--kart-2));
-  border: 1px solid color-mix(in srgb, var(--vurgu) 30%, transparent);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin: 10px 0 4px;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-.ozet-kart b { color: var(--vurgu); font-variant-numeric: tabular-nums; }
-.ozet-kart .uyari-notu { color: var(--uyari); display: block; margin-top: 6px; font-size: 0.75rem; }
-
-.satir input[type="time"] {
-  padding: 9px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--cizgi);
-  background: var(--zemin);
-  color: var(--yazi);
-  font: inherit;
-  min-height: 44px;
-}
-
-/* ---------------- Hazır süre seçenekleri ----------------
-   Sayı kutusuna elle yazmak telefonda zahmetli. Sık kullanılan
-   dörtlüyü tek dokunuşla seçilebilir yapıyoruz. */
-.hazir-sureler {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
-.sure-sec {
-  appearance: none;
-  border: 1px solid var(--cizgi);
-  background: var(--kart-2);
-  color: var(--yazi);
-  font: inherit;
-  border-radius: 14px;
-  padding: 10px 12px;
-  cursor: pointer;
-  text-align: left;
-  min-height: 58px;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
-}
-.sure-sec:active { transform: scale(0.97); }
-.sure-sec b { display: block; font-size: 0.875rem; }
-.sure-sec span { display: block; font-size: 0.6875rem; color: var(--yazi-soluk); margin-top: 2px; }
-.sure-sec[aria-pressed="true"] {
-  border-color: var(--vurgu);
-  background: color-mix(in srgb, var(--vurgu) 16%, var(--kart-2));
-}
-.sure-sec[aria-pressed="true"] b::after { content: "  ✓"; color: var(--vurgu); }
-
-/* ---------------- Tema seçici (renk daireleri) ----------------
-   Açılır listede renkleri göremiyorsun; parmakla da zor. Bunun yerine
-   her temanın kendi renklerini gösteren dokunmatik daireler. */
-.tema-seridi {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 10px;
-}
-.tema-sec {
-  position: relative;
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  border-radius: 50%;
-  border: 2px solid var(--cizgi);
-  cursor: pointer;
-  overflow: hidden;
-  flex: none;
-  transition: transform 0.15s ease, border-color 0.2s ease;
-}
-.tema-sec:active { transform: scale(0.92); }
-.tema-sec[aria-checked="true"] {
-  border-color: var(--vurgu);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vurgu) 35%, transparent);
-}
-.tema-sec i {
-  position: absolute;
-  border-radius: 50%;
-}
-.tema-sec i.nokta1 { inset: 20% 42% 42% 20%; }
-.tema-sec i.nokta2 { inset: 46% 18% 20% 44%; }
-.tema-sec[aria-checked="true"]::after {
-  content: "✓";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-}
-
-.ayar-alt {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-  padding: 14px 22px;
-  border-top: 1px solid var(--cizgi);
-  background: var(--kart);
-  flex: none;                 /* kaymaz, hep altta durur */
-  padding-bottom: max(14px, env(safe-area-inset-bottom));
-}
-.ipucu {
-  font-size: 0.75rem;
-  color: var(--yazi-soluk);
-  line-height: 1.5;
-  background: var(--zemin);
-  border-radius: 12px;
-  padding: 10px 12px;
-}
-
-/* ---------------- Kurulum şeridi ----------------
-   Linke tıklayan kişi bunun kurulabilir bir uygulama olduğunu
-   bilmiyor. Tarayıcının kendi kurulum çubuğu telefonda çoğu
-   zaman görünmüyor, o yüzden kendi davetimizi gösteriyoruz. */
-.kurulum-serit {
-  width: 100%;
-  max-width: 720px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--yuvarlak);
-  background: linear-gradient(135deg,
-    color-mix(in srgb, var(--vurgu) 20%, var(--kart)),
-    var(--kart));
-  border: 1px solid color-mix(in srgb, var(--vurgu) 45%, transparent);
-  box-shadow: var(--golge);
-  animation: seritGir 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-}
-@keyframes seritGir {
-  from { opacity: 0; transform: translateY(-10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.kurulum-ikon { width: 40px; height: 40px; border-radius: 10px; flex: none; }
-.kurulum-yazi { flex: 1; min-width: 0; }
-.kurulum-yazi b { display: block; font-size: 0.875rem; }
-.kurulum-yazi span { display: block; font-size: 0.75rem; color: var(--yazi-soluk); margin-top: 2px; }
-.kurulum-kapat {
-  appearance: none;
-  background: transparent;
-  border: 0;
-  color: var(--yazi-soluk);
-  font-size: 1rem;
-  cursor: pointer;
-  padding: 8px;
-  /* 36x36 idi ve gozle fark edilmiyordu (serit icinde duruyor).
-     Parmakla vurulacak her sey en az 44x44 - WCAG 2.5.8. */
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 50%;
-  flex: none;
-}
-@media (hover: hover) { .kurulum-kapat:hover { background: var(--kart-2); color: var(--yazi); } }
-
-.ios-adim { margin: 0; padding-left: 22px; font-size: 0.875rem; line-height: 1.9; }
-.ios-adim li { margin-bottom: 6px; }
-.ios-simge { font-size: 0.9375rem; }
-
-@media (max-width: 420px) {
-  .kurulum-yazi span { display: none; }   /* dar ekranda tek satır kalsın */
-}
-
-/* ---------------- Reklam alanı ----------------
-   Sadece ana ekranda. Mola ekranında reklam YOK — orada amaç
-   gözünü ekrandan ayırman. Kutu, içerikten net ayrılsın diye
-   soluk ve etiketli; kullanıcı neye baktığını bilsin. */
-.reklam-alani {
-  width: 100%;
-  max-width: 720px;
-  min-height: 90px;
-  border: 1px dashed var(--cizgi);
-  border-radius: var(--yuvarlak);
-  padding: 10px 12px 12px;
-  background: color-mix(in srgb, var(--kart) 55%, transparent);
-  position: relative;
-  overflow: hidden;
-}
-.reklam-etiket {
-  display: block;
-  font-size: 0.625rem;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--yazi-soluk);
-  /* opacity KALDIRILDI — cift soldurma; olculdu 3,35 (esik 4,5). */
-  margin-bottom: 6px;
-}
-.reklam-alani ins { max-width: 100%; }
-
-/* Önizleme kutusu — gerçek reklam değil, yerleşimi göstermek için */
-.reklam-sahte {
-  display: grid;
-  place-items: center;
-  min-height: 90px;
-  border-radius: 12px;
-  background: repeating-linear-gradient(
-    45deg,
-    color-mix(in srgb, var(--cizgi) 35%, transparent) 0 10px,
-    transparent 10px 20px);
-  border: 1px dashed var(--cizgi);
-}
-.reklam-sahte-ic { text-align: center; padding: 12px; }
-.reklam-sahte-ic b { display: block; font-size: 0.875rem; color: var(--yazi); }
-.reklam-sahte-ic span { display: block; font-size: 0.75rem; color: var(--yazi-soluk); margin-top: 3px; }
-.reklam-sahte-ic small { display: block; font-size: 0.6875rem; color: var(--yazi-soluk); margin-top: 6px; opacity: .8; }
-
-/* ---------------- Alt bilgi ---------------- */
-.alt-bilgi {
-  font-size: 0.75rem;
-  color: var(--yazi-soluk);
-  text-align: center;
-  max-width: 620px;
-  line-height: 1.6;
-}
-/* BAGLANTI RENGI VURGUDAN TURETILIYOR AMA YAZIYA DOGRU CEKILIYOR.
-
-   Duz `var(--vurgu)` olculdu: 3,23 (esik 4,5) -- on yedi temanin
-   bircogunda vurgu, zemine gore yeterince ayrilmiyor. Vurguyu tumden
-   birakmak baglantilarin kimligini siler; `color-mix` hue'yu koruyup
-   yaziya dogru cekiyor, yani her temada zeminden uzaklasiyor. Oran
-   olculerek secildi, tahminle degil. */
-.alt-bilgi a { color: var(--vurgu-metin); }
-
-/* ---------------- Erişilebilirlik ---------------- */
-/* Hareket hassasiyeti olan kullanıcılar için tüm animasyonları kes */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-  .nefes::before { transform: scale(1); opacity: 0.9; }
-}
-
-/* Yazı seçimi gereken yerlerde geri aç — bilgi kartını kopyalamak isteyebilir */
-.bilgi-kart, .neden-kart, .alt-bilgi, .ozet-kart, .ipucu {
-  -webkit-user-select: text;
-  user-select: text;
-}
-
-/* Uygulama olarak açıldığında (tarayıcı çubuğu yokken) üstte biraz nefes */
-@media (display-mode: standalone) {
-  body { padding-top: max(24px, env(safe-area-inset-top)); }
-}
-
-/* Ekran okuyucuya okunur ama görünmez */
-.gizli-metin {
-  position: absolute;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* ---------------- Geniş ekran ---------------- */
-/* GENIS PENCEREDE GENISLIGI KULLAN.
-
-   KULLANICI (07.09.2026), yerelden acilan uygulama penceresi icin:
-   "o guzel gozukmuyor".
-
-   OLCULDU: `.bat` pencereyi 900x780 aciyor, icerik 720 pikselde
-   kaliyor -- 180 piksel bos kenar, ve sayfa 2269 piksel uzunlugunda.
-   Telefon icin dogru olan dar sutun, masaustu penceresinde bosluga
-   bakmak ve bosuna kaydirmak demek.
-
-   Kartlarin GENISLIGI tek yerden geliyor ki biri buyurken oteki
-   geride kalmasin (bu depoda bilinen sinif). Dar ekranda hicbir sey
-   degismiyor: kural yalniz 900 pikselin ustunde acilir. */
+/* ---------- 10. BİLGİSAYAR ---------- */
 @media (min-width: 900px) {
-  .ust, .sayac-kart, .istatistik, .hafta-kart, .bilgi-kart, .kutu,
-  .kurulum-serit, .durum-notu, .kip-dugmeler {
-    max-width: 860px;
-  }
+  .gezin { top:0; right:auto; width:104px; padding:24px 0 16px; grid-template-columns:1fr; grid-template-rows:auto 1fr; }
+  .gezin-sekme { grid-template-columns:1fr; gap:6px; align-content:start; }
+  .gezin > .sekme { align-self:end; }
+  .sekme { min-height:76px; width:100%; font-size:.875rem; }
+  .sekme.secili { background:var(--mola-3); }
+  .govde { margin-left:104px; padding-bottom:0; }
+  .ust { padding:18px 32px 0; }
+  .marka { font-size:1.375rem; }
+  .gok { gap:14px; padding-top:0; }
+  .kip-ac { margin-top:-44px; }
+  .ufuk { padding-bottom:56px; }
+  .yay { width:min(62vw, 84dvh, 720px); }
+  .yay .iz { stroke-width:3; } .yay .dolu { stroke-width:4.5; }
+  .sure { font-size:clamp(6.5rem, 19.5dvh, 11rem); }
+  .durum-yazi { font-size:1.25rem; }
+  .sure-ic { padding-bottom:84px; }
+  .tepeler { height:150px; }
+  .yer { padding:6px 40px 30px; display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:56px; align-items:center; }
+  .eylem { grid-template-columns:1.3fr 1fr auto; max-width:none; margin:0; width:100%; order:1; }
+  .eylem .ana { grid-column:auto; }
+  .eylem .kare { width:60px; }
+  .yer .bugun { max-width:none; margin:0; width:100%; order:2; }
+  .sayfa { padding:26px 40px 44px; margin:0; max-width:1240px; }
+  .sutunlar { display:grid; grid-template-columns:1.15fr 1fr; gap:64px; align-items:start; }
+  .sutunlar > section { min-width:0; }
+  .sutunlar > section + section { margin-top:0; }
+  .hafta-grafik { --cubuk:190px; }
+  .olculer { grid-template-columns:repeat(4, 1fr); }
+  .saatlik-grafik { height:170px; }
+  .tabaka { margin:auto; border-radius:22px; padding:26px 28px; }
+  .kip-dugmeler { grid-template-columns:1fr 1fr; }
+  .uyari-balon { left:auto; right:32px; bottom:32px; width:420px; padding:22px; border-radius:22px; transform:translateY(24px); opacity:0; transition:transform .2s ease-out, opacity .2s; }
+  .uyari-balon.acik { opacity:1; }
+  .ayarlar { width:min(1080px, 92vw); height:min(820px, 92dvh); margin:auto; border-radius:22px; }
+  .ayarlar > .tabaka-bas { padding:20px 32px 10px; }
+  .ayar-govde { padding:0 32px 24px; }
+  .ayar-gruplar { columns:2; column-gap:48px; }
+  .grup { break-inside:avoid; }
+  .ayar-alt { grid-template-columns:auto auto; justify-content:end; padding:14px 32px; }
+  .ayar-alt .dugme { min-width:150px; }
+  .satir select { max-width:16rem; }
+  .mola-ekran { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto; align-content:center; column-gap:7vw; row-gap:22px; padding:40px 8vw; text-align:left; }
+  .mola-ekran > .nefes { grid-area:1/1/4/2; justify-self:end; width:min(36vw, 66dvh, 520px); }
+  .mola-yazi, .mola-sayac, .mola-dip { grid-column:2; }
+  .mola-sayac { display:flex; align-items:baseline; gap:14px; }
+  .mola-sayi { font-size:clamp(6rem, 22dvh, 11rem); }
+  .neden-kart :is(p, .kaynak) { -webkit-line-clamp:none; line-clamp:none; }
+  .mola-dugmeler { justify-content:flex-start; }
+  .mola-ekran[data-icerik="sayac"] { grid-template-columns:minmax(0, 40rem); justify-content:center; text-align:center; }
+  .mola-ekran[data-icerik="sayac"] > :not(.mola-tepe) { grid-column:1; }
+  .mola-ekran[data-icerik="sayac"] :is(.mola-sayac, .mola-dugmeler) { justify-content:center; }
 }
+/* Not açıkken yay küçülür; ekran yine tek sayfada kalsın. */
+@media (max-width: 899px) {
+  .gok:has(.notlar > .durum-notu:not([hidden])) .yay { width:min(76%, 340px); }
+  .gok:has(.notlar > .durum-notu:not([hidden])) .sure { font-size:min(18vw, 5rem); }
+  .gok:has(.notlar > .durum-notu:not([hidden])) .sure-ic { padding-bottom:34px; }
+}
+/* Yan çevrilmiş telefon: yay ile düğmeler yan yana. */
+@media (max-height: 480px) and (min-width: 560px) and (max-width: 899px) {
+  #sekmeSayac { flex-direction:row; }
+  .gok { flex:1.2; } .yer { flex:1; display:grid; align-content:center; }
+  .yay { width:min(80%, 280px); } .sure { font-size:3.5rem; } .tepeler { height:60px; }
+  .mola-ekran { display:grid; grid-template-columns:auto 1fr; align-content:center; gap:8px 28px; padding:14px 24px; text-align:left; }
+  .mola-ekran > .nefes { grid-area:1/1/4/2; width:min(32vw, 62dvh); }
+  .mola-yazi, .mola-sayac, .mola-dip { grid-column:2; min-width:0; }
+  .mola-sayac { display:flex; align-items:baseline; gap:10px; } .mola-sayi { font-size:3.5rem; }
+  .mola-baslik { font-size:1.5rem; } .mola-alt { font-size:1rem; }
+  .neden-kart:not(.tam) p { -webkit-line-clamp:2; line-clamp:2; }
+  .mola-ekran[data-icerik="sayac"] { grid-template-columns:1fr; text-align:center; }
+  .mola-ekran[data-icerik="sayac"] > :not(.mola-tepe) { grid-column:1; }
+  .mola-ekran[data-icerik="sayac"] .mola-sayac { justify-content:center; } .mola-ekran[data-icerik="sayac"] .mola-sayi { font-size:6rem; }
+}
+@media (max-height: 640px) and (max-width: 899px) { .durum-yazi { font-size:1rem; } .ufuk { padding-bottom:20px; } .tepeler { height:66px; } .nefes { width:min(54vw, 28dvh); } }
 
-@media (min-width: 780px) {
-  body { padding-top: 34px; gap: 20px; }
-  .sayac-kart { flex-direction: row; padding: 30px 34px; gap: 34px; }
-  .halka-kutu { width: 240px; flex: none; }
-  .sayac-sag { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; text-align: left; flex: 1; }
-  .sayac-sag .dugme-sirasi { justify-content: flex-start; }
-}
-@media (max-width: 779px) {
-  .sayac-sag { display: flex; flex-direction: column; gap: 14px; align-items: center; width: 100%; }
-}
-
-/* ---- Ayarlardaki şehir arama sonuçları ---- */
-.sehir-sonuc { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-.sehir-sonuc:empty { margin-top: 0; }
-.sehir-secenek {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-  width: 100%; min-height: 44px; padding: 8px 12px;
-  border: 1px solid var(--cizgi); border-radius: 12px;
-  background: var(--zemin); color: var(--yazi);
-  font: inherit; text-align: left; cursor: pointer;
-}
-.sehir-secenek:focus-visible { border-color: var(--vurgu); }
-@media (hover: hover) { .sehir-secenek:hover { border-color: var(--vurgu); } }
-.sehir-secenek b { font-size: 0.875rem; }
-.sehir-secenek span { font-size: 0.75rem; color: var(--yazi-soluk); }
-
-/* ---- Mola kartı: türüne göre farklı vurgu ----
-   Aynı kutu her molada farklı içerik gösteriyor (göz bilgisi, hava,
-   kişisel özet, ipucu, hava kalitesi). Sol kenardaki renk şeridi
-   "bu sefer başka bir şey" sinyalini okumadan verir. */
-.neden-kart { border-left: 3px solid transparent; transition: border-color .4s ease; }
-.neden-kart[data-tur="bilgi"]  { border-left-color: rgba(255,255,255,0.45); }
-.neden-kart[data-tur="hava"]   { border-left-color: #7fd4ff; }
-.neden-kart[data-tur="kalite"] { border-left-color: #9ae6a0; }
-.neden-kart[data-tur="ozet"]   { border-left-color: #ffd479; }
-.neden-kart[data-tur="ipucu"]  { border-left-color: #d2a8ff; }
-
-/* ---- Mola bitişi kartı ----
-   Mola biter bitmez belirir, 14 saniye sonra kendiliğinden solar.
-   Yapılan işi görünür kılmak için: "bugün 7. molan" demek,
-   sayacın sıfırlanmasından çok daha somut. */
-.bitis-kart {
-  display: flex; align-items: center; gap: 12px;
-  margin: 0 0 14px; padding: 12px 14px;
-  border: 1px solid var(--cizgi); border-left: 3px solid var(--vurgu);
-  border-radius: 14px; background: var(--kart);
-  opacity: 0; transform: translateY(-6px);
-  transition: opacity .35s ease, transform .35s ease;
-}
-.bitis-kart[hidden] { display: none; }
-.bitis-kart.gorunur { opacity: 1; transform: translateY(0); }
-.bitis-tik {
-  flex: none; width: 34px; height: 34px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  background: color-mix(in srgb, var(--vurgu) 22%, transparent);
-  color: var(--vurgu);
-}
-.bitis-yazi { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.bitis-yazi b { font-size: 0.9375rem; }
-.bitis-yazi span { font-size: 0.8125rem; color: var(--yazi-soluk); }
-.bitis-kapat {
-  margin-left: auto; flex: none;
-  width: 44px; height: 44px; border: 0; border-radius: 12px;
-  background: transparent; color: var(--yazi-soluk);
-  font-size: 1.375rem; line-height: 1; cursor: pointer;
-}
-.bitis-kapat:focus-visible { color: var(--yazi); }
-@media (hover: hover) { .bitis-kapat:hover { color: var(--yazi); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .bitis-kart { transition: none; }
-}
-
-/* Ortalama BUYUK. Kullanicinin gosterdigi ekranda en dikkat cekici
-   sey buyuk puntolu tek sayiydi. Yeni kutu EKLENMEDI - ayni bilgi
-   kucuk satirdan buraya tasindi; ikisinde birden yazmak tekrar olurdu. */
-.hafta-buyuk {
-  margin: 6px 0 10px;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-.hafta-buyuk b {
-  font-size: 1.75rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;   /* rakamlar zipl amasin */
-  color: var(--vurgu);
-}
-.hafta-buyuk span {
-  font-size: 0.8125rem;
-  color: var(--yazi-soluk);
-}
-
-/* Kendi vurgu rengi secimi. Renk kutusu dokunma esigini gecsin. */
-.vurgu-secim { display: flex; align-items: center; gap: 8px; }
-.vurgu-secim input[type=color] {
-  width: 52px; min-height: 44px;
-  border: 1px solid var(--cizgi); border-radius: 10px;
-  background: none; cursor: pointer; padding: 2px;
-}
-
-/* ===== HAREKET — BUGUN EKLENEN OGELER =====================
-   Dort kural, hepsi zorunlu:
-   1. VARSAYILAN HAL DAIMA GORUNUR. Butun hareket asagidaki medya
-      sorgusunun ICINDE; sorgu tutmazsa tek piksel oynamaz ve cubuklar,
-      etiketler, seviye cubugu oldugu gibi durur. Animasyona guvenip
-      `opacity:0` ile baslamak, animasyon kosmazsa BOS EKRAN birakir -
-      ustelik hicbir hata gorunmez.
-   2. `prefers-reduced-motion` bir zevk degil ERISILEBILIRLIK ayari:
-      vestibuler rahatsizligi olanda kayan arayuz bas donmesi yapar.
-      Bu bir GOZ SAGLIGI uygulamasi; burada ozellikle onemli.
-   3. Hareket RENK ya da ANLAM tasimiyor. Saatlik cubugun yuksekligi
-      zaten `title` ve ekran okuyucu metniyle de veriliyor.
-   4. Sureler kisa (<=.45s) ve gecikmeler <=.20s: veri ekrani her
-      cizimde yeniden kosuyor, uzun animasyon burada yorucu olur.
-   ========================================================= */
-@media (prefers-reduced-motion: no-preference) {
-  /* Saatlik cubuklar asagidan buyusun. `transform` kullaniliyor
-     (yukseklik degil): yukseklik animasyonu her karede yeniden
-     yerlesim yaptirir, telefonda takilir. */
-  @keyframes cubukBuyu { from { transform: scaleY(.06); } to { transform: scaleY(1); } }
-  .saatlik-cubuk {
-    transform-origin: bottom;
-    animation: cubukBuyu .45s cubic-bezier(.2,.9,.3,1) both;
-    /* Izgara artik yeniden kurulmuyor, yukseklik yerinde degisiyor;
-       gecis olmasa sayi her degistiginde sicrardi. */
-    transition: height .35s cubic-bezier(.2,.9,.3,1);
-  }
-  .saatlik-sutun:nth-child(6n+2) .saatlik-cubuk { animation-delay: .04s; }
-  .saatlik-sutun:nth-child(6n+3) .saatlik-cubuk { animation-delay: .08s; }
-  .saatlik-sutun:nth-child(6n+4) .saatlik-cubuk { animation-delay: .12s; }
-  .saatlik-sutun:nth-child(6n+5) .saatlik-cubuk { animation-delay: .16s; }
-  .saatlik-sutun:nth-child(6n)   .saatlik-cubuk { animation-delay: .20s; }
-
-  /* Seviye cubugu doldugunu gostersin. Genislik JS'ten geliyor;
-     burada yalnizca ona GIDIS yumusuyor. */
-  .seviye-cubuk { transition: width .5s cubic-bezier(.2,.9,.3,1); }
-
-  /* Etiketler sirayla belirsin. Opaklik .001'den - tam gorunmezlik
-     hic olmuyor, ki animasyon yarida kalsa bile metin okunabilir. */
-  @keyframes etiketGel { from { opacity:.001; transform: translateY(4px); } to { opacity:1; transform:none; } }
-  .etiket { animation: etiketGel .3s ease both; }
-  .etiket:nth-child(2) { animation-delay: .05s; }
-  .etiket:nth-child(3) { animation-delay: .10s; }
-  .etiket:nth-child(4) { animation-delay: .15s; }
-
-  /* Seviye karti dokunulabilir degil; yalnizca ilk gelisinde
-     yumusakca otursun. */
-  @keyframes kartGel { from { opacity:.001; transform: translateY(6px); } to { opacity:1; transform:none; } }
-  .seviye-kart { animation: kartGel .34s ease both; }
-}
-
-/* ALISKANLIK ETIKETLERI. Anlam RENKTE degil METINDE - uyarici etiket
-   de ayni bicimde, yalniz yazisi farkli. Renk koru kullanici ayni
-   bilgiyi aliyor. */
-.etiketler { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 2px; }
-.etiket {
-  padding: 5px 10px;
-  border: 1px solid var(--cizgi);
-  border-radius: 999px;
-  font-size: .75rem;
-  color: var(--yazi-soluk);
-  background: var(--kart, transparent);
-}
-
-/* SEVIYE KARTI. Ilerleme hem cubukla hem YAZIYLA veriliyor - cubugu
-   goremeyen ya da rengi ayirt edemeyen kullanici ayni bilgiyi alsin. */
-.seviye-kart {
-  margin: 18px 0 6px;
-  padding: 12px 14px;
-  border: 1px solid var(--cizgi);
-  border-radius: 14px;
-  background: var(--kart, transparent);
-}
-.seviye-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.seviye-ust b { font-size: 1.0625rem; }
-.seviye-ust span { font-size: .8125rem; color: var(--yazi-soluk); font-variant-numeric: tabular-nums; }
-.seviye-yol {
-  margin: 8px 0 6px;
-  height: 8px;
-  border-radius: 6px;
-  background: var(--cizgi);
-  overflow: hidden;
-}
-.seviye-cubuk { height: 100%; width: 0; background: var(--vurgu); border-radius: 6px; }
-.seviye-kart small { font-size: .75rem; color: var(--yazi-soluk); }
-
-.rapor-kart {
-  background: var(--kart);
-  border: 1px solid var(--cizgi);
-  border-radius: 18px;
-  padding: 18px 16px 16px;
-  margin: 12px 0;
-}
-.rapor-baslik { margin: 0; font-size: 1.15rem; }
-.rapor-alt { margin: 2px 0 14px; font-size: .8125rem; color: var(--yazi-soluk); }
-.rapor-buyuk { display: flex; align-items: baseline; gap: 8px; }
-.rapor-buyuk b { font-size: 2.6rem; line-height: 1; color: var(--vurgu); }
-.rapor-buyuk span { font-size: .9375rem; color: var(--yazi-soluk); }
-.rapor-fark { margin: 8px 0 0; font-size: .875rem; }
-/* HAYALET DEGISKEN KALDIRILDI. `--basari` hicbir temada tanimli
-   degil; uygulanan renk HER ZAMAN yedekti, yani `var(--vurgu)`.
-   Tanimsiz bir degiskeni birakmak "bir basari rengimiz var" izlenimi
-   verir ve bir sonraki kisi onu aramaya cikar. Palette boyle bir renk
-   YOK; olan neyse o yaziliyor. */
-.rapor-fark[data-yon="artis"] { color: var(--vurgu); }
-.rapor-kutucuklar {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin: 16px 0 4px;
-}
-/* Gun satirlari: cubuk GENISLIKLE, sayi da YAZIYLA veriliyor -
-   bilgi yalniz renkte ya da yalniz uzunlukta durmasin. */
-.rapor-gunler { margin: 14px 0 4px; }
-.rapor-gun {
-  display: grid;
-  grid-template-columns: 3.2rem 1fr 2.6rem;
-  align-items: center;
-  gap: 8px;
-  padding: 3px 0;
-  font-size: .8125rem;
-}
-.rapor-gun .ad { color: var(--yazi-soluk); }
-.rapor-gun .yol {
-  height: 8px;
-  border-radius: 999px;
-  background: var(--cizgi);
-  overflow: hidden;
-}
-.rapor-gun .dolgu {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--vurgu);
-  min-width: 2px;
-}
-.rapor-gun .sayi { text-align: right; font-variant-numeric: tabular-nums; }
-.rapor-gun[data-bugun="1"] .ad { color: var(--yazi); font-weight: 600; }
-/* Veri OLMAYAN gun: sifir mola DEGIL, kayit yok. Ikisi ayni
-   gorunurse rapor kullaniciya yalan soyler. */
-.rapor-gun[data-veri="yok"] { opacity: .55; }
-.rapor-gun[data-veri="yok"] .dolgu { display: none; }
-.rapor-cumle { margin: 12px 0 0; font-size: .875rem; line-height: 1.5; }
-.rapor-yetersiz {
-  margin: 12px 0 0;
-  font-size: .875rem;
-  line-height: 1.5;
-  color: var(--yazi-soluk);
-}
-.rapor-not { margin: 10px 0 0; font-size: .8125rem; color: var(--yazi-soluk); }
-#raporPaylas { margin-top: 14px; width: 100%; }
-
-.kip-not {
-  margin: 6px 2px 0;
-  font-size: .8125rem;
-  line-height: 1.45;
-  color: var(--yazi-soluk);
-}
-
-.saatlik-amac {
-  margin: 0 0 8px;
-  font-size: .8125rem;
-  line-height: 1.45;
-  color: var(--yazi-soluk);
-}
-/* Olcek yazisi: en yuksek cubugun kac oldugunu SOYLUYOR. Cubuklar en
-   buyuge gore olceklendigi icin, olcek yazilmazsa 23 saniyelik bir gun
-   23 saatlik bir gunle AYNI gorunur. */
-.saatlik-olcek {
-  display: flex;
-  justify-content: space-between;
-  font-size: .6875rem;
-  color: var(--yazi-soluk);
-  margin: 0 0 2px;
-}
-
-.saatlik-gezgin {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 2px 0 8px;
-}
-.saatlik-gezgin b { font-size: .875rem; min-width: 9.5rem; text-align: center; }
-.gezgin-ok {
-  /* `width` VE `flex-shrink:0` SART, `min-width` YETMEZ.
-
-     Ustteki `#sekmeSayac *, #sekmeBilgiler * { min-width: 0 }` kurali
-     (eski bir tasma duzeltmesi) ID ozgullugu tasiyor ve bu iki panelin
-     ICINDEKI HER `min-width` dokunma hedefini eziyor. Olculdu: ok
-     dugmesi 20x44 cikti - yuksekligi tuttu, genisligi tutmadi ve
-     `ekran_denetle` on iki bulguyla yakaladi.
-
-     Ayni ders dosyanin 367. satirinda `.dugme.yuvarlak` icin zaten
-     yaziliymis; orada `width: 44px` de var, o yuzden o dugme kurtuluyor.
-     WCAG 2.5.8 alt siniri 44x44. */
-  width: 44px; flex: 0 0 44px;
-  padding: 0;
-  min-width: 44px; min-height: 44px;      /* dokunma esigi */
-  border: 1px solid var(--cizgi);
-  border-radius: 12px;
-  background: var(--kart);
-  color: var(--yazi);
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-.gezgin-ok[disabled] { opacity: .4; cursor: default; }
-
-/* Cubuk ustu deger. Yalniz en yogun uc saatte yaziliyor: 390 pikselde
-   24 etiket yan yana sigmaz ve okunmayan etiket, olmayan etiketten
-   kotudur. */
-.saatlik-deger {
-  font-size: .5625rem;
-  color: var(--yazi-soluk);
-  text-align: center;
-  line-height: 1;
-  margin-bottom: 2px;
-  white-space: nowrap;
-}
-
-.saatlik-ayrinti {
-  margin: 6px 2px 0;
-  padding: 8px 10px;
-  border: 1px solid var(--cizgi);
-  border-radius: 10px;
-  /* `--kart2` DEGIL `--kart-2`. Butun temalar `--kart-2` tanimliyor
-     (stil.css:59, 67, 75, 84...); buradaki tiresiz yazim hicbir yerde
-     yok, yani kural sessizce yedege dusuyor ve bu oge KART ile AYNI
-     zemini aliyordu -- ayirt edilsin diye konan ikinci ton hic
-     uygulanmiyordu. Tek harflik fark, gozle bulunmasi en zor kusur
-     turu; nobetci buldu. */
-  background: var(--kart-2, var(--kart));
-  font-size: .8125rem;
-  line-height: 1.5;
-}
-.saatlik-sutun { cursor: pointer; }
-.saatlik-sutun:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
-.saatlik-sutun[data-secili="1"] .saatlik-cubuk { outline: 2px solid var(--vurgu); }
-/* Olculemeyen sure, cubugun ustunde soluk bir golge olarak duruyor:
-   "burada bir sey vardi ama olcemedik" demenin gorsel hali. */
-.saatlik-olculemeyen {
-  background: repeating-linear-gradient(
-    45deg, var(--cizgi), var(--cizgi) 2px, transparent 2px, transparent 5px);
-  border-radius: 3px 3px 0 0;
-}
-
-/* SAATLIK GRAFIK — 24 cubuk. Telefonda 24 etiket sigmaz, o yuzden
-   yalniz 0/6/12/18 yaziliyor; oteki saatler `title` ve ekran okuyucu
-   metniyle veriliyor. Sayi RENKLE degil YAZIYLA da soyleniyor. */
-.saatlik-baslik { margin: 18px 0 2px; font-size: 1rem; }
-.saatlik-alt { margin: 0 0 10px; font-size: .8125rem; color: var(--yazi-soluk); }
-.saatlik-grafik {
-  display: grid;
-  grid-template-columns: repeat(24, 1fr);
-  align-items: end;
-  gap: 2px;
-  height: 96px;
-}
-.saatlik-sutun { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
-.saatlik-cubuk {
-  background: var(--vurgu);
-  border-radius: 3px 3px 0 0;
-  min-height: 3px;              /* sifir bile olsa izgara bozulmasin */
-  opacity: .92;
-}
-/* BOS SAAT: eskiden kil gibi bir cizgiydi ve grafik "bozuk" duruyordu.
-   Artik acikca bir TABAN CIZGISI - "o saatte veri yok" okunuyor. */
-.saatlik-sutun[data-bos="1"] .saatlik-cubuk {
-  background: var(--cizgi);
-  opacity: .45;
-  border-radius: 2px;
-}
-/* En yogun saat: ustteki yazinin grafikteki karsiligi. Renk TEK BASINA
-   anlam tasimiyor - ayni bilgi yaziyla da veriliyor. */
-.saatlik-sutun[data-yogun="1"] .saatlik-cubuk {
-  opacity: 1;
-  box-shadow: 0 0 0 1px var(--vurgu);
-}
-/* Grafigin oturdugu zemin cizgisi: cubuklar havada durmasin. */
-.saatlik-grafik { border-bottom: 1px solid var(--cizgi); padding-bottom: 1px; }
-.saatlik-eksen {
-  display: grid;
-  grid-template-columns: repeat(24, 1fr);
-  gap: 2px;
-  margin-top: 4px;
-  font-size: .6875rem;
-  /* SOLUK DEGIL. Kullanici "surdaki saatleri belirginlestir" dedi;
-     saat etiketi grafigin susu degil, okunmasini saglayan sey. */
-  color: var(--yazi);
-  font-variant-numeric: tabular-nums;
-}
-.saatlik-eksen span { text-align: center; }
-
-/* ALTI SAATLIK KUSAKLAR — "hangi cubuk hangi saat" sorusu icin.
-
-   KULLANICI, dort turdur acik maddesi: "hangi cubugun hangi saate ait
-   oldugu net degil". Etiketler yalniz 03/06/09... saatlerinde yaziyor
-   (24 etiket 390 piksele sigmiyor, okunmayan etiket olmayandan
-   kotudur) -- ama etiketsiz cubuklarin hangi araliga dustugu gozle
-   izlenemiyordu.
-
-   Cozum cubuklara DEGIL, arkalarina: her alti saat bir kusak. Goz
-   "bu, ogleden sonraki obek" diye okuyor ve etiketten cubuga elle
-   saymak gerekmiyor. Renk TEK BASINA anlam tasimiyor -- ayni bilgi
-   etiketlerde ve tiklaninca cikan ayrintida da var.
-
-   Salt CSS: `nth-child` araliklariyla. JS'in ciktigi kova sayisi
-   sabit 24 oldugu icin sira numarasi saatin ta kendisi. */
-.saatlik-grafik .saatlik-sutun:nth-child(n+7):nth-child(-n+12),
-.saatlik-grafik .saatlik-sutun:nth-child(n+19):nth-child(-n+24) {
-  background: color-mix(in oklab, var(--vurgu) 7%, transparent);
-  border-radius: 3px;
-}
-/* Etiketli saatin altinda kucuk bir cizik: hangi sutunun hangi saate
-   denk geldigi sayilmadan gorulsun. */
-.saatlik-eksen span[data-etiketli="1"] { position: relative; }
-.saatlik-eksen span[data-etiketli="1"]::before {
-  content: '';
-  position: absolute;
-  left: 50%; top: -4px;
-  width: 1px; height: 3px;
-  background: var(--cizgi);
-}
-/* En yogun saat: ustteki "en yogun saat 07:00" cumlesinin grafikteki
-   karsiligi. Renk TEK BASINA anlam tasimiyor - ayni bilgi kalin yazi
-   ve yazinin kendisiyle de veriliyor. */
-.saatlik-eksen span[data-yogun="1"] {
-  /* Olculdu: `var(--vurgu)` ile 3,23 (Acik tema) -- ve bu bir SAAT
-     ETIKETI, yani okunmasi gereken sey. Ustundeki yorum "saat etiketi
-     grafigin susu degil" diyor; en yogun saat, en cok okunmasi
-     gereken etiket olup en dusuk karsitliga sahipti. */
-  color: var(--vurgu-metin);
-  font-weight: 700;
-}
-
-.hafta-ozet { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: 400; color: var(--yazi-soluk); }
-
-/* ---- Kısa ekranlarda mola ekranı ----
-   Dizüstülerde tarayıcı çubukları düştükten sonra 600-700px yükseklik
-   kalıyor. Ölçülen sorun: 1280x600'de başlık 39px yukarıda, "atla"
-   düğmesi 39px aşağıda kalıyordu. Aşağıdaki daraltmalar bunu kapatıyor. */
-@media (max-height: 760px) {
-  /* DİKKAT: burada `padding` KISAYOLU kullanmak, yukarıdaki güvenli
-     alan dolgusunu (ve tam ekran payını) topluca siler. Ölçüldü:
-     kısayol yüzünden hesaplanan dolgu 16px'e düşüyordu ve telefon
-     tam ekranda tam bu kurala giriyor — yani düzeltme hiç
-     işlemiyordu. Uzun yazım şart. */
-  .mola-ekran {
-    gap: 14px;
-    padding-top: calc(16px + env(safe-area-inset-top, 0px));
-    padding-right: calc(16px + env(safe-area-inset-right, 0px));
-    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    padding-left: calc(16px + env(safe-area-inset-left, 0px));
-  }
-  .mola-baslik { font-size: clamp(18px, 4vw, 22px); }
-  .mola-alt { font-size: 0.875rem; }
-  .mola-sayi { font-size: clamp(28px, 6vh, 38px); }
-  .neden-kart { max-height: 26dvh; overflow-y: auto; overscroll-behavior: contain; }
-}
-@media (max-height: 620px) {
-  .mola-ekran { gap: 10px; }
-  /* Bu yükseklikte alt açıklama artık lüks — halka ve sayı kalsın */
-  .mola-alt { display: none; }
-  .nefes { width: min(40vw, 24dvh, 150px); }
-}
-
-/* ---- Dokunma hedefleri ----
-   Ölçüm: mobilde (375px) şehir arama kutusu 21px, "Konumumu kullan"
-   düğmesi 40px yüksekliğindeydi. Parmakla basılabilir en küçük ölçü
-   44px (WCAG 2.5.5 / Apple ve Google kılavuzları aynı sayıyı veriyor). */
-.dugme.kucuk { min-height: 44px; }
-.satir input[type="search"],
-.satir input[type="password"],
-.satir input[type="text"],
-#sehirAlan {
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--cizgi);
-  border-radius: 12px;
-  background: var(--zemin);
-  color: var(--yazi);
-  font: inherit;
-}
-.satir input[type="search"]:focus-visible,
-.satir input[type="password"]:focus-visible,
-#sehirAlan:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
-
-/* ---- Sayaç kartının sağ sütunu ----
-   Ölçülen sorun: açıklamadaki max-width:34ch (257px) bütün sütunu
-   boğuyordu; düğme sırası da o genişliğe sıkışıp sarıyor, "Sıfırla"
-   tek başına alta düşüyordu. Düğme sırası artık sütunun tamamını
-   kullanıyor, metin biraz daha geniş. */
-.sayac-aciklama {
-  margin: 0;
-  color: var(--yazi-soluk);
-  font-size: 0.875rem;
-  line-height: 1.55;
-  max-width: 42ch;
-}
-.sayac-sag .dugme-sirasi { width: 100%; }
-.dugme-sirasi.ikincil { gap: 8px; }
-
-.hafta-not {
-  margin: 10px 0 0;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--yazi-soluk);
-}
-
-/* ---- İlk açılış tanıtımı ----
-   Modal değil, sayfanın üstünde duran bir kart. Karşılama penceresi
-   itici duruyor ve insanlar okumadan kapatıyor. */
-.tanitim {
-  width: 100%;
-  max-width: 720px;
-  background: var(--kart);
-  border: 1px solid var(--cizgi);
-  border-left: 3px solid var(--vurgu);
-  border-radius: var(--yuvarlak);
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.tanitim[hidden] { display: none; }
-.tanitim-ust { display: flex; align-items: flex-start; gap: 12px; }
-.tanitim-ust b { font-size: 1rem; line-height: 1.4; }
-.tanitim p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--yazi-soluk); }
-.tanitim-dugmeler { display: flex; gap: 8px; flex-wrap: wrap; }
-.tanitim-kapat {
-  margin-left: auto; flex: none;
-  width: 44px; height: 44px; margin-top: -10px; margin-right: -8px;
-  border: 0; border-radius: 12px; background: transparent;
-  color: var(--yazi-soluk); font-size: 1.375rem; line-height: 1; cursor: pointer;
-}
-.tanitim-kapat:focus-visible { color: var(--yazi); }
-@media (hover: hover) { .tanitim-kapat:hover { color: var(--yazi); } }
-
-/* ---- Kip şeridi ----
-   Ana ekranda, sayaç kartının altında. Tek satır, alçak: ekranı
-   kalabalıklaştırmadan "ne yapıyorsun?" sorusuna cevap veriyor. */
-.kip-serit {
-  width: 100%;
-  max-width: 720px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* DAR EKRANDA ETIKET USTE.
-   Olculdu (30.08.2026, 375 px): kip kartlari iki satira sariyor,
-   `align-items:center` yuzunden "KIP" etiketi iki satirin ORTASINDA
-   asili kaliyor ve ikinci satira aitmis gibi duruyor. Dar ekranda
-   etiket bir baslik gibi ustte dursun. */
-@media (max-width: 520px) {
-  .kip-serit {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
-}
-.kip-etiket {
-  font-size: 0.6875rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--yazi-soluk);
-  flex: none;
-}
-.kip-dugmeler { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
-.kip-sec {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  min-height: 44px;
-  padding: 6px 12px;
-  border: 1px solid var(--cizgi);
-  border-radius: 12px;
-  background: var(--kart);
-  color: var(--yazi);
-  font: inherit;
-  cursor: pointer;
-  transition: border-color .2s ease, background .2s ease;
-}
-.kip-sec b { font-size: 0.8125rem; font-weight: 600; }
-.kip-sec span { font-size: 0.6875rem; color: var(--yazi-soluk); }
-.kip-sec:focus-visible { border-color: var(--vurgu); }
-@media (hover: hover) { .kip-sec:hover { border-color: var(--vurgu); } }
-.kip-sec[aria-pressed="true"] {
-  border-color: var(--vurgu);
-  background: color-mix(in srgb, var(--vurgu) 16%, var(--kart));
-}
-.kip-sec[aria-pressed="true"] span { color: var(--yazi); }
-
-@media (prefers-reduced-motion: reduce) { .kip-sec { transition: none; } }
-
-/* Alt bilgideki bağlantılar 16px yüksekliğindeydi. Metin içi bağlantı
-   olduğu için dokunma hedefi kuralından muaf sayılıyor, ama rehber
-   bağlantısı önemli — parmakla rahat basılsın. */
-.alt-bilgi { line-height: 2.4; }
-.alt-bilgi a {
-  display: inline-block;
-  padding: 10px 6px;
-  border-radius: 8px;
-}
-.alt-bilgi a:focus-visible { background: var(--kart-2); }
-@media (hover: hover) { .alt-bilgi a:hover { background: var(--kart-2); } }
-
-/* ---- Molanın son üç saniyesi ----
-   Mola aniden bitince ekrana dönmek sarsıcı oluyordu. Son üç
-   saniyede halka yumuşakça parlıyor: bakmıyor olsan bile göz ucuyla
-   fark ediliyor, "bitiyor" hissi veriyor. */
-.mola-ekran.bitmek-uzere .nefes .dolu {
-  animation: molaBitiyor 1s ease-in-out infinite;
-}
-@keyframes molaBitiyor {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.45; }
-}
-.mola-ekran.bitmek-uzere .mola-sayi {
-  transition: color .4s ease;
-  color: var(--mola);
-}
-@media (prefers-reduced-motion: reduce) {
-  .mola-ekran.bitmek-uzere .nefes .dolu { animation: none; opacity: .7; }
-}
-
-
-/* ---------- Diğer uygulamalara köprü ----------
-   Aynı adreste dört uygulama var ama birbirini tanıtmıyordu. */
-.diger-uyg { margin: 26px auto 8px; max-width: 620px; }
-.diger-uyg h2 {
-  font-size: 0.875rem; font-weight: 600; color: var(--yazi-soluk);
-  margin: 0 0 9px; text-align: center;
-}
-/* min-height: dolgu 12+12 ile yukseklik 43px kaliyordu, 1px eksik */
-.diger-uyg a {
-  display: block; padding: 12px 14px; margin-bottom: 8px;
-  min-height: 44px; box-sizing: border-box;
-  border-radius: 14px; background: var(--kart);
-  border: 1px solid var(--cizgi); text-decoration: none;
-  transition: border-color .15s, transform .15s;
-}
-@media (hover: hover) { .diger-uyg a:hover { border-color: var(--vurgu); transform: translateY(-1px); } }
-.diger-uyg a b { display: block; color: var(--yazi); font-size: 0.9375rem; }
-.diger-uyg a span { display: block; color: var(--yazi-soluk); font-size: 0.78125rem; margin-top: 2px; }
-.diger-uyg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-items: start; }
-.diger-uyg h2 { grid-column: 1 / -1; }
-.diger-uyg a { margin-bottom: 0; }
-@media (min-width: 720px) { .diger-uyg { grid-template-columns: repeat(5, 1fr); } }
-@media print { .diger-uyg { display: none !important; } }
-
-/* Tarayıcının yapamadığı şeyi kimin yaptığını söyleyen not */
-.masaustu-not {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  color: var(--yazi-soluk);
-  background: var(--zemin-2);
-  border-left: 3px solid var(--vurgu);
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-.masaustu-not a { color: var(--vurgu); }
-
-/* Telefonda kart yerine kucuk etiket: bes kart dar ekranda cok yer kapliyordu
-   (Muhasebe'de sayfanin %30'u). Baglantilar ayni, sadece gorunum kompakt. */
-@media (max-width: 719px) {
-  .diger-uyg, .diger-izgara { display: block !important; }
-  .diger-uyg > a, .diger-izgara > a {
-    display: inline-block; padding: 12px 15px; margin: 0 6px 7px 0;
-    /* min-height: 0 yaziyordu; etiketler 43,2 px kaliyordu. Parmakla
-       vurulacak her sey en az 44x44 olmali (WCAG 2.5.8). Olctum:
-       tam bu kural yuzunden bes baglanti da sinirin altindaydi. */
-    border-radius: 999px; min-height: 44px; box-sizing: border-box;
-  }
-  .diger-uyg > a span, .diger-izgara > a span { display: none; }
-  .diger-uyg > a b, .diger-izgara > a b { font-size: 0.8125rem; font-weight: 500; }
-}
-
-/* ---- Web mi Windows mu karşılaştırması ----
-   Kapalıyken tek satır, açılınca tam tablo. Bilgi karar noktasında
-   lazım ama ana ekranı kalabalıklaştırmamalı. */
-.karsilastirma {
-  width: 100%;
-  max-width: 720px;
-  background: var(--kart);
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yuvarlak);
-  overflow: hidden;
-}
-.karsilastirma summary {
-  padding: 14px 18px;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--yazi);
-  list-style: none;
-}
-.karsilastirma summary::-webkit-details-marker { display: none; }
-.karsilastirma summary::after {
-  content: "▾";
-  margin-left: auto;
-  color: var(--yazi-soluk);
-  transition: transform .2s ease;
-}
-.karsilastirma[open] summary::after { transform: rotate(180deg); }
-@media (hover: hover) { .karsilastirma summary:hover { background: var(--kart-2); } }
-.karsilastirma-ic {
-  padding: 0 18px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.karsilastirma-ic p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--yazi-soluk); }
-.karsilastirma-ic p b { color: var(--yazi); }
-.tablo-kaydir { overflow-x: auto; }
-.karsilastirma table { width: 100%; border-collapse: collapse; font-size: 0.84375rem; }
-.karsilastirma th, .karsilastirma td {
-  text-align: left; padding: 9px 12px;
-  border-bottom: 1px solid var(--cizgi);
-}
-.karsilastirma th {
-  font-size: 0.6875rem; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--yazi-soluk); font-weight: 600; white-space: nowrap;
-}
-.karsilastirma tbody tr:last-child td { border-bottom: 0; }
-/* Olculdu: `var(--vurgu)` ile 3,46 (Acik tema). Yazi, zemin uzerinde. */
-.karsilastirma td.evet  { color: var(--vurgu-metin); font-weight: 600; }
-.karsilastirma td.hayir { color: var(--yazi-soluk); }
-.kucuk-not { font-size: 0.78125rem !important; line-height: 1.6; }
-.karsilastirma .dugme { align-self: flex-start; }
-
-/* ---- Başka sekmede açık örtüsü ----
-   Aynı anda birden çok sekme sayarsa ekran süresi kat kat sayılıyor
-   ve sekmeler birbirinin kaydını eziyor. Tek sekme sayar. */
-.ikinci-sekme {
-  position: fixed;
-  inset: 0;
-  /* MOLA PERDESININ USTUNDE (100 > 90 idi).
-
-     Ikinci kat guvenlik: birinci kat, askidaki sekmenin mola ekranini
-     hic acmamasi (arayuz.js/molaEkraniAc). Yine de bir yoldan acilirsa
-     cikis dugmesi perdenin ALTINDA kalmamali -- kullanicinin kacis
-     yolu, kacmasi gereken seyin altinda duramaz. */
-  z-index: 110;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: color-mix(in srgb, var(--zemin) 92%, transparent);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-.ikinci-sekme[hidden] { display: none; }
-.ikinci-kutu {
-  max-width: 420px;
-  background: var(--kart);
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yuvarlak);
-  box-shadow: var(--golge);
-  padding: 26px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  text-align: center;
-  align-items: center;
-}
-.ikinci-kutu h2 { margin: 0; font-size: 1.1875rem; line-height: 1.3; }
-.ikinci-kutu p {
-  margin: 0; font-size: 0.90625rem; line-height: 1.6; color: var(--yazi-soluk);
-}
-
-
-/* ============================================================
-   TAM EKRANDA ALT KENAR ÖRTÜLÜYOR — DOSYANIN SONUNDA, BİLEREK.
-
-   Kullanıcının ekran görüntüsü gösterdi: Chrome tam ekranda kendi
-   mesajını basıyor ("çıkmak için yukarıdan sürükleyin") ve telefonun
-   gezinti çubuğu geri gelebiliyor. İkisi de "Neden?" kartının alt
-   satırlarını örtüyordu; kaynak satırı okunmaz hâldeydi.
-
-   `env(safe-area-inset-bottom)` bunu TEK BAŞINA çözmüyor: Chrome'un
-   mesajı güvenli alanın parçası değil, üstüne çizilen geçici bir
-   katman. Bu yüzden dokunmatikte ek pay veriliyor.
-
-   NEDEN EN SONDA: ilk hâlini dosyanın ortasına koymuştum ve
-   `@media (max-height: 760px)` kuralı SONRA geldiği için eziliyordu.
-   Ölçüldü — hesaplanan dolgu 16px çıktı, yani düzeltme hiç
-   işlemiyordu. Telefon tam ekranda tam o kurala giriyor.
-
-   ÖLÇÜLMEDİ: bu ortamda yerleşim ölçülemiyor (clientWidth: 0).
-   Kullanıcıdan doğrulanacak.
-   ============================================================ */
-@media (pointer: coarse) {
-  .mola-ekran {
-    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px) + 64px);
-  }
-}
-
-
-/* Mola sayısı ile süre farklı zaman tabanından gelir. Fark büyüdüğünde
-   sebebi ekranda yazılır — ipucunda (title) duramaz, telefonda hover
-   yok ve oradaki cümle kullanıcıya hiç ulaşmıyor. */
-.sure-uyari {
-  margin: 8px 0 0;
-  padding: 8px 10px;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  /* opacity KALDIRILDI — cift soldurma (bkz. `.kaynak`). */
-  border-left: 3px solid var(--vurgu, #7c6cf0);
-  border-radius: 4px;
-}
-
-/* TÜRKÇE + BÜYÜK YAZI: içerik kabına sığabilsin.
-
-   Ölçüldü (29.08.2026, Türkçe arayüz, %200 yazı): sayfa yatay kayıyor
-   — 375px'te 18, 360px'te 37 öge taşıyor. İngilizce arayüzde ÇIKMIYOR.
-   Sebep uzun Türkçe düğme yazıları: "🔕 Bildirimlere izin verilmedi"
-   201px'ten 356px'e çıkıyor, "⬇ Windows sürümünü indir" 189'dan 349'a.
-
-   Esnek/ızgara ögelerin varsayılan `min-width: auto` değeri, ögenin
-   kendi en küçük içerik genişliğinin altına inmesini engelliyor; o
-   yüzden panel 402px'e çıkıp ekranı taşırıyordu.
-
-   ELENEN ADAYLAR (hiçbiri işe yaramadı, sayılarıyla):
-     `.dugme { max-width: 100% }`      -> taşan 18, değişmedi
-     `#sekmeSayac { min-width: 0 }`    -> taşan 18, değişmedi
-     `#sekmeSayac * { max-width:100% }`-> taşan 18, değişmedi
-   İŞE YARAYAN, en azı:
-     `#sekmeSayac * { min-width: 0 }`  -> taşan 0, panel 402->328
-
-   Normal boyutta hiçbir şey değişmiyor: orada zaten kimse sığmazlık
-   yapmıyor, kural yalnızca yer daraldığında devreye giriyor. */
-#sekmeSayac *,
-#sekmeBilgiler * { min-width: 0; }
-
-/* DOKUNMA HEDEFI, TASMA DUZELTMESINDEN SONRA GERI ALINIYOR.
-
-   Ustteki `#sekmeSayac * / #sekmeBilgiler *` kurali tasmayi onlemek
-   icin kondu ve ise yariyor -- ama id tasidigi icin tek sinifli
-   `.durum-notu-kapat { min-width: 44px }` kuralindan GUCLU ve onu
-   sessizce geciyor. Olculdu (07.09.2026): kapatma dugmesi 24x44
-   piksel, WCAG 2.5.8 alt siniri 44x44.
-
-   Bir duzeltmenin baska bir duzeltmeyi ezmesi, ikisi de dogru
-   yazilmis olsa bile olur; yakalayan sey `sinama_cekirdek`in dokunma
-   hedefi denetimi oldu. Genel kurali daraltmak yerine (tasma geri
-   gelirdi) hedef yeniden bildiriliyor -- yalniz DUGMELER icin. */
-#sekmeSayac .durum-notu-kapat,
-#sekmeBilgiler .durum-notu-kapat,
-#sekmeSayac .durum-notu-kapat *,
-#sekmeBilgiler .durum-notu-kapat * { min-width: 44px; }
-
-/* ---- 256: KARTLAR ARASINDAKI BOSLUK ----
-   Kartlar sekme kutusuna alininca govdenin `gap` degeri onlara ulasmaz
-   oldu: butun kartlar birbirine YAPISIKTI (olculdu 29.12.2026: 0 px). */
-#sekmeSayac:not([hidden]) { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-@media (min-width: 780px) { #sekmeSayac:not([hidden]) { gap: 20px; } }
-@media (min-width: 900px) { .tanitim, .sekme-cubugu, .kip-serit, .bitis-kart { max-width: 860px; } }
-.sekme-cubugu { margin-bottom: 4px; }
-.dugme.yuvarlak svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* Telefonda ayni cumle sayacin altinda zaten yaziyor; ustte uc satira bolunuyordu */
-@media (max-width: 520px) {
-  .marka small { display: none; }
-  .marka img { width: 34px; height: 34px; }
-  .kip-dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .kip-sec { min-height: 52px; justify-content: center; }
-}
-/* En yogun saatin etiketi, uc saatlik komsusunun ustune biniyordu ("0809") */
-.saatlik-eksen span[data-yogun="1"] + span[data-etiketli="1"],
-.saatlik-eksen span[data-etiketli="1"]:has(+ span[data-yogun="1"]) { color: transparent; }
-#sekmeRapor:not([hidden]) { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-details.bilgi-bolum { width: 100%; margin: 0 auto 10px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--yuvarlak); padding: 0 16px; }
-details.bilgi-bolum[open] { padding-bottom: 14px; }
-details.bilgi-bolum > summary, .eski-surumler > summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; list-style: none; }
-details.bilgi-bolum > summary::-webkit-details-marker, .eski-surumler > summary::-webkit-details-marker { display: none; }
-details.bilgi-bolum > summary::after, .eski-surumler > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: -4px 6px 0 12px; border: solid var(--yazi-soluk); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-details.bilgi-bolum[open] > summary::after, .eski-surumler[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
-details.bilgi-bolum > summary h3 { margin: 0; font-size: 1.0625rem; }
-.eski-surumler { margin-top: 12px; border-top: 1px solid var(--cizgi); }
-.eski-surumler > summary { font-weight: 600; font-size: 0.9375rem; }
-.alt-baglar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 10px; }
-.alt-baglar > * { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; }
-#sekmeSayac .kurulum-kapat { min-width: 44px; }          /* ustteki `#sekmeSayac *` kurali 29 piksele dusuruyordu */
-p.alt-bilgi { line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation:none !important; transition:none !important; } }
+@media (forced-colors: active) { .cubuk-alan i, .saatlik-cubuk, .dolgu, .seviye-cubuk, .basamak i.dolu { forced-color-adjust:none; } }

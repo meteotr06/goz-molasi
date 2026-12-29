@@ -14,8 +14,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#122d36",
-  "theme_color": "#122d36",
+  "background_color": "#0a4337",
+  "theme_color": "#f0f6f3",
   "categories": [
     "health",
     "productivity",

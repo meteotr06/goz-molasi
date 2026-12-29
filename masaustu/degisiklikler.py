@@ -7,6 +7,18 @@ değiştir, sonra `python masaustu/degisiklikler_uret.py` çalıştır.
 
 DEGISIKLIKLER = [
     {
+        'surum': 257,
+        'tarih': '29 Aralık 2026',
+        'masaustu_surum': None,
+        'ozet': 'Yeni görünüm: büyük sayaç, sade ekran, daha açık bir mola ekranı.',
+        'ayar_gozden_gecir': False,
+        'maddeler': [
+            'İlk ekranda yalnız sayaç, başlat ve şimdi mola ver var. Rapor, Bilgiler ve Ayarlar bir dokunuş uzakta.',
+            'Mola atlanabiliyorsa mola ekranında <b>5 dk ertele</b> de çıkıyor.',
+            'Kayıtların ve ayarların olduğu gibi duruyor.',
+        ],
+    },
+    {
         'surum': 256,
         'tarih': '29 Aralık 2026',
         'masaustu_surum': None,

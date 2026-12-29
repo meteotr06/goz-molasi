@@ -18,6 +18,14 @@
     halka: $('halkaDolu'),
     aciklama: $('aciklama'),
     baslat: $('baslatDugme'),
+    baslatYazi: $('baslatYazi'),
+    baslatSimge: document.querySelector('#baslatDugme use'),
+    gunes: $('gunes'),
+    basamak: $('basamak'),
+    kipAd: $('kipAd'),
+    kipSure: $('kipSure'),
+    kipPencere: $('kipPencere'),
+    molaErtele: $('molaErtele'),
     mola: $('molaDugme'),
     sifirla: $('sifirlaDugme'),
     bildirim: $('bildirimDugme'),
@@ -76,8 +84,6 @@
     saatlikAyrinti: $('saatlikAyrinti'),
     seriRozet: $('seriRozet'),
     haftaOzet: $('haftaOzet'),
-    haftaBuyuk: $('haftaBuyuk'),
-    haftaOrtalama: $('haftaOrtalama'),
     hedefSayi: $('hedefSayi'),
 
     anaBaslik: $('anaBilgiBaslik'),
@@ -109,7 +115,6 @@
     tanitimKart: $('tanitimKart'),
     tanitimMetin: $('tanitimMetin'),
     tanitimGoster: $('tanitimGoster'),
-    tanitimAnladim: $('tanitimAnladim'),
     tanitimKapat: $('tanitimKapat'),
     bitisKart: $('bitisKart'),
     bitisBaslik: $('bitisBaslik'),
@@ -197,7 +202,12 @@
     sifirlamaDurum: $('sifirlamaDurum'),
   };
 
-  const CEVRE_ANA  = 2 * Math.PI * 88;   // ana halkanın çevresi
+  const CEVRE_ANA  = Math.PI * 150;      // ana ekrandaki yarım yayın boyu
+
+  /** Değişmediyse DOM'a dokunma: boşta ekran yalnız saniyede bir değişsin. */
+  const yaz = (o, metin) => { if (o && o.textContent !== metin) o.textContent = metin; };
+  /** Bildirim notunun simgesi. Emoji değil, sayfadaki çizgi simgeler. */
+  const notSimge = (ad) => $('durumNotuSimge')?.setAttribute('href', '#s-' + ad);
   const CEVRE_MOLA = 2 * Math.PI * 92;   // mola halkasının çevresi
   const BOSTA_ESIGI = 90;                // saniye
 
@@ -506,7 +516,7 @@
         yanlisSayisi = 0;
         // #57 KONTRAST: renk artik tek basina hatayi anlatmiyor (bkz.
         // stil.css #sifreHata), o yuzden basina "⚠ " eklendi.
-        og.sifreHata.textContent = '⚠ ' + C('Çok fazla yanlış deneme — 30 saniye bekle.');
+        og.sifreHata.textContent = C('Çok fazla yanlış deneme; 30 saniye bekle.');
         og.sifreAlan.disabled = true;
         setTimeout(() => {
           og.sifreAlan.disabled = false;
@@ -516,7 +526,7 @@
       } else {
     const kalanDeneme = 3 - yanlisSayisi;
     // #57 KONTRAST: ayni sebep -- "⚠ " kuyruğu renkten bagimsiz uyari verir.
-    og.sifreHata.textContent = '⚠ ' + CS(
+    og.sifreHata.textContent = CS(
       `Şifre yanlış. Kalan deneme: ${kalanDeneme}`,
       `Wrong password. Attempts left: ${kalanDeneme}`);
       }
@@ -598,7 +608,7 @@
       olarak tutulamıyor; iki dilde ayrı kalıp. */
   function aciklamaMetni(dk, sn) {
     return CS(
-      `${dk} dakikada bir ekran ${sn} saniyeliğine kapanır. ` +
+      `${dk} dakikada bir ekran ${sn} saniyeliğine kararır. ` +
         'O sırada 6 metre uzağa bak.',
       `Every ${dk} minutes the screen goes dark for ${sn} seconds. ` +
         'Look 6 metres away.');
@@ -938,7 +948,26 @@
     og.kipDugmeler.querySelectorAll('.kip-sec').forEach((d) => {
       d.setAttribute('aria-pressed', String(d.dataset.kip === simdiki));
     });
+    kipCipiniTazele(simdiki);
   }
+
+  /** Ana ekrandaki tek satırlık kip düğmesi. Elle ayar yapıldıysa hiçbir
+      kipin adı yazılmaz: "Kendi ayarın". */
+  function kipCipiniTazele(simdiki = acikKip()) {
+    const k = KIPLER.find((x) => x.id === simdiki);
+    const dk = Math.round(motor.ayarlar.calismaSuresi / 60);
+    const sn = motor.ayarlar.molaSuresi;
+    yaz(og.kipAd, k ? C(k.ad) : CS('Kendi ayarın', 'Your own setup'));
+    yaz(og.kipSure, CS(`${dk} dk · ${sn} sn`, `${dk} min · ${sn} s`));
+    $('kipAc')?.setAttribute('aria-label', CS(
+      `Kip: ${og.kipAd.textContent}, ${dk} dakikada bir ${sn} saniye. Değiştir`,
+      `Mode: ${og.kipAd.textContent}, ${sn} seconds every ${dk} minutes. Change`));
+  }
+  $('kipAc')?.addEventListener('click', () => {
+    kipleriTazele();
+    try { og.kipPencere.showModal(); } catch {}
+  });
+  $('kipKapat')?.addEventListener('click', () => og.kipPencere.close());
 
   /* AILE KIPINDE SIFREYLE KORUNAN ALANLAR.
      Ayarlar penceresi bunlari sifre sorarak koruyor; kip dugmeleri
@@ -1012,6 +1041,8 @@
     og.okuyucu.textContent = CS(`${C(k.ad)} kipine geçildi.`,
                                 `Switched to ${C(k.ad)} mode.`);
     kipleriTazele();
+    // Eksik uygulandıysa sebebi okunsun diye pencere açık kalır.
+    if (!atlananlar.length && og.kipPencere?.open) og.kipPencere.close();
     ekraniCiz(motor.anlikDurum());
   }
 
@@ -1068,7 +1099,6 @@
   }
 
   og.tanitimKapat.addEventListener('click', tanitimiKapat);
-  og.tanitimAnladim.addEventListener('click', tanitimiKapat);
 
   og.tanitimGoster.addEventListener('click', () => {
     if (motor.durum === 'mola') return;
@@ -1080,12 +1110,9 @@
     // Süreyi hemen geri al: motor asamaya gecerken degeri zaten kopyaladi
     motor.ayarlar.molaSuresi = gercekSure;
     og.tanitimMetin.textContent = CS(
-      'İşte böyle görünüyor. Gerçeğinde 20 saniye sürecek ve '
-      + 'kapatılamayacak.',
-      'That is how it looks. The real one lasts 20 seconds and cannot '
-      + 'be dismissed.');
+      `İşte böyle. Gerçeği ${gercekSure} saniye sürer.`,
+      `That is how it looks. The real one lasts ${gercekSure} seconds.`);
     og.tanitimGoster.textContent = C('Tekrar göster');
-    og.tanitimAnladim.textContent = C('Anladım, başla');
   });
 
   /* ============================================================
@@ -1095,8 +1122,19 @@
      zaten molanın hemen ardından reklam göstermek uygulamayı
      çürütür. Reklam sayfadaki sabit yerinde durmaya devam eder.
      ============================================================ */
-  const BITIS_SURE = 14000;
+  const BITIS_SURE = 8000;
   let bitisZaman = 0;
+
+  /** Kısa haber: üstten iner, sayfayı itmez, kendiliğinden kaybolur. */
+  function haberVer(baslik, alt) {
+    og.bitisBaslik.textContent = baslik;
+    og.bitisAlt.textContent = alt;
+    og.bitisKart.hidden = false;
+    void og.bitisKart.offsetHeight;
+    og.bitisKart.classList.add('gorunur');
+    clearTimeout(bitisZaman);
+    bitisZaman = setTimeout(bitisKartiniGizle, BITIS_SURE);
+  }
 
   function bitisKartiniGoster(istatistik, atlandiMi = false) {
     const bugun = (istatistik && istatistik.tamamlananMola) | 0;
@@ -1140,7 +1178,9 @@
   function bitisKartiniGizle() {
     clearTimeout(bitisZaman);
     og.bitisKart.classList.remove('gorunur');
-    setTimeout(() => { og.bitisKart.hidden = true; }, 400);
+    setTimeout(() => {
+      if (!og.bitisKart.classList.contains('gorunur')) og.bitisKart.hidden = true;
+    }, 220);
   }
 
   og.bitisKapat.addEventListener('click', bitisKartiniGizle);
@@ -1163,10 +1203,10 @@
     if (acik) {
       og.etkinlikDugme.textContent = C('Kapat');
       og.etkinlikDurum.textContent = CS(
-        'Açık — sekme arka plandayken de cihazda hareket olup olmadığı '
+        'Açık: sekme arka plandayken de cihazda hareket olup olmadığı '
         + 'görülüyor. Sadece "etkin mi, ekran kilitli mi" bilgisi; ne '
         + 'yaptığın değil.',
-        'On — activity on the device is seen even while this tab is in the '
+        'On: activity on the device is seen even while this tab is in the '
         + 'background. Only "active or not, screen locked or not"; never '
         + 'what you are doing.');
     } else if (d === 'denied') {
@@ -1190,9 +1230,9 @@
     } else {
       og.etkinlikDugme.textContent = C('İzin ver');
       og.etkinlikDurum.textContent = CS(
-        'Kapalı — sayaç yalnızca bu sekmedeki hareketi görüyor. '
+        'Kapalı: sayaç yalnızca bu sekmedeki hareketi görüyor. '
         + 'Başka pencerede çalışırken "boşta" sanılabilir.',
-        'Off — the timer only sees movement in this tab. While you work in '
+        'Off: the timer only sees movement in this tab. While you work in '
         + 'another window it may think you are idle.');
     }
   }
@@ -1238,12 +1278,12 @@
        çeviri varsa `sinama_sozluk.py` onu kendiliğinden yakalıyor. */
     if (mesaj) { og.havaDurum.textContent = C(mesaj); return; }
     if (!og.ayHava.checked) {
-      og.havaDurum.textContent = C('Kapalı — molalarda yalnızca göz bilgisi gösterilir');
+      og.havaDurum.textContent = C('Kapalı: molalarda yalnızca göz bilgisi gösterilir');
     } else if (konum) {
       og.havaDurum.textContent = (konum.ad ? konum.ad + ' · ' : '') +
         C('her birkaç molada bir hava durumu gösterilir');
     } else {
-      og.havaDurum.textContent = C('Açık — önce konum ver ya da şehir ara');
+      og.havaDurum.textContent = C('Açık: önce konum ver ya da şehir ara');
     }
   }
 
@@ -1316,15 +1356,15 @@
   function kilitDurumunuGoster() {
     const acik = !!kilitOzeti;
     og.kilitDurum.textContent = C(acik
-      ? 'Açık — şifreyi değiştirme ve verileri silme korumalı'
-      : 'Kapalı — verileri silmek serbest');
+      ? 'Açık: şifreyi değiştirme ve verileri silme korumalı'
+      : 'Kapalı: verileri silmek serbest');
     og.kilitKur.textContent = C(acik ? 'Şifreyi değiştir' : 'Şifreyi koy');
     og.kilitKaldir.classList.toggle('gizli', !acik);
     og.atla.textContent = atlaEtiketi();
     // HTML'deki başlığı koruyoruz. Eskiden sabit bir metin yazılıyordu ve
     // sayfanın arama için yazılmış <title>'ını eziyordu — Googlebot sayfayı
     // çalıştırdığı için ezilmiş halini görüyordu.
-    document.title = acik ? '🔒 ' + ASIL_BASLIK : ASIL_BASLIK;
+    document.title = ASIL_BASLIK;
   }
 
   og.kilitKur.addEventListener('click', async () => {
@@ -1486,7 +1526,7 @@
 
   og.bildirim.addEventListener('click', async () => {
     if (!('Notification' in window)) {
-      og.bildirim.textContent = C('🔕 Bu tarayıcı bildirim desteklemiyor');
+      og.bildirim.classList.add('gizli');
       return;
     }
     // iOS'ta izin isteği MUTLAKA bir dokunuşun içinden çağrılmalı
@@ -1504,21 +1544,19 @@
        yolu tarif etmek zorundayiz. */
     const not = $('bildirimSiniri');
     if (izin === 'granted') {
-      og.bildirim.textContent = C('🔔 Bildirimler açık');
-      og.bildirim.disabled = true;
+      og.bildirim.classList.add('gizli');
       if (not) {
         not.textContent = CS(
           'Bildirimler açık. Yine de telefon kilitliyken ya da tarayıcı '
           + 'arka plandayken uyarı gelmeyebilir; bunun için verilerin bir '
           + 'sunucuya gitmesi gerekirdi, göndermiyoruz.',
           'Notifications are on. Even so, if your phone is locked or the '
-          + 'browser is in the background the alert may not arrive — '
+          + 'browser is in the background the alert may not arrive; '
           + 'delivering it would mean sending your data to a server, and '
           + 'we do not.');
       }
     } else if (izin === 'denied') {
-      og.bildirim.textContent = C('🔕 Bildirimlere izin verilmedi');
-      og.bildirim.disabled = true;
+      og.bildirim.classList.add('gizli');
       if (not) {
         // KISA TUTULUYOR: telefonda bu blok alti satir olup ana ekranin
         // en buyuk metni haline geliyordu - ustelik bir hata aciklamasi.
@@ -1527,12 +1565,12 @@
         not.textContent = CS(
           'İzin verilmedi: sekme önde değilken mola haberi gelmez. '
           + 'Sayaç çalışmaya devam eder, molan seni bekler. '
-          + 'Geri açmak: adres çubuğundaki kilit simgesi → bu site '
+          + 'Geri açmak: adres çubuğundaki kilit simgesi, sonra bu site '
           + 'için bildirim.',
           'Not allowed: you will not be told about a break while this '
           + 'tab is in the background. The timer keeps running and your '
           + 'break waits for you. To allow: padlock icon in the address '
-          + 'bar → notifications for this site.');
+          + 'bar, then notifications for this site.');
       }
     }
   }
@@ -1552,7 +1590,7 @@
      Nesne olarak degil ISLEV olarak: dil calisma aninda degisebiliyor
      ve bir kez kurulan sabit bayatlardi (K-87). */
   const PAYLASIM = () => ({
-    title: CS('Göz Molası — 20·20·20', 'Eye Break — 20·20·20'),
+    title: CS('Göz Molası: 20·20·20', 'Eye Break: 20·20·20'),
     text: CS('Her 20 dakikada 20 saniyelik göz molası hatırlatıyor, molada ne yapman '
              + 'gerektiğini gösteriyor. Kurulum yok:',
              'Reminds you to rest your eyes for 20 seconds every 20 minutes, and '
@@ -1567,11 +1605,10 @@
     try {
       const p = PAYLASIM();
       await navigator.clipboard.writeText(`${p.text} ${p.url}`);
-      const eski = og.paylas.textContent;
-      og.paylas.textContent = '✓';
-      og.paylas.title = C('Link kopyalandı');
-      setTimeout(() => { og.paylas.textContent = eski;
-                         og.paylas.title = C('Paylaş'); }, 1800);
+      const yazi = $('paylasYazi');
+      yazi.textContent = C('Link kopyalandı');
+      okuyucuyaSoyle(yazi.textContent);
+      setTimeout(() => { yazi.textContent = C('Paylaş'); }, 1800);
     } catch {
       /* GERİ DÜŞME YOLU, ASIL YOLDAN DAHA KIRILGAN OLMASIN.
 
@@ -1594,12 +1631,13 @@
     try {
       const not = $('durumNotu');
       if (!not) return;
-      $('durumNotuSimge').textContent = '🔗';
+      notSimge('bag');
       $('durumNotuBaslik').textContent = CS('Linki kopyala', 'Copy the link');
       const metin = $('durumNotuMetin');
       metin.textContent = PAYLASIM().url;
       metin.style.userSelect = 'all';
       not.hidden = false;
+      sekmeSec('sekmeSayac');
       // Bir dokunuşta seçili gelsin: kopyalamak tek adım kalsın.
       try {
         const aralik = document.createRange();
@@ -1724,9 +1762,9 @@
     // Tarayıcı kendi kurulum yolunu vermediyse tarifi biz veriyoruz.
     // Android'de adres çubuğunda ⊕ yok; oradaki tarif yanlış olurdu.
     $('kurulumAciklama').textContent = android
-      ? C('Tarayıcı menüsünü aç (⋮), "Uygulamayı yükle" ya da "Ana ekrana ekle" de')
-      : C('Adres çubuğunun sağındaki ⊕ / kurulum simgesine bas');
-    $('kurulumAciklama').style.color = 'var(--vurgu)';
+      ? C('Tarayıcının üç noktalı menüsünü aç, “Uygulamayı yükle” ya da “Ana ekrana ekle” de')
+      : C('Adres çubuğunun sağındaki yükleme simgesine bas');
+    $('kurulumAciklama').style.color = 'var(--vurgu-metin)';
   });
 
   /* Android/Chrome/Edge: tarayıcı "bu kurulabilir" dediğinde */
@@ -1772,7 +1810,7 @@
   /* iPhone'da beforeinstallprompt YOK — hiç tetiklenmez.
      Beklersek kullanıcı kurulabileceğini hiç öğrenemez. */
   if (iOS && !uygulamaKipi) {
-    og.kur.textContent = C('⬇ Ana ekrana ekle');
+    $('kurYazi').textContent = C('Ana ekrana ekle');
     og.kur.classList.remove('gizli');
     seridiGoster(C('Ana ekrana ekle'),
                  C('Uygulama gibi açılsın, internetsiz de çalışsın'),
@@ -1883,11 +1921,11 @@
     uyari: 'Mola geliyor',
     mola: 'Mola',
     duraklatildi: 'Duraklatıldı',
-    bosta: 'Boşta — sayaç durdu',
+    bosta: 'Ekrana dokunulmadı, sayaç durdu',
     saatDisi: 'Çalışma saati dışı',
     /* Mola sen yokken dustu ve BEKLIYOR. Sayac sifirlanmiyor, mola da
        dayatilmiyor -- karar kullanicida. */
-    molaBekliyor: 'Molan bekliyor — başlatmana hazır',
+    molaBekliyor: 'Molan seni bekliyor',
   };
 
   function ss(saniye) {
@@ -1943,9 +1981,9 @@
            `engelEkran.classList.remove('gizli')` satirina hic
            gelinmiyor. Yani aile kipinin en sert korumasi, tam
            uygulanmasi gereken anda sessizce yoktu. */
-        `Yasak saatler: ${motor.ayarlar.yasakBas} — ${motor.ayarlar.yasakBit}. `
+        `Yasak saatler: ${motor.ayarlar.yasakBas} – ${motor.ayarlar.yasakBit}. `
         + `Kalan: ${sureMetni(e.kalanSn)}.`,
-        `Blocked hours: ${motor.ayarlar.yasakBas} — ${motor.ayarlar.yasakBit}. `
+        `Blocked hours: ${motor.ayarlar.yasakBas} – ${motor.ayarlar.yasakBit}. `
         + `Left: ${sureMetni(e.kalanSn)}.`);
     }
     og.engelBaslik.textContent = baslik;
@@ -1990,31 +2028,47 @@
       if (bitis > Date.now()) {
         const t = new Date(bitis);
         const ss = saatYaz(t);
-        og.durum.textContent = CS(`Duraklatıldı · ${ss}'de devam eder`,
-                                  `Paused · resumes at ${ss}`);
+        yaz(og.durum, CS(`Duraklatıldı, devam saati ${ss}`,
+                         `Paused, resumes at ${ss}`));
       } else {
-        og.durum.textContent = CS('Duraklatıldı · sen başlatana kadar bekler',
-                                  'Paused · waits until you start it');
+        yaz(og.durum, CS('Duraklatıldı, sen başlatınca sürer',
+                         'Paused until you start it'));
       }
     } else {
-      og.durum.textContent = C(DURUM_ADI[d.durum]) || '';
+      const dkAyar = Math.round(motor.ayarlar.calismaSuresi / 60);
+      yaz(og.durum, d.durum === 'calisiyor'
+        ? CS(`Sıradaki mola ${saatYaz(new Date(Date.now() + d.kalan * 1000))}`,
+             `Next break at ${saatYaz(new Date(Date.now() + d.kalan * 1000))}`)
+        : d.durum === 'hazir'
+          ? CS(`Başlat, ${dkAyar} dakika sonra haber veririm`,
+               `Start, and I will tell you in ${dkAyar} min`)
+          : C(DURUM_ADI[d.durum]) || '');
     }
 
     if (d.durum === 'mola') {
-      og.sure.textContent = `${Math.ceil(d.kalan)}`;
-      og.molaSayi.textContent = Math.ceil(d.kalan);
+      yaz(og.sure, `${Math.ceil(d.kalan)}`);
+      yaz(og.molaSayi, `${Math.ceil(d.kalan)}`);
       acilCikisiTazele(d.kalan);
       og.molaHalka.style.strokeDashoffset = CEVRE_MOLA * d.ilerleme;
     } else {
-      og.sure.textContent = ss(d.kalan);
-      og.halka.style.strokeDashoffset = CEVRE_ANA * d.ilerleme;
+      yaz(og.sure, ss(d.kalan));
+      // Gün gibi: iz soldan sağa uzar, nokta ucunda yürür.
+      const pay = Math.min(1, Math.max(0, d.ilerleme || 0));
+      og.halka.style.strokeDashoffset = (CEVRE_ANA * (1 - pay)).toFixed(1);
+      og.gunes.setAttribute('transform', `rotate(${(180 * pay).toFixed(2)} 160 168)`);
     }
 
     /* Bekleyen molada dugme "Molaya basla" oluyor: serit gozden
        kacabilir, ana dugme kacmaz. */
-    og.baslat.textContent = d.durum === 'molaBekliyor'
-      ? C('▶ Molaya başla')
-      : C(d.durum === 'calisiyor' || d.durum === 'uyari' ? '⏸ Duraklat' : '▶ Başlat');
+    const isliyor = d.durum === 'calisiyor' || d.durum === 'uyari';
+    yaz(og.baslatYazi, C(d.durum === 'molaBekliyor' ? 'Molaya başla'
+      : isliyor ? 'Duraklat'
+        : (d.durum === 'duraklatildi' || d.durum === 'bosta') ? 'Devam et' : 'Başlat'));
+    const is = isliyor ? 'dur' : 'bas';
+    if (og.baslat.dataset.is !== is) {
+      og.baslat.dataset.is = is;
+      og.baslatSimge.setAttribute('href', '#s-' + is);
+    }
 
     // Molanın son üç saniyesi. Burada da yapıyoruz çünkü egzersiz
     // döngüsü requestAnimationFrame ile sürülüyor ve o arka plan
@@ -2025,21 +2079,22 @@
     }
 
     // Sayılar dilin yazımıyla: Türkçede 1000 -> "1.000".
-    og.istMola.textContent = SAYI(d.istatistik.tamamlananMola);
-    og.istAtlanan.textContent = SAYI(d.istatistik.atlananMola);
+    yaz(og.istMola, SAYI(d.istatistik.tamamlananMola));
+    yaz(og.istAtlanan, SAYI(d.istatistik.atlananMola));
+    basamagiCiz(d.istatistik.tamamlananMola | 0);
+    kipCipiniTazele();
     /* KUTUCUK DE GRAFIKLE AYNI KAYNAKTAN. Once dogrudan
        `d.istatistik.ekranSuresi` yaziyordu: kopru acikken ust kutucuk
        tarayicinin, hemen altindaki grafik Windows'un sayisini
        gosteriyordu -- ayni gun, ayni ekran, iki sayi. */
-    og.istSure.textContent = SAYI(Math.floor(bugunEkranSn() / 60))
-                           + CS(' dk', ' min');
+    yaz(og.istSure, SAYI(Math.floor(bugunEkranSn() / 60)) + CS(' dk', ' min'));
     // Etiket dürüst olsun: izin yoksa bu sayı cihazın değil, sekmenin süresi
     if (og.istSureEtiket) {
       // "takip edilen süre" yanıltıyordu: kullanıcı 4 saattir
       // bilgisayarda ama sekme 6 dakika önce açıldıysa 6 dk yazıyor
       // ve "saymamış" sanılıyor. Etiket ne ölçtüğünü açıkça söylüyor.
-      og.istSureEtiket.textContent = C(etkinlikDedektoru
-        ? 'cihaz başında süre' : 'bu sekmede geçen süre');
+      yaz(og.istSureEtiket, C(etkinlikDedektoru
+        ? 'cihaz başında' : 'bu sekmede'));
       /* DEĞİŞMEZ DENETİMİ (K-53) — ekranda canlı.
 
          Kullanıcının gördüğü: "3 tamamlanan mola · 9 dk". 20 dakikalık
@@ -2069,22 +2124,36 @@
           og.sureUyari.textContent = CS(
             'Molalar saate göre geliyor, süre ise yalnız uygulama '
             + 'açıkken sayılıyor. Bu yüzden mola sayısı süreden fazla '
-            + 'görünebilir — ikisi de doğru, aynı şeyi ölçmüyorlar.',
+            + 'görünebilir; ikisi de doğru, aynı şeyi ölçmüyorlar.',
             'Breaks are timed by the clock, while the duration only '
             + 'counts while the app is open. That is why the break count '
-            + 'can look larger than the time — both are correct, they '
+            + 'can look larger than the time; both are correct, they '
             + 'measure different things.');
         }
       }
       og.sureKutucuk.title = etkinlikDedektoru
-        ? C('Cihaz etkinliği izniyle ölçülüyor — sekme arka plandayken de sayar.')
+        ? C('Cihaz etkinliği izniyle ölçülüyor; sekme arka plandayken de sayar.')
         : C('Bu sayaç sekme açıldığından beri işler. Bilgisayarın açık olduğu her anı ölçmek için Windows sürümünü kullan.');
     }
 
     haftayiCiz();
-    saatlikCiz();
-    seviyeCiz();
-    etiketleriCiz();   // saatlik dagilim da ayni anda tazelenir
+    // Rapor kapalıyken onun grafikleri çizilmez; açılınca `sekmeSec` çizer.
+    if (!$('sekmeRapor').hidden) {
+      saatlikCiz();
+      seviyeCiz();
+      etiketleriCiz();   // saatlik dagilim da ayni anda tazelenir
+    }
+  }
+
+  /** Bugünün molaları, hedef kadar basamak. Yalnız sayı değişince kurulur. */
+  let basamakImza = '';
+  function basamagiCiz(yapilan) {
+    const hedef = hedefAl();
+    const imza = `${yapilan}/${hedef}`;
+    if (imza === basamakImza || !og.basamak) return;
+    basamakImza = imza;
+    og.basamak.innerHTML = Array.from({ length: hedef },
+      (_, i) => (i < yapilan ? '<i class="dolu"></i>' : '<i></i>')).join('');
   }
 
   /* ============================================================
@@ -2122,8 +2191,8 @@
        olabilir; "120" demek eksik bilgi vermek olurdu. */
     const sYazi = s >= Gecmis.saklananGun ? `${s}+` : `${s}`;
     og.seriRozet.textContent = s > 0
-      ? CS(`🔥 ${sYazi} gün üst üste`,
-           `🔥 ${sYazi} ${s === 1 ? 'day' : 'days'} in a row`) : '';
+      ? CS(`${sYazi} gün üst üste`,
+           `${sYazi} ${s === 1 ? 'day' : 'days'} in a row`) : '';
     og.haftaGrafik.innerHTML = '';
     og.haftaGrafik.parentElement.querySelector('.hafta-not')?.remove();
 
@@ -2206,11 +2275,6 @@
         `${SAYI(toplam)} breaks in the last 7 days${ekEn}`);
       /* Ortalama artik BUYUK sayida. Kucuk satirda da yazmak tekrar
          olurdu; kullanicinin istegi "karisik olmasin" idi. */
-      og.haftaOrtalama.textContent = SAYI(ortalama, 1);
-      og.haftaBuyuk.classList.remove('gizli');
-      og.haftaBuyuk.setAttribute('aria-label', CS(
-        `Günde ortalama ${SAYI(ortalama, 1)} mola`,
-        `${SAYI(ortalama, 1)} breaks per day on average`));
     }
 
     const enb = Math.max(hedefAl(), ...gunler.map((g) => g.sayi));
@@ -2237,9 +2301,9 @@
       // #47 CEVIRI: "hedef tamam" kuyruğu CS()'nin DIŞINDA idi — İngilizce
       // arayüzde bile düz Türkçe basılıyordu. Kuyruk da CS() içine alındı.
       hucre.title = CS(`${g.bugunMu ? 'Bugün' : g.ad}: ${g.sayi} mola`
-                        + (g.sayi >= hedefAl() ? ' — hedef tamam' : ''),
+                        + (g.sayi >= hedefAl() ? ', hedef tamam' : ''),
                        `${g.bugunMu ? 'Today' : C(g.ad)}: ${g.sayi} breaks`
-                        + (g.sayi >= hedefAl() ? ' — goal met' : ''));
+                        + (g.sayi >= hedefAl() ? ', goal met' : ''));
 
       const sayi = document.createElement('b');
       sayi.textContent = g.sayi || '';
@@ -2292,7 +2356,7 @@
       not.className = 'hafta-not';
       not.textContent = CS(
         'Grafik her gün biraz daha dolacak. '
-          + `Kesikli çizgi günlük hedef: ${hedefAl()} mola.`,
+          + `Kesikli çizgi günlük hedefin: ${hedefAl()} mola.`,
         'The chart fills in a little more each day. '
           + `Dashed line is the daily goal: ${hedefAl()} breaks.`);
       og.haftaGrafik.after(not);
@@ -2353,6 +2417,8 @@
      MOLA EKRANI
      ============================================================ */
   let nedenZaman = null;
+  // Telefonda kart üç satır; dokununca tamamı açılır.
+  og.nedenKart.addEventListener('click', () => og.nedenKart.classList.add('tam'));
   let molaAcik = false;
   /* Acil çıkış kipi: atla düğmesi "Molayı bitir"e dönüştü mü.
      Burada duruyor çünkü `molaEkraniAc` de, çizim de, ipucu da
@@ -2372,10 +2438,22 @@
   // tam ekran hareket denge bozukluğu olanlarda rahatsızlık yapar.
   const hareketAzalt = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 
+  function cozulmusRenk(ad) {
+    try {
+      const o = document.createElement('span');
+      o.style.color = `var(${ad})`;
+      document.body.appendChild(o);
+      const rgb = renginRGBsi(getComputedStyle(o).color);
+      o.remove();
+      return rgb ? '#' + rgb.map((x) => x.toString(16).padStart(2, '0')).join('') : '';
+    } catch { return ''; }
+  }
+
   function egzersizRenkleri() {
     const s = getComputedStyle(document.documentElement);
     return {
-      vurgu: s.getPropertyValue('--vurgu').trim() || '#7ee0d2',
+      // Mola zemini her temada koyu: çizim parlak `--isik` rengiyle.
+      vurgu: cozulmusRenk('--isik') || '#9fe3cf',
       sicak: s.getPropertyValue('--uyari').trim() || '#ffc46b',
       soluk: s.getPropertyValue('--mola-soluk').trim() || '#c3a8d8',
       zemin: s.getPropertyValue('--mola-3').trim() || '#2f2154',
@@ -2410,8 +2488,8 @@
       if (not) {
         const uzunMu = !!motor.uzunMoladaMi;
         not.textContent = uzunMu
-          ? CS('Uzun moladasın — istersen ayağa kalk, biraz hareket et.',
-               'This is a long break — if you like, stand up and move a little.')
+          ? CS('Uzun moladasın. İstersen ayağa kalk, biraz hareket et.',
+               'This is a long break. If you like, stand up and move a little.')
           : '';
         not.hidden = !uzunMu;
       }
@@ -2424,9 +2502,14 @@
       // Hareket hassasiyeti olan kullanıcı: animasyon yok, yazı rehberlik eder
       return;
     }
+    let sonCizim = 0;
     const dongu = () => {
       if (!molaAcik || !egzersiz) return;
-      const gecen = (Date.now() - egzersizBaslangic) / 1000;
+      // Saniyede en çok 30 kare: ağır hareket için yeter, telefonu yormaz.
+      const an = Date.now();
+      if (an - sonCizim < 30) { egzersizKare = requestAnimationFrame(dongu); return; }
+      sonCizim = an;
+      const gecen = (an - egzersizBaslangic) / 1000;
       try {
         egzersiz.ciz(gecen, molaSuresiAl());
         // Son üç saniyede haber ver: mola aniden bitince ekrana dönmek
@@ -2434,7 +2517,7 @@
         // ekranın kendisi hazırlık yapıyor.
         const kalanSn = molaSuresiAl() - gecen;
         const y = kalanSn <= 3 && kalanSn > 0
-          ? C('Az kaldı — hazırlan')
+          ? C('Az kaldı, hazırlan')
           // C() SART: bu yol mola sirasinda saniyede birkac kez
           // yaziyor ve kullanicinin EN COK gordugu metin bu. Ustteki
           // statik yol (satir ~1624) zaten C()'den geciyordu; burasi
@@ -2517,11 +2600,11 @@
     /* ÜÇ DURUM. Eskiden ikiydi ve ikincisi "birkaç saniye kaldı"
        diyordu — yirmi dakikalık uzun molada düpedüz yalan. */
     e.textContent = motor.ayarlar.molaAtlanabilir
-      ? CS('Mola sürüyor. Bitirmek için "Molayı atla"yı basılı tut.',
-           'Break in progress. Hold “Skip break” to end it.')
+      ? CS('Mola sürüyor. Geçmek için aşağıdaki düğmeyi basılı tut.',
+           'Break in progress. Press and hold the button below to skip it.')
       : acilKip
-        ? CS('Mola sürüyor. Bitirmek için "Molayı bitir"i basılı tut.',
-             'Break in progress. Hold “End break” to end it.')
+        ? CS('Mola sürüyor. Bitirmek için aşağıdaki düğmeyi basılı tut.',
+             'Break in progress. Press and hold the button below to end it.')
         : CS(`Mola sürüyor. ${ACIL_CIKIS_ESIGI} saniye sonra bitirme düğmesi çıkar.`,
              `Break in progress. An end-break button appears after ${ACIL_CIKIS_ESIGI} seconds.`);
     e.hidden = false;
@@ -2634,13 +2717,13 @@
     // Önce gözünü ekrandan ayırmasını istiyoruz; hemen okunacak bir şey
     // versek gözü ekranda tutmuş olurduk. Kısa molalarda gecikme de kısalır.
     const nedenGecikme = Math.min(4000, molaSuresiAl() * 200);
-    og.nedenKart.classList.remove('gorunur');
+    og.nedenKart.classList.remove('gorunur', 'tam');
     clearTimeout(nedenZaman);
     nedenZaman = setTimeout(async () => {
       // Her molada FARKLI TÜRDE kart: göz bilgisi, hava durumu,
       // kişisel özet, pratik ipucu. Sırayı MolaIcerik tutuyor.
       let k = null;
-      try { k = await MolaIcerik.sonraki(motor.istatistik); } catch {}
+      try { k = await MolaIcerik.sonraki(motor.istatistik, { hedef: hedefAl(), sn: motor.ayarlar.molaSuresi }); } catch {}
       if (!k) {                                   // en kötü ihtimalde eski davranış
         bilgiSirasi++;
         k = { tur: 'bilgi', ...BILGILER[bilgiSirasi % BILGILER.length] };
@@ -2648,7 +2731,7 @@
       // Mola bu arada bittiyse kartı hiç açma
       if (!molaAcik) return;
 
-      og.nedenBaslik.textContent = `${MolaIcerik.ETIKET[k.tur] || 'Neden?'} — ${k.baslik}`;
+      og.nedenBaslik.textContent = `${(MolaIcerik.ETIKET[k.tur] || 'Neden?') + (k.tur === 'bilgi' ? ' ' : ': ')}${k.baslik}`;
       og.nedenMetin.textContent = k.metin;
       og.nedenKaynak.textContent = k.kaynak ? CS(`Kaynak: ${k.kaynak}`, `Source: ${k.kaynak}`) : '';
       og.nedenKart.dataset.tur = k.tur;
@@ -2667,6 +2750,7 @@
     // molanın 20. saniyesinde `acilCikisiTazele` ile beliriyor.
     acilKip = false;
     og.atla.classList.toggle('gizli', !motor.ayarlar.molaAtlanabilir);
+    og.molaErtele.classList.toggle('gizli', !motor.ayarlar.molaAtlanabilir || tanitimMolasi);
     og.atla.textContent = atlaEtiketi();
 
     /* IKINCI DUYURU KALDIRILDI. Burada `og.okuyucu.textContent`
@@ -2856,7 +2940,7 @@
   });
 
   og.ayKarartma?.addEventListener('input', () => {
-    og.ayKarartmaDeger.textContent = og.ayKarartma.value + '%';
+    og.ayKarartmaDeger.textContent = CS('%' + og.ayKarartma.value, og.ayKarartma.value + '%');
     /* ANINDA UYGULANIYOR: karartmayi secerken sonucu gormek gerekir,
        "Kaydet"e basip mola ekranini beklemek degil. */
     document.documentElement.style.setProperty(
@@ -2983,10 +3067,10 @@
 
     const aciklama = [];
     aciklama.push(masaustundanSon
-      ? CS('Kaynak: Windows sürümü — bilgisayarındaki gerçek ekran süresi.',
-           'Source: the Windows app — real screen time on this computer.')
-      : CS('Kaynak: bu sekme — yalnızca uygulama açıkken geçen süre.',
-           'Source: this tab — only the time this app itself was open.'));
+      ? CS('Kaynak: Windows sürümü; bilgisayarındaki gerçek ekran süresi.',
+           'Source: the Windows app; real screen time on this computer.')
+      : CS('Kaynak: bu sekme; yalnızca uygulama açıkken geçen süre.',
+           'Source: this tab; only the time this app itself was open.'));
     if (olcusuz > 0) {
       /* SEBEBI YAZIYORUZ. Sessizce dusurulen sure, sessizce uydurulan
          sure kadar kotu: ikisinde de kullanici ekrandaki sayinin ne
@@ -3025,7 +3109,7 @@
           'Keep the Windows app running for real screen time on this computer.'));
       }
     }
-    e.textContent = satirlar.join(' · ') + ' — ' + aciklama.join(' ');
+    e.textContent = satirlar.join(' · ') + '. ' + aciklama.join(' ');
     e.classList.remove('gizli');
     /* COZUM AYARLAR PENCERESINDE DEGIL, SORUNUN YANINDA.
 
@@ -3038,8 +3122,8 @@
       const gerek = olcusuz > 0 && !arkaPlanAcik;
       og.arkaPlanAc.classList.toggle('gizli', !gerek);
       if (gerek) {
-        og.arkaPlanAc.textContent = CS('⏱ Arka planda da say',
-                                       '⏱ Keep counting in the background');
+        og.arkaPlanAc.textContent = CS('Arka planda da say',
+                                       'Keep counting in the background');
       }
     }
     okuyucuyaSoyle(e.textContent);
@@ -3054,9 +3138,9 @@
     kaydet();
     og.arkaPlanAc.classList.add('gizli');
     const soz = CS(
-      'Tamam — arka planda da saymaya devam edeceğim. '
+      'Tamam: arka planda da saymaya devam edeceğim. '
       + 'Kapatmak istersen ayarlardan aynı anahtarı kullan.',
-      'Done — I will keep counting in the background. '
+      'Done: I will keep counting in the background. '
       + 'Use the same switch in Settings to turn it off.');
     if (og.saatlikAyrinti) {
       og.saatlikAyrinti.textContent = soz;
@@ -3157,14 +3241,14 @@
        bu oldu. */
     if (og.saatlikAmac) {
       const amac = masaustundan
-        ? CS('🖥 Windows sürümünden: bilgisayarındaki gerçek ekran süresi. '
+        ? CS('Windows sürümünden: bilgisayarındaki gerçek ekran süresi. '
              + 'Göz Molası saatin yanında açık olduğu sürece ölçülür.',
-             '🖥 From the Windows app: real screen time on this computer, '
+             'From the Windows app: real screen time on this computer, '
              + 'measured whenever Eye Break is running in the tray.')
-        : CS('Yalnızca bu uygulama açıkken geçen süreyi ölçebiliyoruz — '
-             + 'telefonun toplam ekran süresini bir web uygulaması göremez.',
-             'We can only measure the time this app itself is open — a web '
-             + 'app cannot see your phone\u2019s total screen time.');
+        : CS('Yalnız bu uygulama açıkken geçen süre ölçülür. Bir web '
+             + 'uygulaması telefonun toplam ekran süresini göremez.',
+             'Only the time this app is open is measured. A web app cannot '
+             + 'see your phone\u2019s total screen time.');
       if (og.saatlikAmac.textContent !== amac) og.saatlikAmac.textContent = amac;
     }
     /* IKI AYRI SAYI, BILEREK.
@@ -3338,7 +3422,7 @@
           ? Math.max(2, Math.round((olcusuz / enCok) * 100)) + '%' : '0%';
         if (olcusuzOge.style.height !== oy) olcusuzOge.style.height = oy;
       }
-      const etiket = `${String(s).padStart(2, '0')}:00 — ` + sur(deger);
+      const etiket = `${String(s).padStart(2, '0')}:00 · ` + sur(deger);
       if (cubuk.title !== etiket) cubuk.title = etiket;
       if (deger > 0) { if (sutun.dataset.bos) delete sutun.dataset.bos; }
       else if (sutun.dataset.bos !== '1') sutun.dataset.bos = '1';
@@ -3437,8 +3521,8 @@
           'No hourly breakdown was recorded for this day.');
       } else if (toplam < 1 || gercekEnCok <= 0) {
         og.saatlikAlt.textContent = saatlikGeriGun === 0
-          ? CS('Bugün henüz ölçülen süre yok — uygulama açıkken birikir.',
-               'Nothing measured yet today — it builds up while the app is open.')
+          ? CS('Bugün henüz ölçülen süre yok; uygulama açıkken birikir.',
+               'Nothing measured yet today; it builds up while the app is open.')
           : CS(`${gunSozu}: ölçülen süre yok.`,
                `${gunSozu}: no measured time.`);
       } else {
@@ -3521,8 +3605,8 @@
   }
   function atlaEtiketi() {
     return acilKip
-      ? CS('Molayı bitir — basılı tut', 'End break — press and hold')
-      : CS('Atlamak için basılı tut', 'Press and hold to skip');
+      ? CS('Bitirmek için basılı tut', 'Press and hold to end')
+      : CS('Geçmek için basılı tut', 'Hold to skip');
   }
   function holdIptal() {
     clearTimeout(holdZaman);
@@ -3531,6 +3615,18 @@
     og.atla.style.transition = 'background .2s ease';
     og.atla.style.background = '';
   }
+  /* MOLA EKRANINDAN ERTELEME. Uyarı balonundaki "5 dk ertele" ile aynı söz,
+     yalnız "Mola atlanabilsin" açıkken. Atlanan mola SAYILMAZ: mola iptal
+     olmuyor, beş dakika sonra yeniden geliyor. */
+  og.molaErtele.addEventListener('click', () => {
+    if (!molaAcik || !motor.ayarlar.molaAtlanabilir || tanitimMolasi) return;
+    motor.uzunMoladaMi = false;
+    molaEkraniKapat();
+    motor._asamayaGec('calisiyor', 5 * 60);
+    okuyucuyaSoyle(CS('Mola 5 dakika sonraya alındı.', 'Break moved to 5 minutes from now.'));
+    haberVer(CS('Mola ertelendi', 'Break postponed'),
+             CS('5 dakika sonra yeniden gelir', 'It will be back in 5 minutes'));
+  });
   og.atla.addEventListener('pointerdown', holdBasla);
   og.atla.addEventListener('pointerup', holdIptal);
   og.atla.addEventListener('pointerleave', holdIptal);
@@ -3573,10 +3669,10 @@
     const uzunDk = Math.round((motor.ayarlar.uzunMolaSuresi || 300) / 60);
     $('uzunMolaBaslik').textContent = CS('Uzun mola zamanı', 'Time for a long break');
     $('uzunMolaMetin').textContent = CS(
-      `${dk} dakikadır aralıksız çalışıyorsun. ${uzunDk} dakikalık bir mola `
-        + 'gözünü ve boynunu belirgin biçimde dinlendirir.',
+      `${dk} dakikadır aralıksız çalışıyorsun. ${uzunDk} dakika ara ver, `
+        + 'gözün ve boynun dinlensin.',
       `You have been working for ${dk} minutes without a real rest. `
-        + `A ${uzunDk}-minute break gives your eyes and neck a real recovery.`);
+        + `Take ${uzunDk} minutes to rest your eyes and neck.`);
     $('uzunMolaEvet').textContent = CS('Uzun mola ver', 'Take a long break');
     $('uzunMolaSonra').textContent = CS('Şimdi değil', 'Not now');
     // Bir sonraki tike birak: mola ortusu kapansin, kart sonra gorunsun.
@@ -3675,6 +3771,7 @@
      sayacin sicradigini goruyor; gormeyene hicbir sey ulasmiyordu -
      "bastim mi, oldu mu?" sorusu cevapsiz kaliyordu. Bir goz sagligi
      uygulamasinda az goren kullanici burada normalden fazla var. */
+  let sonCizilenAn = '';
   motor
     .uzerine('ertelendi', (saniye) => {
       const dk = Math.round((+saniye || 0) / 60);
@@ -3684,7 +3781,14 @@
       okuyucuyaSoyle(CS(`Mola ${dk} dakika sonraya alındı.`,
                         `Break moved to ${dk} minutes from now.`));
     })
-    .uzerine('tik', ekraniCiz)
+    /* Motor saniyede dört kez yokluyor (mola tam vaktinde gelsin diye);
+       ekran yalnız GÖRÜNEN saniye değişince çiziliyor. */
+    .uzerine('tik', (d) => {
+      const an = `${d.durum}${Math.ceil(d.kalan)}`;
+      if (an === sonCizilenAn) return;
+      sonCizilenAn = an;
+      ekraniCiz(d);
+    })
     .uzerine('degisti', (d) => { ekraniCiz(d); kaydet(); })
     .uzerine('uyari', (kalan) => balonGoster(kalan))
     .uzerine('molaBasladi', () => { balonGizle(); molaEkraniAc(); })
@@ -3732,13 +3836,13 @@
          diyordu; telefon varsayilaninda sayac KALDIGI YERDEN devam
          ediyor. Sifirlanip sifirlanmadigi artik olayla geliyor. */
       const mesaj = sifirlandi
-        ? CS(`${dk} dakika ekrandan uzak kaldın — gözlerin zaten dinlendi, `
+        ? CS(`${dk} dakika ekrandan uzak kaldın; gözlerin zaten dinlendi, `
              + 'sayaç baştan başladı.',
-             `You were away from the screen for ${dk} minutes — your eyes have `
+             `You were away from the screen for ${dk} minutes; your eyes have `
              + 'already rested, so the timer started over.')
-        : CS(`${dk} dakika ekrandan uzak kaldın — gözlerin dinlendi. `
+        : CS(`${dk} dakika ekrandan uzak kaldın; gözlerin dinlendi. `
              + 'Sayaç kaldığı yerden devam ediyor.',
-             `You were away from the screen for ${dk} minutes — your eyes have `
+             `You were away from the screen for ${dk} minutes; your eyes have `
              + 'rested. The timer continues where it left off.');
       /* `okuyucuyaSoyle` KULLANILIYOR, dogrudan yazma DEGIL.
 
@@ -3751,9 +3855,11 @@
          `okuyucuyaSoyle` once alani temizleyip sonra yaziyor; ayni
          metin ust uste gelirse de duyurulsun diye. */
       okuyucuyaSoyle(mesaj);
-      const eski = og.aciklama.textContent;
-      og.aciklama.textContent = mesaj;
-      setTimeout(() => { og.aciklama.textContent = eski; }, 8000);
+      haberVer(CS('Gözlerin dinlendi', 'Your eyes have rested'), sifirlandi
+        ? CS(`${dk} dakika uzaktaydın, sayaç baştan başladı`,
+             `You were away for ${dk} min, so the timer started over`)
+        : CS(`${dk} dakika uzaktaydın, sayaç kaldığı yerden sürüyor`,
+             `You were away for ${dk} min, the timer carries on`));
     })
     .uzerine('uzunMolaOnerisi', (kesintisizSn) => uzunMolaOner(kesintisizSn))
     .uzerine('molaAtlandi', () => {
@@ -3891,9 +3997,9 @@
            ariyor ve bu uzun cumleler sozlukte YOKTU -- Ingilizce kipte
            oldugu gibi Turkce kaliyorlardi. */
         CS('Molalarda karşına çıkan kartlar. Kanıtı zayıf olanlarda bunu '
-           + 'açıkça yazıyoruz — abartılı sağlık iddiası yok.',
+           + 'açıkça yazıyoruz, abartılı sağlık iddiası yok.',
            'The cards you see during breaks. Where the evidence is weak we '
-           + 'say so plainly — no exaggerated health claims.'),
+           + 'say so plainly, no exaggerated health claims.'),
         dizi.map((b) => bilgiOgesi(b.baslik, b.metin, b.kaynak))));
     } catch {}
 
@@ -3917,12 +4023,16 @@
 
     // 4) Dünyadan — İngilizcede henüz yok
     try {
-      if (typeof DUNYA !== 'undefined' && DUNYA.length && aktifDil() !== 'en') {
+      const dunya = aktifDil() === 'en' && typeof DUNYA_EN !== 'undefined'
+        ? DUNYA_EN : (typeof DUNYA !== 'undefined' ? DUNYA : []);
+      if (dunya.length) {
         parcalar.push(bilgiBolumu(
-          'Dünyadan', DUNYA.length,
-          'Göz sağlığıyla ilgisi yok. Molada birkaç saniyeliğine merak '
+          CS('Dünyadan', 'From around the world'), dunya.length,
+          CS('Göz sağlığıyla ilgisi yok. Molada birkaç saniyeliğine merak '
           + 'edilecek bir şey olsun diye.',
-          DUNYA.map((b) => bilgiOgesi(b.baslik, b.metin, b.kaynak))));
+          'Nothing to do with eye health. Just something to be curious '
+          + 'about for a few seconds during a break.'),
+          dunya.map((b) => bilgiOgesi(b.baslik, b.metin, b.kaynak))));
       }
     } catch {}
 
@@ -4005,21 +4115,21 @@
       baslik = CS('Serin sürüyor', 'Your streak is alive');
       metin = CS(
         `${SAYI(seri)} gündür üst üste günlük hedefini tutturuyorsun. `
-        + `Son 7 günde ${SAYI(toplam)} göz molası.`,
+        + `Bugünden önceki 6 günde ${SAYI(toplam)} göz molası.`,
         `${SAYI(seri)} days in a row on your daily goal. `
-        + `${SAYI(toplam)} eye breaks in the last 7 days.`);
+        + `${SAYI(toplam)} eye breaks in the 6 days before today.`);
     } else if (araGun >= 2) {
       baslik = CS('Tekrar hoş geldin', 'Welcome back');
       metin = CS(
-        `${SAYI(araGun)} gündür uğramamışsın. Son 7 gününde `
-        + `${SAYI(toplam)} göz molası var — kaldığın yerden devam.`,
-        `You have been away for ${SAYI(araGun)} days. Your last 7 days `
-        + `hold ${SAYI(toplam)} eye breaks — pick up where you left off.`);
+        `${SAYI(araGun)} gündür uğramamışsın. Bugünden önceki 6 günde `
+        + `${SAYI(toplam)} göz molası var, kaldığın yerden devam.`,
+        `You have been away for ${SAYI(araGun)} days. The 6 days before today `
+        + `hold ${SAYI(toplam)} eye breaks, pick up where you left off.`);
     } else {
       baslik = CS('Hoş geldin', 'Welcome back');
       metin = CS(
-        `Son 7 günde ${SAYI(toplam)} göz molası verdin.`,
-        `You took ${SAYI(toplam)} eye breaks in the last 7 days.`);
+        `Bugünden önceki 6 günde ${SAYI(toplam)} göz molası verdin.`,
+        `You took ${SAYI(toplam)} eye breaks in the 6 days before today.`);
     }
 
     og.hosGeldinBaslik.textContent = baslik;
@@ -4046,7 +4156,7 @@
     /* ONDALIKLI: haftalik kart "5,5" derken rapor "6" diyordu -
        ayni sayi iki ekranda iki turlu gorunuyordu. */
     og.raporOrtalama.textContent = o.ortalama === null
-      ? '—' : SAYI(o.ortalama, 1);
+      ? CS('yok', 'none') : SAYI(o.ortalama, 1);
     og.raporHedefGun.textContent = SAYI(o.hedefTutan);
     og.raporEkran.textContent = sureMetni(o.toplamEkran);
     og.raporAtlanan.textContent = SAYI(o.toplamAtlanan);
@@ -4092,7 +4202,7 @@
       sayi.className = 'sayi';
       // Veri yoksa SAYI YAZMIYORUZ. "0" yazmak "o gün hiç mola
       // vermedin" demektir; oysa o gün uygulama yoktu.
-      sayi.textContent = g.veriVar ? SAYI(g.mola) : '—';
+      sayi.textContent = g.veriVar ? SAYI(g.mola) : CS('yok', 'none');
       satir.append(ad, yol, sayi);
       og.raporGunler.appendChild(satir);
     }
@@ -4100,7 +4210,7 @@
       `Günlük mola sayıları: ` + o.gunler.map((g) =>
         `${g.bugunMu ? 'bugün' : g.ad} ${g.veriVar ? g.mola : 'veri yok'}`).join(', '),
       `Breaks by day: ` + o.gunler.map((g) =>
-        `${g.bugunMu ? 'today' : g.ad} ${g.veriVar ? g.mola : 'no data'}`).join(', ')));
+        `${g.bugunMu ? 'today' : C(g.ad)} ${g.veriVar ? g.mola : 'no data'}`).join(', ')));
 
     /* SONUÇ CÜMLESİ ANCAK YETERLİ VERİYLE. Üç dolu günün altında
        "en iyi günün salı" demek uydurma bir kesinlik verir; bu depoda
@@ -4159,7 +4269,7 @@
     let o;
     try { o = Gecmis.haftaOzeti(motor.istatistik, hedefAl()); } catch { return; }
     const satirlar = [
-      CS('Göz Molası — bu hafta', 'Eye Break — this week'),
+      CS('Göz Molası: bu hafta', 'Eye Break: this week'),
       CS(`${SAYI(o.toplamMola)} göz molası · ${sureMetni(o.toplamEkran)} ekran süresi`,
          `${SAYI(o.toplamMola)} eye breaks · ${sureMetni(o.toplamEkran)} screen time`),
     ];
@@ -4208,7 +4318,11 @@
     /* Rapor SEKMEYE GIRILINCE ciziliyor, her tikte degil: haftalik
        veri saniyede dort kez degismiyor ve bos yere cizmek bugun
        saatlik grafikte titremeye yol acmisti. */
-    if (ad === 'sekmeRapor') raporCiz();
+    if (ad === 'sekmeRapor') {
+      raporCiz();
+      saatlikCiz(); seviyeCiz(); etiketleriCiz();
+    }
+    try { window.scrollTo(0, 0); } catch {}
   }
   sekmeler.forEach((s) => s.dugme?.addEventListener(
     'click', () => sekmeSec(s.panel.id)));
@@ -4336,8 +4450,9 @@
      Renkler CSS'te tanımlı; buradaki değerler sadece seçici dairelerde
      önizleme göstermek için. */
   const TEMALAR = [
-    { id: 'beyaz',    ad: 'Beyaz',          zemin: '#ffffff', a: '#0f8c78', b: '#9a6410' },
-    { id: 'otomatik', ad: C('Sistemle aynı'), zemin: '#141130', a: '#7ee0d2', b: '#ffc46b' },
+    { id: 'beyaz',    ad: 'Petrol (açık)',  zemin: '#f0f6f3', a: '#0b6a55', b: '#8a5a10' },
+    { id: 'petrol',   ad: 'Petrol (koyu)',  zemin: '#071a16', a: '#6fd0b4', b: '#f0c98a' },
+    { id: 'otomatik', ad: 'Sistemle aynı',  zemin: 'linear-gradient(120deg, #f0f6f3 50%, #071a16 50%)', a: '#0b6a55', b: '#6fd0b4' },
     { id: 'koyu',     ad: 'Gece moru',     zemin: '#141130', a: '#7ee0d2', b: '#ffc46b' },
     { id: 'dinginlik',ad: 'Dinginlik',     zemin: '#102830', a: '#8fd8c8', b: '#f0cfa0' },
     { id: 'okyanus',  ad: 'Okyanus',       zemin: '#0a1826', a: '#5fd3e8', b: '#ffb877' },
@@ -4384,11 +4499,11 @@
     if (og.canlilikDurum) {
       const ad = yuzde <= 75 ? CS('Sakin', 'Calm')
         : yuzde >= 130 ? CS('Canlı', 'Vivid') : CS('Dengeli', 'Balanced');
-      if (og.ayCanlilikDeger) og.ayCanlilikDeger.textContent = `${ad} · %${yuzde}`;
+      if (og.ayCanlilikDeger) og.ayCanlilikDeger.textContent = CS(`${ad} · %${yuzde}`, `${ad} · ${yuzde}%`);
       const destek = CSS.supports('color', 'oklch(from white l c h)');
       og.canlilikDurum.textContent = destek
-        ? CS(`${ad} (%${yuzde}) — yazı okunaklılığı değişmez, sadece renklerin doygunluğu`,
-             `${ad} (${yuzde}%) — only colour saturation changes; text legibility does not`)
+        ? CS('Yalnız renklerin doygunluğu değişir, yazı aynı okunur',
+             'Only colour saturation changes, text stays as readable')
         : C('Bu tarayıcı canlılık ayarını desteklemiyor; tema renkleri olduğu gibi kullanılıyor.');
       og.ayCanlilik.disabled = !destek;
     }
@@ -4473,14 +4588,14 @@
     let not = '';
     if (dk > 30) {
       not = '<span class="uyari-notu">' + CS(
-        '⚠ 30 dakikadan seyrek molanın faydası azalıyor. '
+        '30 dakikadan seyrek molanın faydası azalıyor. '
           + 'Amerikan Optometri Birliği 20 dakika öneriyor.',
-        '⚠ Breaks less often than every 30 minutes lose much of their benefit. '
+        'Breaks less often than every 30 minutes lose much of their benefit. '
           + 'The American Optometric Association suggests 20 minutes.') + '</span>';
     } else if (sn < 15) {
       not = '<span class="uyari-notu">' + CS(
-        '⚠ 15 saniyeden kısa mola gözün odak kasının gevşemesine yetmeyebilir.',
-        '⚠ A break shorter than 15 seconds may not let the focusing muscle relax.')
+        '15 saniyeden kısa mola gözün odak kasının gevşemesine yetmeyebilir.',
+        'A break shorter than 15 seconds may not let the focusing muscle relax.')
         + '</span>';
     } else if (dk <= 10) {
       /* Komsu iki dal `CS` kullaniyordu, bu dal kullanmiyordu. DOM
@@ -4559,7 +4674,7 @@
         try {
           const not = $('durumNotu');
           if (not) {
-            $('durumNotuSimge').textContent = '🔒';
+            notSimge('kilit');
             $('durumNotuBaslik').textContent = C('Aile kipi');
             /* HER ADIM YAZILIR.
 
@@ -4575,13 +4690,13 @@
                `CS` kullanıldı: sözlüğe yeni uzun cümle eklemek
                yerine iki dil yan yana dursun. */
             $('durumNotuMetin').textContent = CS(
-              'Aile kipi şifresiz açılamaz — çocuk tek dokunuşla kapatırdı. '
-              + 'Sırayla: aşağıya 4–8 rakamlı şifreyi yaz, "Şifreyi koy"a bas, '
-              + 'anahtarı tekrar aç, sonra en altta "Kaydet"e bas.',
-              'Family mode cannot be enabled without a password — a child '
-              + 'would switch it off in one tap. In order: type a 4–8 digit '
-              + 'password below, press "Set password", turn the switch on '
-              + 'again, then press "Save" at the bottom.');
+              'Aile kipi şifre ister. Sırayla: 4–8 rakamlı şifreyi yaz, '
+              + '“Şifreyi koy” de, anahtarı tekrar aç, sonra “Kaydet” de.',
+              'Family mode needs a password. In order: type 4–8 digits, press '
+              + '“Set PIN”, turn the switch on again, then press “Save”.');
+            /* Not ana ekranda; ayar penceresi onu örtüyor. Aynı söz şifre
+               alanının hemen altında da yazsın ki kullanıcı görsün. */
+            og.kilitDurum.textContent = $('durumNotuMetin').textContent;
             not.hidden = false;
             $('durumNotuKapat')?.addEventListener(
               'click', () => { not.hidden = true; });
@@ -4910,13 +5025,13 @@
     og.ayAksam.checked = aksamKipi;
     og.ayAksamSaat.value = aksamSaat;
     og.ayAksamSatir.classList.toggle('gizli', !aksamKipi);
-    og.ayVurgu.value = kendiVurgu || '#7c5cff';
+    og.ayVurgu.value = kendiVurgu || '#0b6a55';
     og.ayHaftaSonu.value = motor.ayarlar.haftaSonu || 'ayni';
     og.ayHsBas.value = motor.ayarlar.haftaSonuBas || '11:00';
     og.ayHsBit.value = motor.ayarlar.haftaSonuBit || '20:00';
     haftaSonuSatiriniTazele();
     og.ayKarartma.value = Math.round((+motor.ayarlar.molaKarartma || 0) * 100);
-    og.ayKarartmaDeger.textContent = og.ayKarartma.value + '%';
+    og.ayKarartmaDeger.textContent = CS('%' + og.ayKarartma.value, og.ayKarartma.value + '%');
     og.ayMolaIcerik.value = motor.ayarlar.molaIcerik || 'tam';
     og.aySesTonu.value = motor.ayarlar.molaSesTonu || 'yumusak';
     og.ayHedef.value = hedefAl();
@@ -5335,19 +5450,15 @@
     try {
       const not = $('durumNotu');
       if (!not) return;
-      $('durumNotuSimge').textContent = '⚠';
+      notSimge('uyari');
       $('durumNotuBaslik').textContent = CS('Kayıt yapılamıyor', 'Cannot save');
       $('durumNotuMetin').textContent = CS(
-        'Cihazın depolama alanı dolu olabilir ya da tarayıcı site '
-        + 'verilerini engelliyor. Sayaç çalışmaya devam eder, ama bugünün '
-        + 'molaları, serin ve ayarların KAYDEDİLMİYOR — uygulamayı '
-        + 'kapatırsan kaybolurlar. Tarayıcı ayarlarından yer açabilir ya da '
-        + 'bu siteye veri saklama izni verebilirsin.',
-        'Your device storage may be full, or the browser is blocking site '
-        + 'data. The timer keeps running, but today\u2019s breaks, your '
-        + 'streak and your settings are NOT being saved \u2014 they will be '
-        + 'lost if you close the app. You can free up space or allow site '
-        + 'data for this site in your browser settings.');
+        'Sayaç çalışıyor ama molaların ve ayarların saklanmıyor; uygulamayı '
+        + 'kapatırsan kaybolur. Cihazda yer aç ya da tarayıcıda bu siteye '
+        + 'veri saklama izni ver.',
+        'The timer runs, but your breaks and settings are not being saved; '
+        + 'they will be lost when you close the app. Free up space or allow '
+        + 'this site to store data.');
       not.hidden = false;
       $('durumNotuKapat')?.addEventListener('click', () => { not.hidden = true; });
     } catch { }
@@ -5725,15 +5836,13 @@
         const kalanYazi = `${dk}:${String(sn).padStart(2, '0')}`;
         const not = $('durumNotu');
         if (not) {
-          $('durumNotuSimge').textContent = '🖥';
+          notSimge('pc');
           const b = $('durumNotuBaslik');
           if (b) b.textContent = CS('Windows sürümüyle eşitlendi',
                                     'Synced with the Windows version');
           $('durumNotuMetin').textContent = CS(
-            `Bu bilgisayarda Göz Molası açık. Sayaç baştan başlamadı, `
-            + `oradan devraldı: ${kalanYazi} kaldı.`,
-            `Eye Break is running on this computer. The timer did not `
-            + `restart — it continued from there: ${kalanYazi} left.`);
+            `Sayaç bilgisayardaki uygulamadan devraldı: ${kalanYazi} kaldı.`,
+            `The timer carried on from the app on this computer: ${kalanYazi} left.`);
           not.hidden = false;
           $('durumNotuKapat')?.addEventListener(
             'click', () => { not.hidden = true; });
@@ -5801,13 +5910,12 @@
     not.style.display = 'block';
     not.style.marginTop = '8px';
     not.textContent = CS(
-      'Telefonda: uygulama açıkken hatırlatır. Ekran kilitliyken '
-        + 'tarayıcılar sayacı dondurur — bu bir telefon sınırı, uygulama hatası değil. '
-        + 'Ayarlardan “Arka planda çalışmaya devam et” bunu büyük ölçüde çözer.',
+      'Telefonda uygulama açıkken hatırlatır. Ekran kilitliyken tarayıcı '
+        + 'sayacı dondurur. Ayarlardaki “Arka planda çalışmaya devam et” '
+        + 'bunu büyük ölçüde çözer.',
       'On a phone it reminds you while the app is open. When the screen is '
-        + 'locked, browsers freeze the timer — that is a phone limitation, not '
-        + 'an app bug. “Keep running in the background” in Settings largely '
-        + 'solves it.');
+        + 'locked the browser freezes the timer. “Keep running in the '
+        + 'background” in Settings largely solves it.');
     document.querySelector('.alt-bilgi')?.appendChild(not);
   }
 
@@ -5856,10 +5964,8 @@
         $('gecikmisMolaBaslik').textContent =
           CS('Molan sen yokken geldi', 'Your break came due while you were away');
         $('gecikmisMolaMetin').textContent = CS(
-          `${g} dakika uzaktaydın. Sayaç sıfırlanmadı ve mola kaybolmadı —`
-          + ` istersen şimdi alabilirsin, istemezsen sırasında gelir.`,
-          `You were away for ${g} min. The timer was not reset and the break`
-          + ` was not lost — take it now, or wait for the next one.`);
+          `${g} dakika uzaktaydın. Mola kaybolmadı: şimdi ver ya da sırasını bekle.`,
+          `You were away for ${g} min. The break is not lost: take it now or wait for the next one.`);
         const ver = $('gecikmisMolaVer');
         ver.textContent = CS('Molamı şimdi ver', 'Take my break now');
         ver.addEventListener('click', () => {
@@ -5908,41 +6014,26 @@
          cümle kurmak, yanlış sayı kadar zararlı. */
       metin = (d >= 1)
         ? CS(
-          `Mola ekranı açıkken ${d} dakika ayrılmışsın. Sayaç yeniden `
-          + `başladı — o mola sayılmadı, çünkü ekranda geçmedi.`,
-          `You left for ${d} minutes while the break screen was open. The `
-          + `timer restarted — that break was not counted, because it did `
-          + `not run on screen.`)
+          `Mola sürerken ${d} dakika ayrıldın. O mola sayılmadı, sayaç yeniden başladı.`,
+          `You left for ${d} minutes during a break. It was not counted and the timer restarted.`)
         : CS(
-          'Mola ekranı kapandı. Sayaç yeniden başladı — o mola '
-          + 'sayılmadı, çünkü ekranda geçmedi.',
-          'The break screen closed. The timer restarted — that break was '
-          + 'not counted, because it did not run on screen.');
+          'Mola ekranı kapandı. O mola sayılmadı, sayaç yeniden başladı.',
+          'The break screen closed. That break was not counted and the timer restarted.');
     } else if (sebep && sebep.tur === 'saat-degisti') {
       /* "Kapalıydın" DEMİYORUZ: kullanıcı hiç ayrılmamış olabilir.
          Ölçüldü: saat 1 saat ileri alınınca uygulama "60 dakika
          kapalıydı" diyordu. Ne olduğunu bilmediğimizde, bilmediğimizi
          söylemek uydurmaktan iyidir. */
       metin = CS(
-        'Cihazın saati değişmiş görünüyor (yaz saati ya da elle ayar). '
-        + 'Geçen süreyi güvenilir ölçemediğimiz için sayaç yeniden '
-        + 'başladı — kapalı kaldığın için değil.',
-        'Your device clock appears to have changed (daylight saving or a '
-        + 'manual adjustment). We cannot measure the elapsed time '
-        + 'reliably, so the timer restarted — not because you were away.');
+        'Cihazın saati değişmiş. Geçen süre güvenle ölçülemediği için '
+        + 'sayaç yeniden başladı.',
+        'Your device clock has changed. The elapsed time could not be '
+        + 'measured reliably, so the timer restarted.');
     } else if (sebep && sebep.tur === 'uzun-kapali') {
       const dk = Math.max(1, sebep.dakika | 0);
       metin = CS(
-        `Uygulama ${dk} dakika kapalıydı, o yüzden sayaç yeniden başladı — `
-        + `o kadar süre ekrandan uzaktaysan gözlerin zaten dinlendi. `
-        + `Tarayıcı, sekmesi kapalıyken hiçbir şey ölçemez; bu bir ayar `
-        + `değil, teknik bir sınır. Bilgisayarında kapalıyken de ölçmesi `
-        + `için Windows sürümünü kullanabilirsin.`,
-        `The app was closed for ${dk} minutes, so the timer restarted — `
-        + `if you were away from the screen that long, your eyes already `
-        + `rested. A browser cannot measure anything while its tab is `
-        + `closed; that is a technical limit, not a setting. On a `
-        + `computer, the Windows version keeps measuring.`);
+        `Uygulama ${dk} dakika kapalıydı, gözlerin bu sürede dinlenmiş sayıldı.`,
+        `The app was closed for ${dk} minutes, which counted as rest for your eyes.`);
     }
     if (!metin) return;
     /* KENDİ BAŞLIĞINI YAZ, VARSAYILANA GÜVENME.
@@ -5953,7 +6044,7 @@
        önce "Linki kopyala" notu çıkmışsa, sonraki sıfırlama notu o
        başlıkla görünüyordu: yanlış başlık, doğru metin. Kendisinden
        uzun yaşayan durum. */
-    $('durumNotuSimge').textContent = '↺';
+    notSimge('basa');
     $('durumNotuBaslik').textContent = CS('Sayaç sıfırdan başladı',
                                           'The timer started over');
     $('durumNotuMetin').textContent = metin;
@@ -5978,7 +6069,7 @@
       d.id = 'durumNotuCikis';
       d.className = 'dugme kucuk';
       d.style.marginTop = '8px';
-      d.textContent = CS('Bir daha sıfırlama', 'Stop resetting it');
+      d.textContent = CS('Bir daha sıfırlama', 'Never reset it');
       d.addEventListener('click', () => {
         motor.ayarlar.uzakKalincaSifirla = false;
         uzakSifirla = false;
@@ -6112,7 +6203,7 @@
     });
     $('guncelleKapat')?.addEventListener('click', () => {
       serit.classList.remove('acik');
-      setTimeout(() => { serit.hidden = true; }, 400);
+      setTimeout(() => { serit.hidden = true; }, 220);
     });
   }
 
@@ -6148,8 +6239,10 @@
   document.addEventListener('focusin', (e) => {
     const alan = e.target;
     if (!alan.closest || !alan.closest('dialog[open]')) return;
+    // Yalnız klavye açan alanlar: anahtara dokununca sayfa zıplamasın.
+    if (!alan.matches('input[type="text"], input[type="search"], input[type="password"]')) return;
     setTimeout(() => {
-      try { alan.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      try { alan.scrollIntoView({ block: 'center' }); }
       catch { }
     }, 150);
   });
@@ -6184,7 +6277,7 @@
       if (sonDenetim && simdi - sonDenetim >= 0 &&
           simdi - sonDenetim < DENETIM_ARASI) return;
       sonDenetim = simdi;
-      try { kayit.update(); } catch {}
+      try { kayit.update()?.catch?.(() => {}); } catch {}
     };
 
     navigator.serviceWorker.register('sw.js').then((kayit) => {

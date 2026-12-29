@@ -25,7 +25,7 @@ const DUNYA = [
     baslik: 'Venüs’te bir gün, bir yıldan uzun',
     metin: 'Venüs kendi ekseninde bir turu 243 Dünya gününde tamamlıyor, '
          + 'Güneş çevresindeki turu ise 225 günde. Yani orada gün, yıldan uzun.',
-    kaynak: 'NASA — Venus Fact Sheet',
+    kaynak: 'NASA, Venus Fact Sheet',
   },
   {
     baslik: 'Okyanus tabanının çoğu haritalanmadı',
@@ -36,7 +36,7 @@ const DUNYA = [
   {
     baslik: 'Ahtapotun üç kalbi var',
     metin: 'İkisi solungaçlara kan pompalar, biri vücuda. Yüzerken vücuda '
-         + 'pompalayan kalp duruyor — bu yüzden ahtapotlar yüzmek yerine '
+         + 'pompalayan kalp duruyor; bu yüzden ahtapotlar yüzmek yerine '
          + 'yürümeyi tercih ediyor.',
     kaynak: 'Wells, Journal of Experimental Biology',
   },
@@ -50,7 +50,7 @@ const DUNYA = [
     baslik: 'Oxford, Aztek İmparatorluğu’ndan eski',
     metin: 'Oxford’da 1096’dan beri ders veriliyor. Aztek İmparatorluğu ise '
          + '1428’de kuruldu. Oxford, Aztekler ortaya çıktığında üç yüz yıllıktı.',
-    kaynak: 'University of Oxford — kurumsal tarihçe',
+    kaynak: 'University of Oxford, kurumsal tarihçe',
   },
   {
     baslik: 'Ay her yıl uzaklaşıyor',
@@ -67,7 +67,7 @@ const DUNYA = [
   {
     baslik: 'Vücudundaki bakteri sayısı, hücrelerin kadar',
     metin: 'Uzun süre "10 kat fazla" denirdi. 2016’da yapılan dikkatli sayım '
-         + 'oranı yaklaşık 1,3’e 1 buldu — yani neredeyse başa baş.',
+         + 'oranı yaklaşık 1,3’e 1 buldu, yani neredeyse başa baş.',
     kaynak: 'Sender, Fuchs & Milo, PLOS Biology, 2016',
   },
   {
@@ -99,7 +99,7 @@ const DUNYA = [
     baslik: 'Güneş ışığı sana 8 dakika önce yola çıktı',
     metin: 'Işık Güneş’ten Dünya’ya 8 dakika 20 saniyede geliyor. Pencereden '
          + 'gördüğün ışık, Güneş’i sekiz dakika önceki hâliyle gösteriyor.',
-    kaynak: 'NASA — Sun Fact Sheet',
+    kaynak: 'NASA, Sun Fact Sheet',
   },
   {
     baslik: 'Nepal’in bayrağı dörtgen değil',
@@ -110,7 +110,7 @@ const DUNYA = [
   {
     baslik: 'Bir kitap yazan en eski isim bir kadın',
     metin: 'Adı bilinen en eski yazar, MÖ 2300’lerde yaşamış Akkadlı rahibe '
-         + 'Enheduanna. Tabletlerine adını yazmış — imzalı en eski edebiyat.',
+         + 'Enheduanna. Tabletlerine adını yazmış; imzalı en eski edebiyat.',
     kaynak: 'British Museum / Penn Museum koleksiyonları',
   },
   {
@@ -122,7 +122,7 @@ const DUNYA = [
   {
     baslik: 'Dünyanın en uzun yer adı Yeni Zelanda’da',
     metin: 'Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronuku'
-         + 'pokaiwhenuakitanatahu — 85 harf. Maori dilinde, bir tepeyi anlatıyor.',
+         + 'pokaiwhenuakitanatahu, 85 harf. Maori dilinde, bir tepeyi anlatıyor.',
     kaynak: 'Land Information New Zealand',
   },
   {
@@ -130,7 +130,7 @@ const DUNYA = [
     metin: '"Salary" kelimesi tuz anlamına gelen sal’dan geliyor ama askerlerin '
          + 'tuzla ödendiğine dair sağlam bir kanıt yok. Yaygın anlatı, doğrulanmış '
          + 'bir tarih değil.',
-    kaynak: 'Oxford English Dictionary — köken notu',
+    kaynak: 'Oxford English Dictionary, köken notu',
   },
 ];
 

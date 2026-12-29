@@ -104,17 +104,8 @@ YAZAN_JS = ["arayuz.js", "mola_icerik.js", "reklam.js"]
 # (asagida "kullanilmayan istisna"): olu istisna, olculmus gibi
 # gorunen olculmemis alandir.
 ELLE_ISTISNA = [
-    (u"Hesap Araçları",
-     u"baska uygulamanin MARKA adi (../hesap/ baglantisi) - cevrilmez"),
-    (u"Kur Pusulası",
-     u"baska uygulamanin MARKA adi (../kur/ baglantisi) - cevrilmez"),
     (u"Türkçe",
      u"dil seciciden dilin KENDI adi - Ingilizce arayuzde de 'Turkce' yazar"),
-    (u"Başlat’a bas. 20 dakika sonra ekran 20 saniyeliğine kapanacak, "
-     u"bu sırada gözünü 6 metre uzağa çevir.",
-     u"#aciklama'nin VARSAYILANI; acilista arayuz.js `aciklamaMetni()` "
-     u"(CS ile iki dilli) uzerine yaziyor. JS'teki cumle bilerek FARKLI "
-     u"kuruldugu icin (sayi iceriyor) dizge kurali yakalayamiyor"),
 ]
 
 # PAYDA ALT SINIRLARI - "sifir olcum = olculemedi".

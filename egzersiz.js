@@ -122,7 +122,7 @@ class UzagaBak extends Egzersiz {
 /* ---------------- Göz kırp ---------------- */
 class GozKirp extends Egzersiz {
   static ad = 'Göz kırp';
-  static yonerge = 'Kapak kapandığında sen de tam kırp — gözünü sıkıca kapat';
+  static yonerge = 'Kapak kapandığında sen de tam kırp, gözünü sıkıca kapat';
   static DONGU = 2;
 
   static KANAT = 7;      // diyafram kanadı sayısı
@@ -221,7 +221,7 @@ class GozKirp extends Egzersiz {
 
 /* ---------------- Yakın — uzak ---------------- */
 class YakinUzak extends Egzersiz {
-  static ad = 'Yakın — uzak';
+  static ad = 'Yakın, uzak';
   static yonerge = 'Nokta büyüyünce parmağına, küçülünce uzağa bak';
   static DONGU = 5;
 
@@ -268,14 +268,14 @@ class YakinUzak extends Egzersiz {
   }
 
   anlikYonerge(gecen) {
-    return this._evre(gecen) < 0.5 ? 'Şimdi YAKINA bak — parmağına' : 'Şimdi UZAĞA bak';
+    return this._evre(gecen) < 0.5 ? 'Şimdi YAKINA bak, parmağına' : 'Şimdi UZAĞA bak';
   }
 }
 
 /* ---------------- Gözünü kapat ---------------- */
 class GozKapat extends Egzersiz {
   static ad = 'Gözünü kapat';
-  static yonerge = 'Gözlerini kapat, yavaşça nefes al — bitince ses gelecek';
+  static yonerge = 'Gözlerini kapat, yavaşça nefes al; bitince ses gelecek';
 
   ciz(gecen, toplam) {
     this._hazirla();
@@ -314,7 +314,7 @@ class GozKapat extends Egzersiz {
 /* ---------------- Boynunu gevşet ---------------- */
 class Boyun extends Egzersiz {
   static ad = 'Boynunu gevşet';
-  static yonerge = 'Başını yavaşça çevir — omuzlarını geriye at';
+  static yonerge = 'Başını yavaşça çevir, omuzlarını geriye at';
   static DONGU = 6;
 
   _evre(gecen) { return (gecen % Boyun.DONGU) / Boyun.DONGU; }
