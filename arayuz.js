@@ -4156,13 +4156,13 @@
     /* ONDALIKLI: haftalik kart "5,5" derken rapor "6" diyordu -
        ayni sayi iki ekranda iki turlu gorunuyordu. */
     og.raporOrtalama.textContent = o.ortalama === null
-      ? CS('yok', 'none') : SAYI(o.ortalama, 1);
+      ? '–' : SAYI(o.ortalama, 1);
     og.raporHedefGun.textContent = SAYI(o.hedefTutan);
     og.raporEkran.textContent = sureMetni(o.toplamEkran);
     og.raporAtlanan.textContent = SAYI(o.toplamAtlanan);
     og.raporAralik.textContent = CS(
-      `son 7 gün · ${o.doluGun} günde veri var`,
-      `last 7 days · data on ${o.doluGun} of them`);
+      `son 7 gün · ${o.doluGun} gün kullanıldı`,
+      `last 7 days · used on ${o.doluGun}`);
 
     /* GEÇEN HAFTA SATIRI ANCAK VERİ VARSA. Önceki dönemde hiç kayıt
        yoksa `oncekiToplam` null gelir; "geçen hafta 0'dı" demek
@@ -4251,13 +4251,10 @@
          gostermek, kurali hic soylememekten kotu. */
       const eksik = SAYI(o.tamamlananGun | 0);
       og.raporYetersiz.textContent = CS(
-        `Sonuç çıkarmak için en az üç TAMAMLANMIŞ gün gerekiyor; şu an ${eksik} gün var `
-        + '(bugün henüz bitmedi, o yüzden sayılmıyor). '
-        + 'Birkaç gün daha kullanınca bu ekran haftanın özetini çıkarır.',
-        `At least three COMPLETED days are needed before drawing conclusions; `
-        + `there ${(o.tamamlananGun | 0) === 1 ? 'is' : 'are'} ${eksik} so far `
-        + '(today is not over, so it does not count). '
-        + 'After a few more days this screen will summarise your week.');
+        `Haftanın özeti üç tam gün dolunca burada çıkar. Biten gün: ${eksik}. `
+        + 'Bugün henüz bitmediği için sayılmıyor.',
+        `Your weekly summary appears here after three full days. Days finished: ${eksik}. `
+        + 'Today counts once it is over.');
     }
   }
 

@@ -1,17 +1,17 @@
 {
- "surum": "v257",
+ "surum": "v258",
  "ozetler": {
-  "index.html": "94a387d7101008c7",
-  "gizlilik.html": "dac7495e01601097",
-  "rehber.html": "37863b0cb879c201",
-  "guide.html": "32aa628dda8ea365",
+  "index.html": "e5aaf09fce5c63ef",
+  "gizlilik.html": "bdaa3cc48ce774b3",
+  "rehber.html": "8a97d9f3e324f35f",
+  "guide.html": "ac2dc132a71c29a0",
   "stil.css": "2c0de1419f19c52d",
   "dil.js": "e7b4edd665ec380b",
   "cekirdek.js": "dc58e40c40ae79dc",
   "degisiklikler.js": "22d8a707547ba84e",
   "kopru.js": "d2a2880e960c7e86",
   "mola_icerik.js": "580247e3d265f7f4",
-  "arayuz.js": "55c9387bcab0b008",
+  "arayuz.js": "a1258f8ed75d6961",
   "bilgiler.js": "bb79c5a1b7727a91",
   "bilgiler_en.js": "02dc45c329d64cbc",
   "dunya.js": "c1a507215876b5b2",
@@ -23,7 +23,7 @@
   "ikon-192.png": "23973a61b36f804d",
   "ikon-512.png": "1b02ed6c5748ec6c",
   "ikon-maskeli.png": "e2968276882742dc",
-  "onizleme.png": "a4a45c2b6ed35ebe",
-  "onizleme-en.png": "de544c1c4d629a0d"
+  "onizleme.png": "ee4dedf812e20c79",
+  "onizleme-en.png": "782206b60749e6bc"
  }
 }
