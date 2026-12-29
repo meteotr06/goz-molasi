@@ -7,6 +7,19 @@ değiştir, sonra `python masaustu/degisiklikler_uret.py` çalıştır.
 
 DEGISIKLIKLER = [
     {
+        'surum': 256,
+        'tarih': '29 Aralık 2026',
+        'masaustu_surum': None,
+        'ozet': 'Ekranlar sadeleşti; zayıf internette uygulama boş ekranda beklemiyor.',
+        'ayar_gozden_gecir': False,
+        'maddeler': [
+            'Sayaç sayfası kısaldı. Haftalık grafik, seviye ve saatler artık <b>Rapor</b> sekmesinde.',
+            '<b>Bilgiler</b> sekmesinde bölümler kapalı geliyor, başlığa dokununca açılıyor.',
+            'İnternet çok yavaşsa uygulama en çok 2,5 saniye bekleyip telefondaki kopyasını açıyor.',
+            'Kartların arası açıldı; saat grafiğinde üst üste binen sayılar düzeldi.',
+        ],
+    },
+    {
         'surum': 255,
         'tarih': '23 Aralık 2026',
         'masaustu_surum': None,

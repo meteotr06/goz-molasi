@@ -372,7 +372,7 @@ body {
   gap: 8px;
   min-height: 44px;            /* parmakla rahat basılsın */
 }
-.dugme:hover { border-color: var(--vurgu); }
+@media (hover: hover) { .dugme:hover { border-color: var(--vurgu); } }
 .dugme:active { transform: scale(0.97); }
 .dugme:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
 .dugme.ana {
@@ -886,7 +886,7 @@ h1, h2, h3, h4, .marka > div {
      ayni kaliyordu. Deger, o gunku hesaplanan puntonun tam
      karsiligi: 13.3333 / 16 = 0.833333rem - gorunum aynen
      korunuyor, yalnizca artik olcekleniyor. */
-  font-size: 0.833333rem;
+  font-size: 0.9375rem;
   flex: 1;
   min-height: 44px;
   padding: 10px 6px;
@@ -894,11 +894,11 @@ h1, h2, h3, h4, .marka > div {
   border-radius: 999px;
   background: none;
   color: var(--soluk);
-  font: 600 0.875rem/1.2 inherit;
+  font-family: inherit; font-weight: 600; line-height: 1.2;          /* `font: ... inherit` gecersizdi, sekmeler Arial kaliyordu */
   cursor: pointer;
   transition: background .15s, color .15s;
 }
-.sekme:hover { color: var(--yazi); }
+@media (hover: hover) { .sekme:hover { color: var(--yazi); } }
 /* SECILI SEKME YAZISI, DUGMEYLE AYNI KAYNAKTAN.
 
    Burada `var(--ana-yazi, #0d2b28)` yaziyordu ve `--ana-yazi` BUTUN
@@ -1017,7 +1017,7 @@ h1, h2, h3, h4, .marka > div {
   text-decoration: underline;
   cursor: pointer;
 }
-.baglanti-dugme:hover { color: var(--vurgu); }
+@media (hover: hover) { .baglanti-dugme:hover { color: var(--vurgu); } }
 
 /* ---------------- KISAYOL LİSTESİ ---------------- */
 .kisayol-tablo { width: 100%; border-collapse: collapse; margin-top: 4px; }
@@ -1106,7 +1106,7 @@ kbd {
   min-height: 44px;
   flex: 0 0 auto;
 }
-.durum-notu-kapat:hover { color: var(--yazi); }
+@media (hover: hover) { .durum-notu-kapat:hover { color: var(--yazi); } }
 
 .surum-satiri {
   margin: 12px 0 0;
@@ -1196,7 +1196,7 @@ kbd {
   min-width: 44px;
   min-height: 44px;
 }
-.guncelleme-kapat:hover { color: var(--yazi); }
+@media (hover: hover) { .guncelleme-kapat:hover { color: var(--yazi); } }
 
 /* ---------------- MOLA EKRANI ---------------- */
 /* ---- AİLE KİPİ ENGEL EKRANI ----
@@ -1740,7 +1740,7 @@ dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blu
   border-radius: 50%;
   flex: none;
 }
-.kurulum-kapat:hover { background: var(--kart-2); color: var(--yazi); }
+@media (hover: hover) { .kurulum-kapat:hover { background: var(--kart-2); color: var(--yazi); } }
 
 .ios-adim { margin: 0; padding-left: 22px; font-size: 0.875rem; line-height: 1.9; }
 .ios-adim li { margin-bottom: 6px; }
@@ -1885,7 +1885,8 @@ dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blu
   background: var(--zemin); color: var(--yazi);
   font: inherit; text-align: left; cursor: pointer;
 }
-.sehir-secenek:hover, .sehir-secenek:focus-visible { border-color: var(--vurgu); }
+.sehir-secenek:focus-visible { border-color: var(--vurgu); }
+@media (hover: hover) { .sehir-secenek:hover { border-color: var(--vurgu); } }
 .sehir-secenek b { font-size: 0.875rem; }
 .sehir-secenek span { font-size: 0.75rem; color: var(--yazi-soluk); }
 
@@ -1929,7 +1930,8 @@ dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blu
   background: transparent; color: var(--yazi-soluk);
   font-size: 1.375rem; line-height: 1; cursor: pointer;
 }
-.bitis-kapat:hover, .bitis-kapat:focus-visible { color: var(--yazi); }
+.bitis-kapat:focus-visible { color: var(--yazi); }
+@media (hover: hover) { .bitis-kapat:hover { color: var(--yazi); } }
 
 @media (prefers-reduced-motion: reduce) {
   .bitis-kart { transition: none; }
@@ -2397,7 +2399,8 @@ dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blu
   border: 0; border-radius: 12px; background: transparent;
   color: var(--yazi-soluk); font-size: 1.375rem; line-height: 1; cursor: pointer;
 }
-.tanitim-kapat:hover, .tanitim-kapat:focus-visible { color: var(--yazi); }
+.tanitim-kapat:focus-visible { color: var(--yazi); }
+@media (hover: hover) { .tanitim-kapat:hover { color: var(--yazi); } }
 
 /* ---- Kip şeridi ----
    Ana ekranda, sayaç kartının altında. Tek satır, alçak: ekranı
@@ -2448,7 +2451,8 @@ dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blu
 }
 .kip-sec b { font-size: 0.8125rem; font-weight: 600; }
 .kip-sec span { font-size: 0.6875rem; color: var(--yazi-soluk); }
-.kip-sec:hover, .kip-sec:focus-visible { border-color: var(--vurgu); }
+.kip-sec:focus-visible { border-color: var(--vurgu); }
+@media (hover: hover) { .kip-sec:hover { border-color: var(--vurgu); } }
 .kip-sec[aria-pressed="true"] {
   border-color: var(--vurgu);
   background: color-mix(in srgb, var(--vurgu) 16%, var(--kart));
@@ -2466,7 +2470,8 @@ dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blu
   padding: 10px 6px;
   border-radius: 8px;
 }
-.alt-bilgi a:hover, .alt-bilgi a:focus-visible { background: var(--kart-2); }
+.alt-bilgi a:focus-visible { background: var(--kart-2); }
+@media (hover: hover) { .alt-bilgi a:hover { background: var(--kart-2); } }
 
 /* ---- Molanın son üç saniyesi ----
    Mola aniden bitince ekrana dönmek sarsıcı oluyordu. Son üç
@@ -2503,7 +2508,7 @@ dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blu
   border: 1px solid var(--cizgi); text-decoration: none;
   transition: border-color .15s, transform .15s;
 }
-.diger-uyg a:hover { border-color: var(--vurgu); transform: translateY(-1px); }
+@media (hover: hover) { .diger-uyg a:hover { border-color: var(--vurgu); transform: translateY(-1px); } }
 .diger-uyg a b { display: block; color: var(--yazi); font-size: 0.9375rem; }
 .diger-uyg a span { display: block; color: var(--yazi-soluk); font-size: 0.78125rem; margin-top: 2px; }
 .diger-uyg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-items: start; }
@@ -2570,7 +2575,7 @@ dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blu
   transition: transform .2s ease;
 }
 .karsilastirma[open] summary::after { transform: rotate(180deg); }
-.karsilastirma summary:hover { background: var(--kart-2); }
+@media (hover: hover) { .karsilastirma summary:hover { background: var(--kart-2); } }
 .karsilastirma-ic {
   padding: 0 18px 18px;
   display: flex;
@@ -2716,3 +2721,36 @@ dialog.ayarlar::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blu
 #sekmeBilgiler .durum-notu-kapat,
 #sekmeSayac .durum-notu-kapat *,
 #sekmeBilgiler .durum-notu-kapat * { min-width: 44px; }
+
+/* ---- 256: KARTLAR ARASINDAKI BOSLUK ----
+   Kartlar sekme kutusuna alininca govdenin `gap` degeri onlara ulasmaz
+   oldu: butun kartlar birbirine YAPISIKTI (olculdu 29.12.2026: 0 px). */
+#sekmeSayac:not([hidden]) { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+@media (min-width: 780px) { #sekmeSayac:not([hidden]) { gap: 20px; } }
+@media (min-width: 900px) { .tanitim, .sekme-cubugu, .kip-serit, .bitis-kart { max-width: 860px; } }
+.sekme-cubugu { margin-bottom: 4px; }
+.dugme.yuvarlak svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Telefonda ayni cumle sayacin altinda zaten yaziyor; ustte uc satira bolunuyordu */
+@media (max-width: 520px) {
+  .marka small { display: none; }
+  .marka img { width: 34px; height: 34px; }
+  .kip-dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kip-sec { min-height: 52px; justify-content: center; }
+}
+/* En yogun saatin etiketi, uc saatlik komsusunun ustune biniyordu ("0809") */
+.saatlik-eksen span[data-yogun="1"] + span[data-etiketli="1"],
+.saatlik-eksen span[data-etiketli="1"]:has(+ span[data-yogun="1"]) { color: transparent; }
+#sekmeRapor:not([hidden]) { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+details.bilgi-bolum { width: 100%; margin: 0 auto 10px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--yuvarlak); padding: 0 16px; }
+details.bilgi-bolum[open] { padding-bottom: 14px; }
+details.bilgi-bolum > summary, .eski-surumler > summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; cursor: pointer; list-style: none; }
+details.bilgi-bolum > summary::-webkit-details-marker, .eski-surumler > summary::-webkit-details-marker { display: none; }
+details.bilgi-bolum > summary::after, .eski-surumler > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: -4px 6px 0 12px; border: solid var(--yazi-soluk); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details.bilgi-bolum[open] > summary::after, .eski-surumler[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+details.bilgi-bolum > summary h3 { margin: 0; font-size: 1.0625rem; }
+.eski-surumler { margin-top: 12px; border-top: 1px solid var(--cizgi); }
+.eski-surumler > summary { font-weight: 600; font-size: 0.9375rem; }
+.alt-baglar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 10px; }
+.alt-baglar > * { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; }
+#sekmeSayac .kurulum-kapat { min-width: 44px; }          /* ustteki `#sekmeSayac *` kurali 29 piksele dusuruyordu */
+p.alt-bilgi { line-height: 1.6; }

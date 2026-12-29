@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Göz Molası">
-<link rel="stylesheet" href="stil.css?s=v255">
+<link rel="stylesheet" href="stil.css?s=v256">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,17 +58,6 @@
 </script>
 </head>
 <body data-durum="hazir">
-
-  <!-- İLK ZİYARETTE: uygulama olarak kurma daveti -->
-  <div class="kurulum-serit gizli" id="kurulumSerit" role="region" aria-label="Uygulama olarak kur">
-    <img src="ikon-192.png" alt="" class="kurulum-ikon">
-    <div class="kurulum-yazi">
-      <b id="kurulumBaslik">Uygulama olarak kur</b>
-      <span id="kurulumAciklama">Ana ekranına ekle, internetsiz de çalışsın</span>
-    </div>
-    <button class="dugme ana kucuk" id="kurulumEvet">Kur</button>
-    <button class="kurulum-kapat" id="kurulumHayir" aria-label="Kapat">✕</button>
-  </div>
 
   <!-- iOS için adım adım anlatım -->
   <dialog class="ayarlar" id="iosPencere">
@@ -98,9 +87,9 @@
       </div>
     </div>
     <div class="ust-dugmeler">
-      <button class="dugme sade yuvarlak" id="paylasDugme" title="Paylaş" aria-label="Paylaş">↗</button>
-      <button class="dugme sade yuvarlak" id="temaDugme" title="Temayı değiştir" aria-label="Temayı değiştir">◐</button>
-      <button class="dugme sade yuvarlak" id="ayarDugme" title="Ayarlar" aria-label="Ayarlar">⚙</button>
+      <button class="dugme sade yuvarlak" id="paylasDugme" title="Paylaş" aria-label="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11H5v9h14v-9h-1"/></svg></button>
+      <button class="dugme sade yuvarlak" id="temaDugme" title="Temayı değiştir" aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
+      <button class="dugme sade yuvarlak" id="ayarDugme" title="Ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
     </div>
   </header>
 
@@ -151,6 +140,87 @@
       <button type="button" class="dugme sade" id="raporPaylas">Özeti paylaş</button>
       <p class="rapor-not" id="raporNot" role="status" hidden></p>
     </section>
+  <!-- SON 7 GÜN, SEVİYE, SAATLER. Sayaç sekmesindeydi; sayfa 2882 piksel
+       uzuyordu ve aynı bilgi iki sekmede birden aranıyordu. -->
+  <section class="hafta-kart" aria-label="Son 7 gün">
+    <div class="hafta-ust">
+      <h3>Son 7 gün <small id="haftaOzet" class="hafta-ozet"></small></h3>
+      <span id="seriRozet" class="seri"></span>
+    </div>
+    <p class="hafta-buyuk gizli" id="haftaBuyuk">
+      <b id="haftaOrtalama">0</b>
+      <span>günde ortalama mola</span>
+    </p>
+    <div class="hafta-grafik" id="haftaGrafik"></div>
+    <!-- EFSANE ANLATTIĞI GRAFİĞİN YANINDA. Yeni bloklar araya girince
+         en dibe düşmüş, saatlik grafiğin altında kalmıştı; orada ne
+         kesikli çizgi var ne düz çizgi. -->
+    <span class="kaynak">Kesikli çizgi günlük hedef: <b id="hedefSayi">8</b> mola · düz çizgi kendi ortalaman</span>
+
+    <!-- SAATLIK DAGILIM. Kullanicinin gosterdigi StayFree ekraninda en
+         belirgin sey buydu: gunun her saati icin bir cubuk. Bizde
+         olculen sey BU uygulamadaki ekran suresi; baska uygulamalari
+         web'den gormek mumkun degil, o yuzden vaat de edilmiyor. -->
+    <!-- SEVIYE. Kullanicinin gosterdigi ekranda "Titanyum · 769 puan ·
+         231 puan Vibranyum icin" vardi; bizdeki karsiligi goz temali.
+         Puan YALNIZ tamamlanan moladan geliyor. -->
+    <!-- ALISKANLIK ETIKETLERI. Veri yetmiyorsa BU KUTU HIC CIKMIYOR;
+         tek gunluk veriden "sen sabahcisin" demek uydurma kesinlik
+         olurdu. -->
+    <div class="etiketler" id="etiketler" hidden></div>
+
+    <section class="seviye-kart">
+      <div class="seviye-ust">
+        <b id="seviyeAd">Yeni Göz</b>
+        <span id="seviyePuan">0 puan</span>
+      </div>
+      <div class="seviye-yol" role="progressbar" aria-valuemin="0"
+           aria-valuemax="100" aria-label="Seviye ilerlemesi">
+        <div class="seviye-cubuk" id="seviyeCubuk"></div>
+      </div>
+      <small id="seviyeSonraki"></small>
+    </section>
+
+    <h3 class="saatlik-baslik" id="saatlikBaslik">Gün içinde uygulamayı açtığın saatler</h3>
+    <!-- NE ISE YARADIGI YAZIYOR. Kullanici bu grafigi gosterip
+         "burasi hic anlasilmiyor" dedi: baslik ne olcuyor soyluyor
+         ama NE ISE YARADIGINI soylemiyordu. -->
+    <p class="saatlik-amac" id="saatlikAmac">Yalnızca bu uygulama açıkken geçen süreyi ölçebiliyoruz — telefonun toplam ekran süresini bir web uygulaması göremez.</p>
+    <!-- GUN GEZGINI. Kullanicinin gosterdigi ekranda gunler arasinda
+         `< 1 Eylul 2026 >` ile geziliyordu. Saatlik dagilim artik
+         gunluk gecmise de yazildigi icin bizde de mumkun. -->
+    <div class="saatlik-gezgin" id="saatlikGezgin">
+      <button type="button" class="gezgin-ok" id="saatlikGeri"
+              aria-label="Önceki gün">‹</button>
+      <b id="saatlikGunAdi">Bugün</b>
+      <button type="button" class="gezgin-ok" id="saatlikIleri"
+              aria-label="Sonraki gün" disabled>›</button>
+    </div>
+    <p class="saatlik-alt" id="saatlikAlt"></p>
+    <!-- TEK DOKUNUSLA COZUM. Kullanici (07.09.2026): "arkada sayma
+         olayini coz, arka planda bi sekilde calissin". Ayari tarif
+         etmek yetmiyordu; dugme ayarin KENDISI. Ses ancak kullanici
+         hareketiyle baslayabildigi icin dugmeye basmak zaten dogru
+         an. Yalniz olculemeyen sure VARKEN ve ayar KAPALIYKEN
+         gorunuyor. -->
+    <button type="button" class="dugme ana kucuk gizli" id="arkaPlanAc"></button>
+    <!-- CUBUGA TIKLAYINCA O SAATIN AYRINTISI. Kullanici 06.09.2026'da
+         "uzerine tikladiginda ayrintili verileri doksun" dedi; donuk
+         bir sayinin sebebini sormak zorunda kalmasin. -->
+    <p class="saatlik-ayrinti gizli" id="saatlikAyrinti" role="status"></p>
+    <!-- OLCEK. Cubuklar en buyuk degere gore olcekleniyor; olcek
+         yazilmazsa 23 saniyelik bir gun 23 saatlik bir gunle ayni
+         gorunur. -->
+    <p class="saatlik-olcek" id="saatlikOlcek"></p>
+    <div class="saatlik-grafik" id="saatlikGrafik" role="img"
+         aria-label="Saatlik ekran süresi"></div>
+    <!-- SAAT EKSENI. Stil dosyasinda `.saatlik-eksen` tanimliydi ve
+         "yalniz 0/6/12/18 yaziliyor" diye aciklamasi da vardi; oge
+         hic konmamisti. 24 isimsiz cubuk kullaniciya hicbir sey
+         anlatmiyordu. -->
+    <div class="saatlik-eksen" id="saatlikEksen" aria-hidden="true"></div>
+  </section>
+
   </section>
 
   <div id="sekmeSayac" role="tabpanel" aria-labelledby="sekmeDugmeSayac">
@@ -329,85 +399,17 @@
        büyüdüğünde sebebi burada yazılır (K-53). -->
   <p id="sureUyari" class="sure-uyari" hidden aria-live="polite"></p>
 
-  <!-- SON 7 GÜN -->
-  <section class="hafta-kart" aria-label="Son 7 gün">
-    <div class="hafta-ust">
-      <h3>Son 7 gün <small id="haftaOzet" class="hafta-ozet"></small></h3>
-      <span id="seriRozet" class="seri"></span>
+  <!-- UYGULAMA OLARAK KURMA DAVETİ. En üstteydi ve gecikmeli çıkınca
+       bütün sayfayı 86 piksel aşağı itiyordu; burada bir şeyi oynatmıyor. -->
+  <div class="kurulum-serit gizli" id="kurulumSerit" role="region" aria-label="Uygulama olarak kur">
+    <img src="ikon-192.png" alt="" class="kurulum-ikon">
+    <div class="kurulum-yazi">
+      <b id="kurulumBaslik">Uygulama olarak kur</b>
+      <span id="kurulumAciklama">Ana ekranına ekle, internetsiz de çalışsın</span>
     </div>
-    <p class="hafta-buyuk gizli" id="haftaBuyuk">
-      <b id="haftaOrtalama">0</b>
-      <span>günde ortalama mola</span>
-    </p>
-    <div class="hafta-grafik" id="haftaGrafik"></div>
-    <!-- EFSANE ANLATTIĞI GRAFİĞİN YANINDA. Yeni bloklar araya girince
-         en dibe düşmüş, saatlik grafiğin altında kalmıştı; orada ne
-         kesikli çizgi var ne düz çizgi. -->
-    <span class="kaynak">Kesikli çizgi günlük hedef: <b id="hedefSayi">8</b> mola · düz çizgi kendi ortalaman</span>
-
-    <!-- SAATLIK DAGILIM. Kullanicinin gosterdigi StayFree ekraninda en
-         belirgin sey buydu: gunun her saati icin bir cubuk. Bizde
-         olculen sey BU uygulamadaki ekran suresi; baska uygulamalari
-         web'den gormek mumkun degil, o yuzden vaat de edilmiyor. -->
-    <!-- SEVIYE. Kullanicinin gosterdigi ekranda "Titanyum · 769 puan ·
-         231 puan Vibranyum icin" vardi; bizdeki karsiligi goz temali.
-         Puan YALNIZ tamamlanan moladan geliyor. -->
-    <!-- ALISKANLIK ETIKETLERI. Veri yetmiyorsa BU KUTU HIC CIKMIYOR;
-         tek gunluk veriden "sen sabahcisin" demek uydurma kesinlik
-         olurdu. -->
-    <div class="etiketler" id="etiketler" hidden></div>
-
-    <section class="seviye-kart">
-      <div class="seviye-ust">
-        <b id="seviyeAd">Yeni Göz</b>
-        <span id="seviyePuan">0 puan</span>
-      </div>
-      <div class="seviye-yol" role="progressbar" aria-valuemin="0"
-           aria-valuemax="100" aria-label="Seviye ilerlemesi">
-        <div class="seviye-cubuk" id="seviyeCubuk"></div>
-      </div>
-      <small id="seviyeSonraki"></small>
-    </section>
-
-    <h3 class="saatlik-baslik" id="saatlikBaslik">Gün içinde uygulamayı açtığın saatler</h3>
-    <!-- NE ISE YARADIGI YAZIYOR. Kullanici bu grafigi gosterip
-         "burasi hic anlasilmiyor" dedi: baslik ne olcuyor soyluyor
-         ama NE ISE YARADIGINI soylemiyordu. -->
-    <p class="saatlik-amac" id="saatlikAmac">Yalnızca bu uygulama açıkken geçen süreyi ölçebiliyoruz — telefonun toplam ekran süresini bir web uygulaması göremez.</p>
-    <!-- GUN GEZGINI. Kullanicinin gosterdigi ekranda gunler arasinda
-         `< 1 Eylul 2026 >` ile geziliyordu. Saatlik dagilim artik
-         gunluk gecmise de yazildigi icin bizde de mumkun. -->
-    <div class="saatlik-gezgin" id="saatlikGezgin">
-      <button type="button" class="gezgin-ok" id="saatlikGeri"
-              aria-label="Önceki gün">‹</button>
-      <b id="saatlikGunAdi">Bugün</b>
-      <button type="button" class="gezgin-ok" id="saatlikIleri"
-              aria-label="Sonraki gün" disabled>›</button>
-    </div>
-    <p class="saatlik-alt" id="saatlikAlt"></p>
-    <!-- TEK DOKUNUSLA COZUM. Kullanici (07.09.2026): "arkada sayma
-         olayini coz, arka planda bi sekilde calissin". Ayari tarif
-         etmek yetmiyordu; dugme ayarin KENDISI. Ses ancak kullanici
-         hareketiyle baslayabildigi icin dugmeye basmak zaten dogru
-         an. Yalniz olculemeyen sure VARKEN ve ayar KAPALIYKEN
-         gorunuyor. -->
-    <button type="button" class="dugme ana kucuk gizli" id="arkaPlanAc"></button>
-    <!-- CUBUGA TIKLAYINCA O SAATIN AYRINTISI. Kullanici 06.09.2026'da
-         "uzerine tikladiginda ayrintili verileri doksun" dedi; donuk
-         bir sayinin sebebini sormak zorunda kalmasin. -->
-    <p class="saatlik-ayrinti gizli" id="saatlikAyrinti" role="status"></p>
-    <!-- OLCEK. Cubuklar en buyuk degere gore olcekleniyor; olcek
-         yazilmazsa 23 saniyelik bir gun 23 saatlik bir gunle ayni
-         gorunur. -->
-    <p class="saatlik-olcek" id="saatlikOlcek"></p>
-    <div class="saatlik-grafik" id="saatlikGrafik" role="img"
-         aria-label="Saatlik ekran süresi"></div>
-    <!-- SAAT EKSENI. Stil dosyasinda `.saatlik-eksen` tanimliydi ve
-         "yalniz 0/6/12/18 yaziliyor" diye aciklamasi da vardi; oge
-         hic konmamisti. 24 isimsiz cubuk kullaniciya hicbir sey
-         anlatmiyordu. -->
-    <div class="saatlik-eksen" id="saatlikEksen" aria-hidden="true"></div>
-  </section>
+    <button class="dugme ana kucuk" id="kurulumEvet">Kur</button>
+    <button class="kurulum-kapat" id="kurulumHayir" aria-label="Kapat">✕</button>
+  </div>
 
   <!-- ANA EKRANDAKİ BİLGİ KARTI -->
   <section class="bilgi-kart" id="anaBilgi">
@@ -498,14 +500,15 @@
   <p class="surum-satiri" id="surumSatiri"></p>
   <p class="alt-bilgi">
     Bu uygulama tıbbi tavsiye değildir. Gözünde sürekli ağrı, bulanık görme veya baş ağrısı
-    varsa göz hekimine görün. · Tüm veriler yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.
-    <br>
+    varsa göz hekimine görün. Tüm veriler yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.
+    <span class="alt-baglar">
     <a href="https://github.com/meteotr06/goz-molasi/releases/latest" rel="noopener"
-       target="_blank"><b>Windows sürümü</b></a> ·
-    <a href="rehber.html"><b>Göz sağlığı rehberi</b></a> ·
-    <button type="button" class="baglanti-dugme" id="kisayolAc">Kısayollar</button> ·
-    <a href="gizlilik.html">Gizlilik politikası</a> ·
+       target="_blank"><b>Windows sürümü</b></a>
+    <a href="rehber.html"><b>Göz sağlığı rehberi</b></a>
+    <button type="button" class="baglanti-dugme" id="kisayolAc">Kısayollar</button>
+    <a href="gizlilik.html">Gizlilik politikası</a>
     <a href="https://github.com/meteotr06/goz-molasi" rel="noopener" target="_blank">Kaynak kod</a>
+    </span>
   </p>
 
   <!-- YENİ SÜRÜM ŞERİDİ
@@ -1140,17 +1143,17 @@
     </form>
   </dialog>
 
-  <script src="degisiklikler.js?s=v255"></script>
-  <script src="dil.js?s=v255"></script>
-  <script src="bilgiler.js?s=v255"></script>
-  <script src="bilgiler_en.js?s=v255"></script>
-  <script src="dunya.js?s=v255"></script>
-  <script src="egzersiz.js?s=v255"></script>
-  <script src="reklam.js?s=v255"></script>
-  <script src="kopru.js?s=v255"></script>
-  <script src="cekirdek.js?s=v255"></script>
-  <script src="mola_icerik.js?s=v255"></script>
-  <script src="arayuz.js?s=v255"></script>
+  <script src="degisiklikler.js?s=v256"></script>
+  <script src="dil.js?s=v256"></script>
+  <script src="bilgiler.js?s=v256"></script>
+  <script src="bilgiler_en.js?s=v256"></script>
+  <script src="dunya.js?s=v256"></script>
+  <script src="egzersiz.js?s=v256"></script>
+  <script src="reklam.js?s=v256"></script>
+  <script src="kopru.js?s=v256"></script>
+  <script src="cekirdek.js?s=v256"></script>
+  <script src="mola_icerik.js?s=v256"></script>
+  <script src="arayuz.js?s=v256"></script>
 <!-- UYGULAMA GERÇEKTEN BAŞLADI MI?
 
      Ölçüldü: önbellekte tek bir dosya eksik olunca (çevrimdışı,

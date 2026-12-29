@@ -29,6 +29,35 @@
  *   ertelemiş olursun.
  */
 const DEGISIKLIKLER = [
+  /* `masaustuSurum` yok: yalniz web surumu degisti (asagidaki kayitla ayni sebep). */
+  {
+    surum: 256,
+    tarih: '29 Aralık 2026',
+    ozet: 'Ekranlar sadeleşti; zayıf internette uygulama boş ekranda beklemiyor.',
+    ayarGozdenGecir: false,
+    maddeler: [
+      'Sayaç sayfası kısaldı. Haftalık grafik, seviye ve saatler artık '
+        + '<b>Rapor</b> sekmesinde.',
+      '<b>Bilgiler</b> sekmesinde bölümler kapalı geliyor, başlığa dokununca '
+        + 'açılıyor.',
+      'İnternet çok yavaşsa uygulama en çok 2,5 saniye bekleyip telefondaki '
+        + 'kopyasını açıyor.',
+      'Kartların arası açıldı; saat grafiğinde üst üste binen sayılar düzeldi.',
+    ],
+    ozetEn: 'Simpler screens; the app no longer waits on a blank screen when '
+      + 'the connection is weak.',
+    tarihEn: '29 December 2026',
+    maddelerEn: [
+      'The timer page is shorter. The weekly chart, level and hours are now '
+        + 'in the <b>Report</b> tab.',
+      'Sections in the <b>Facts</b> tab start closed and open when you tap '
+        + 'the heading.',
+      'If the connection is very slow, the app waits at most 2.5 seconds and '
+        + 'then opens the copy on your phone.',
+      'Cards have space between them; overlapping numbers in the hour chart '
+        + 'are fixed.',
+    ],
+  },
   /* `masaustuSurum` BILEREK YOK: bu uc duzeltme yalniz web surumunde.
      Masaustu karti `masaustuSurum` eslesen EN YENI kaydi gosteriyor;
      '1.3' yazilsaydi derlenen exe, kendisinde olmayan duzeltmeleri

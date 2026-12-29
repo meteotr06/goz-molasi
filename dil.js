@@ -547,8 +547,8 @@ const SOZLUK = {
   'Reklam': 'Ad',
   'Bu sayaç yalnızca uygulama açıkken işler.':
     'This counter only runs while the app is open.',
-  'Bu uygulama tıbbi tavsiye değildir. Gözünde sürekli ağrı, bulanık görme veya baş ağrısı varsa göz hekimine görün. · Tüm veriler yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.':
-    'This app is not medical advice. See an eye doctor if you have persistent eye pain, blurred vision or headaches. · All data stays on this device and is never sent anywhere.',
+  'Bu uygulama tıbbi tavsiye değildir. Gözünde sürekli ağrı, bulanık görme veya baş ağrısı varsa göz hekimine görün. Tüm veriler yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.':
+    'This app is not medical advice. See an eye doctor if you have persistent eye pain, blurred vision or headaches. All data stays on this device and is never sent anywhere.',
   'Tarayıcı, işletim sistemi ekranını kilitleyemez. Bu uygulama sekmenin tamamını kapatır. Sekme kapalıyken hatırlatma gelmesi için uygulamayı ana ekrana ekleyip açık bırak.':
     'A browser cannot lock the operating system screen. This app covers the whole tab instead. To get reminders while the tab is closed, add the app to your home screen and leave it open.',
   'şifrenin kendisini değiştirmeyi': 'changing the PIN itself',

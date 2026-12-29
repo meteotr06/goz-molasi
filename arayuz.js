@@ -3839,10 +3839,12 @@
   }
 
   function bilgiBolumu(baslik, adet, not, ogeler) {
-    return '<section class="bilgi-bolum"><h3>' + kacis(baslik)
-      + ' <small>' + adet + '</small></h3>'
+    /* BASLIGA DOKUNUNCA ACILIR. Butun bolumler acikken sayfa telefonda
+       25.393 piksel uzuyordu (29.12.2026); aranan sey bulunmuyordu. */
+    return '<details class="bilgi-bolum"><summary><h3>' + kacis(baslik)
+      + ' <small>' + adet + '</small></h3></summary>'
       + (not ? '<p class="bolum-not">' + kacis(not) + '</p>' : '')
-      + ogeler.join('') + '</section>';
+      + ogeler.join('') + '</details>';
   }
 
   let bilgilerKuruldu = false;
@@ -3857,7 +3859,8 @@
     kap.dataset.kuruldu = '1';
     kap.innerHTML =
       '<h2 class="kutu-baslik">' + CS('Neler değişti', 'What changed') + '</h2>' +
-      DEGISIKLIKLER.map((d) =>
+      DEGISIKLIKLER.map((d, i) =>
+        (i === 1 ? '<details class="eski-surumler"><summary>' + CS('Önceki sürümler', 'Earlier versions') + '</summary>' : '') +
         '<div class="degisiklik-kayit">' +
         '<b>' + CS(d.tarih, d.tarihEn || d.tarih) + '</b>' +
         (d.ayarGozdenGecir
@@ -3867,7 +3870,7 @@
           : '') +
         '<ul>' + CS(d.maddeler, d.maddelerEn || d.maddeler)
           .map((m) => '<li>' + m + '</li>').join('') + '</ul>' +
-        '</div>').join('');
+        '</div>').join('') + (DEGISIKLIKLER.length > 1 ? '</details>' : '');
     sayfayiCevir(kap);
   }
 
@@ -3924,10 +3927,10 @@
     } catch {}
 
     kap.innerHTML = parcalar.join('')
-      + '<section class="bilgi-bolum"><h3>' + kacis(C('Ayrıntılı rehber'))
-      + '</h3><div class="rehber-govde" id="rehberGovde">'
+      + '<details class="bilgi-bolum"><summary><h3>' + kacis(C('Ayrıntılı rehber'))
+      + '</h3></summary><div class="rehber-govde" id="rehberGovde">'
       + '<p class="rehber-yukleniyor">' + kacis(C('Yükleniyor…'))
-      + '</p></div></section>';
+      + '</p></div></details>';
 
     /* Rehberi ÇEKİP koyuyoruz, kopyalamıyoruz. rehber.html hem arama
        motorları için ayrı bir sayfa olarak duruyor hem de burada

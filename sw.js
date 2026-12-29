@@ -17,7 +17,7 @@ const tazeAl = async (k, u) => {
 
 /* Servis işçisi — uygulamanın çevrimdışı çalışmasını sağlar.
    Sürümü değiştirirsen tarayıcı eski dosyaları atar. */
-const SURUM = 'goz-molasi-v255';
+const SURUM = 'goz-molasi-v256';
 
 const DOSYALAR = [
   './',
@@ -122,11 +122,25 @@ self.addEventListener('activate', (e) => {
    - İnternet yoksa son çalışan sürüm önbellekten açılır.
    Uygulama bir kez açılıp saatlerce açık kaldığı için ilk açılıştaki
    birkaç yüz milisaniyelik fark önemsiz. */
+/* ZAYIF INTERNET (29.12.2026). Internet kopuk degil ama cevap gelmiyorsa
+   sayfa SURESIZ bekliyordu: kurulu uygulama bos ekranda kaliyordu.
+   Simdi 2,5 saniyede gelmezse eldeki kopya acilir; ag cevabi gelince
+   onbellek arkada yine tazelenir. Elde kopya yoksa beklemeye devam. */
+const BEKLEME_MS = 2500;
+function gecikirse(olay, ag, yedek) {
+  olay.waitUntil(ag.then(() => {}, () => {}));
+  return new Promise((ver, hata) => {
+    const z = setTimeout(() => yedek().then((y) => { if (y) ver(y); }, () => {}), BEKLEME_MS);
+    ag.then((y) => { clearTimeout(z); ver(y); }, (h) => { clearTimeout(z); hata(h); });
+  });
+}
+
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   if (new URL(e.request.url).origin !== location.origin) return;
 
-  e.respondWith((async () => {
+  const elde = async () => (await caches.open(SURUM)).match(e.request, { ignoreSearch: true });
+  e.respondWith(gecikirse(e, (async () => {
     const onbellek = await caches.open(SURUM);
     try {
       // no-cache: tarayıcının kendi önbelleğini de atlayıp sunucuya sorar
@@ -166,7 +180,7 @@ self.addEventListener('fetch', (e) => {
         || (await onbellek.match('./index.html'))
         || new Response('Çevrimdışı', { status: 503 });
     }
-  })());
+  })(), elde));
 });
 
 /* Sayfa "mola vakti" derse bildirimi servis işçisi gösterir.
