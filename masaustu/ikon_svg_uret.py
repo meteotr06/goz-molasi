@@ -180,4 +180,7 @@ def main():
 
 
 if __name__ == "__main__":
+    import os as _o
+    if not _o.environ.get('ESKI_LOGO'):  # 31.12.2026: logolar degisti
+        raise SystemExit('Bu betik ESKI logoyu cizer. Yeni logolar: D:/Projeler/00 Ortak/logo (uret.py, cikar.py, koy.py)')
     sys.exit(main())
